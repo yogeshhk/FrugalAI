@@ -45,6 +45,10 @@ your own machine. The pages need a local model server:
 | [code/classic-ml/](code/classic-ml/) | Spam detection and house prices with scikit-learn, several algorithms compared on the same split | none (no model server) | built; timing pending |
 | [code/cpu-deep-learning/](code/cpu-deep-learning/) | Train a small LSTM and an MLP from scratch with PyTorch on the CPU | none (trains locally) | built; timing pending |
 | [code/classic-vision/](code/classic-vision/) | Face detection, motion detection and image analysis with OpenCV, no deep learning | none (OpenCV's bundled cascades) | built; timing pending |
+| [code/doc-ai/](code/doc-ai/) | Local OCR and document understanding for Indian-language documents | to be chosen | requirements only |
+
+Target devices: an old laptop (CPU only, 8 GB RAM, no GPU), a Raspberry Pi 3 and an old Android phone. No benchmark
+exists yet for any of them, and the author's own phones did not run the apps.
 
 The last three came from the former AIOOLL repo (AI on an old Linux laptop); its RAG, agent and local-inference
 modules were folded into wiki-rag (add a document while running), workflow-agent (research and code-review agents)

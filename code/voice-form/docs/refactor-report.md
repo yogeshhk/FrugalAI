@@ -2,6 +2,9 @@
 
 Written 2026-11-22 (baseline: `python -m pytest voice-form -q` gave 164 passed).
 
+**Old-phone plan: parked 2026-11-29.** The author's own phones did not run the apps; the phone notes below stay for
+reference only.
+
 **Status, end of 2026-11-22:** tasks 1 to 11 and 13 done for voice-form, then the same shape applied to wiki-rag,
 quantum-wiki, workflow-agent and finetune-slm. Whole suite: 419 passed, 16 skipped. Task 12 (Android) and the open
 actions are in the root `TODO.md`. The rest of this file is the analysis as written before the work.
