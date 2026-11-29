@@ -24,6 +24,7 @@ DEFAULTS = {
     "helpline": {"max_tokens": 160, "use_llm_classifier": True, "fake_mode": "good", "examples": []},
     "faq": {"sample": "sample_faqs", "qcnp": "", "run_concept_check": False, "demo_notes": "", "max_tokens": 900,
             "examples": [], "score_note": ""},
+    "agents": {"research_max_tokens": 400, "review_max_tokens": 350},
 }
 
 

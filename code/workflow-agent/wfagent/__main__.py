@@ -34,6 +34,38 @@ def make_helpline(args) -> Helpline:
     return hl
 
 
+def run_agent(args):
+    """The research or code-review agent, on the model from the config file (flags win, as for the helpline)."""
+    from pathlib import Path
+
+    from frugalai_common.chat import make_chat
+
+    from .agents import CodeReviewAgent, ResearchAgent
+
+    settings = config.load_settings(args.config)
+    cfg = config.llm_settings(settings)
+    if args.fake:
+        cfg["kind"] = "fake"
+    if args.model:
+        cfg["model"] = args.model
+    if args.backend == "ollama":
+        cfg["url"] = OLLAMA_URL
+    status = model_status(cfg)
+    if not status.ready:
+        sys.exit("The language model is not ready (%s). Start its local server, or use --fake for an offline run." % status.where)
+    chat = make_chat(cfg)
+    if args.cmd == "research":
+        out = ResearchAgent(chat=chat, settings=settings).run(args.topic)
+        for key in ("research_plan", "gathered_info", "final_report"):
+            say("== " + key)
+            say(out[key])
+    else:
+        out = CodeReviewAgent(chat=chat, settings=settings).run(Path(args.file).read_text(encoding="utf-8"))
+        say("severity: " + out["severity"])
+        say(out["review_feedback"])
+    say("seconds: %.1f, model calls: %s" % (out["latency_s"], chat.snapshot().get("llm_calls")))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--config", default=None, help="a config file instead of config.yaml")
@@ -46,10 +78,17 @@ def main(argv=None):
     a.add_argument("message")
     sub.add_parser("eval", help="score the workflow and the one-prompt baseline on eval/cases.json")
     sub.add_parser("graph", help="print the workflow as a Mermaid diagram")
+    r = sub.add_parser("research", help="research agent: plan, research, synthesize a topic (three model calls)")
+    r.add_argument("topic")
+    v = sub.add_parser("review", help="code-review agent: syntax check, then a pass, minor or major review")
+    v.add_argument("file", help="a Python file to review (it is parsed, never run)")
     args = ap.parse_args(argv)
 
     if args.cmd == "graph":
         say(Helpline(llm=make_llm({"kind": "fake"})).diagram())
+        return
+    if args.cmd in ("research", "review"):
+        run_agent(args)
         return
     hl = make_helpline(args)
     if args.cmd == "ask":

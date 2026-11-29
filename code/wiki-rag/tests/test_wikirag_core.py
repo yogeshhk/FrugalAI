@@ -92,6 +92,21 @@ class TestWikiRag:
         assert wr.last_sync.added == 1
         wr.close()
 
+    def test_add_document_while_running_writes_no_file_and_survives_a_sync(self):
+        wr = make(embedder=HashEmbedder({}), work_copy=False)
+        wr.sync()
+        files = sorted(p.name for p in SAMPLE.glob("*.md"))
+        n = wr.add_document("# Pasted\n\n## Gym\nThe walrus gym opens at 6 am on weekdays.", "clipboard")
+        assert n >= 1 and sorted(p.name for p in SAMPLE.glob("*.md")) == files
+        assert wr.search("walrus gym")[0].name == "clipboard" and wr.index.has_vectors()
+        wr.sync()                                                        # a sync does not drop it
+        assert wr.search("walrus gym")[0].name == "clipboard"
+        wr.add_document("The walrus gym moved to 7 am.", "clipboard")   # same source: replaced, not doubled
+        hits = [s for s in wr.search("walrus gym", k=5) if s.name == "clipboard"]
+        assert len(hits) == 1 and "7 am" in hits[0].snippet
+        with pytest.raises(ValueError):
+            wr.add_document("clash", "home.md")                          # a real note is edited as a file
+
     def test_embedder_is_used_when_given(self):
         wr = make(embedder=HashEmbedder({"doc_prefix": "d: ", "query_prefix": "q: "}))
         wr.sync()

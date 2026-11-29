@@ -7,7 +7,8 @@ Usage (the device label is required so results are never anonymous):
 Method notes (see code/common/benchmarks/METHODOLOGY.md): one warm-up generation is discarded, each
 prompt is repeated, and the summary uses the median. Decode tokens/s excludes model load and prompt
 processing whenever the backend can tell us; the `timing_source` column records which case applied.
-Idea and prompt-loop adapted from AIOOLL's ModelBenchmarker (https://github.com/yogeshhk/AIOOLL, MIT).
+Idea and prompt-loop adapted from the ModelBenchmarker of the former AIOOLL repo (MIT), now merged into
+FrugalAI; its leaderboard lives on in frugalai_common/leaderboard.py.
 """
 
 import argparse

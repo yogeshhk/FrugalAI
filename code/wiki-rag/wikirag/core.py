@@ -7,6 +7,7 @@ A page only draws what this class returns and calls its methods when the person 
     out = wr.ask("When is the electricity bill due?")
     out.answer, out.sources            # the text, and the notes it read (name, heading, score, snippet)
     wr.add_note("health.md", "# Health\\n...")   # written to the notes folder, indexed at once, nothing retrained
+    wr.add_document("pasted text", "clipboard")  # indexed at once without writing a file (lasts as long as the index)
     wr.status()                        # which models, and whether they are ready
 
 Arithmetic goes to a calculator, not to the model. Tests pass fakes: WikiRag(chat=ScriptedChat([...]), embedder=None).
@@ -132,6 +133,14 @@ class WikiRag:
         (self.notes_dir / safe).write_text(body, encoding="utf-8")
         self.sync()
         return safe
+
+    def add_document(self, text: str, source: str = "pasted") -> int:
+        """Index a text while running, without writing a file: for pasted text or a read-only notes folder.
+
+        It is searchable at once (embedded too, when there is an embedder) and lasts as long as this index; use
+        add_note to keep it. Adding the same source again replaces it. Returns the number of chunks indexed."""
+        emb = self._embedder
+        return self.index.add_text(text, source, emb, emb.doc_prefix if emb else "")
 
     def questions(self) -> List[str]:
         """The question buttons: the first few of the evaluation questions, then the extras from config.yaml."""

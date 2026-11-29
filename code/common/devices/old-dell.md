@@ -3,8 +3,8 @@
 Status: setup notes only. No benchmark has been run on this machine yet.
 
 ## Hardware to record before benchmarking
-Fill in from `lscpu`, `free -h` and `lsblk -d -o NAME,ROTA` (ROTA 0 means SSD). The AIOOLL repository's
-README reports an Intel i3-8130U, 8 GB RAM and an SSD for its own numbers; confirm this is the same
+Fill in from `lscpu`, `free -h` and `lsblk -d -o NAME,ROTA` (ROTA 0 means SSD). The former AIOOLL repo
+(now merged into this one) described an Intel i3-8130U, 8 GB RAM and an SSD; confirm this is the same
 machine before reusing that description.
 
 | Item | Value |
@@ -16,7 +16,7 @@ machine before reusing that description.
 | OS and version | to fill in |
 
 ## Setup checklist
-Adapted from the hardware guide in [AIOOLL](https://github.com/yogeshhk/AIOOLL) (MIT), keeping the steps and
+Adapted from the hardware guide of the former AIOOLL repo (MIT, merged into this repo), keeping the steps and
 dropping its unsourced speed-up percentages. Measure each change yourself.
 
 1. Install a light desktop (for example Xubuntu) or run headless, so more RAM is free for the model.

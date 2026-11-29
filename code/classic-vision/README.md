@@ -1,0 +1,57 @@
+# Project: classic-vision
+
+> Status: built: yes | measured: no (pending) | reviewed-by-author: no | needs LM Studio: no
+
+Classical computer vision with OpenCV on a CPU-only machine: face detection, motion detection and image analysis,
+with no deep learning and no GPU. The tasks a camera on a Raspberry Pi or an old laptop most often needs, done by
+methods that predate neural networks. From the former AIOOLL repo.
+
+## Problem and scope
+
+| Task | Method | Input |
+|------|--------|-------|
+| Face detection | Haar cascade (frontal face, then eyes inside each face) | An image or a camera frame |
+| Motion detection | MOG2 background subtraction, then contours | A sequence of frames |
+| Image analysis | Canny edges, Laplacian sharpness, histogram, contours | Any image |
+
+No language model, no network. The cascade files ship with OpenCV (`cv2.data.haarcascades`); a copy in `models/`
+wins if you add one. The tests and the demo use synthetic images, so nothing is downloaded.
+
+## Shape
+- `classicvision.py`: the core classes, `HaarFaceDetector`, `MotionDetector` and `ImageAnalyzer`. No UI code.
+- `config.yaml`: the choices (detector scale and neighbours, minimum sizes, motion and blur thresholds).
+- `app.py`: the Streamlit page; it only draws and calls the core, after `frugalai_common.demo.install_guard()`.
+
+## What is in here
+
+| Path | What |
+|------|------|
+| `classicvision.py` | The three tasks; `python classicvision.py` runs all three on synthetic input |
+| `config.yaml` | Detector settings and thresholds |
+| `app.py` | Streamlit page: upload a photo or use a synthetic one |
+| `results/` | Written by a run: the analysis figure |
+| `tests/test_cv.py` | Offline tests on synthetic images |
+
+## Run it
+From `code/classic-vision/`, in the `genai` conda environment:
+
+```bash
+conda run -n genai python classicvision.py          # all three tasks, timing printed for this machine
+conda run -n genai streamlit run app.py             # the demo page
+```
+
+## Evaluation
+The tests check the analysis keys and ranges, that a blank image is reported blurry and a sharp one is not, that
+motion is found once the synthetic object starts moving, and that the face detector loads its bundled cascade. There
+is no labelled photo set yet, so face detection accuracy is not measured.
+
+## Measured resource use
+Pending. `python classicvision.py` prints detection time and an FPS estimate for the machine it runs on; no figure
+has been recorded for a named device yet.
+
+## Limits
+- Haar cascades find frontal, well-lit faces; they miss turned faces and give false hits on textured areas.
+- MOG2 needs a still camera; a moving camera or changing light reads as motion.
+
+## Tests
+From the repo root: `conda run -n genai python -m pytest code/classic-vision -q`. Offline, synthetic images only.

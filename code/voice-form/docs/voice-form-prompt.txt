@@ -1,0 +1,41 @@
+Build a working prototype web app called VoiceForm. A field worker speaks a form in Marathi, Hindi or English. The app fills the form, shows which spoken words each value came from, and saves the record only after the worker confirms.
+
+USERS
+ASHA workers, booth-level officers and field technicians who fill forms on a phone, standing, often with one hand free. Mobile-first, portrait, large touch targets, high contrast.
+
+SCREENS
+1. Home: pick a form (3 cards) and a language (Marathi, Hindi, English).
+2. Speak: a big microphone button, a live transcript and a "type instead" box as a fallback.
+3. Review: every field of the form. A filled field shows its value and under it the exact words from the transcript it came from (highlight them in the transcript). A missing field shows a follow-up question in the chosen language. The worker can tap the mic to answer it (new values merge and never overwrite other fields) or edit any field by hand.
+4. Confirm: a summary and a "Confirm and save" button. It stays disabled until every required field is valid.
+5. Saved: a list of saved records, kept locally in IndexedDB, with an export-as-JSON button.
+
+FORMS
+Define each form in one JSON config, so a new form is one file. Each field has a type (text, int, date, enum, bool, phone, bp), labels in English, Marathi and Hindi and a range or a set of options with spoken synonyms.
+- ASHA home visit (simplified): name, age (15 to 49), village, weeks of pregnancy (1 to 42), blood pressure, weight in kg, haemoglobin.
+- Field service ticket: customer name, village, phone (10 digits), problem, priority (low, medium, high).
+- Voter enumeration (simplified): name, age (18 to 120), relation, house number, phone.
+
+SPEECH AND EXTRACTION
+- Speech to text: the browser Web Speech API with lang mr-IN, hi-IN or en-IN.
+- Normalising in plain, unit-tested code: Marathi and Hindi number words to digits, spoken dates, phone numbers, "110 by 70" to blood pressure 110/70, option synonyms.
+- Field extraction: one function, extract(transcript, form, lang), returning a list of {field, value, quote}.
+Implement it with rules. Put a clearly marked adapter where a small local language model can replace it later. Call no cloud AI service for extraction.
+- Evidence check: drop any value whose quote isn't literally in the transcript and any value outside its range. Turn that field into a follow-up question instead.
+
+RULES
+- Nothing is saved without the worker's explicit confirmation.
+- Data entry only: no advice, no diagnosis, no alerts about danger signs.
+- All sample data is synthetic. No analytics and no network calls except loading the app itself.
+- Make it an installable PWA with a service worker, so it opens offline. Show an Online or Offline badge.
+- Show a small banner: "Prototype. Speech uses the browser's recogniser, which may need internet. The full build runs speech and a small model on the device."
+- Use a font that renders Devanagari properly.
+- Add a "Try a sample" button that fills the service ticket from three built-in Marathi and Hindi sentences, so the app can be demoed without a microphone.
+
+DELIVERABLES
+The working app, a README with how to run it and the unit tests for the normalising code.
+
+Things to know before you submit it
+- Gap from the idea text: the prototype can't run your actual offline stack (IndicConformer plus a local model) inside a web builder. It uses the browser's speech recogniser, which on many phones sends audio to the cloud and rules for extraction. The banner in the prompt says so, which keeps it consistent with your claim that the real build stays on the device. If the hackathon judges the prototype directly, say this in one line in your submission.
+- Rules extraction is weaker: in your own results, the rules baseline got about 45 to 48 percent field accuracy against 87 to 97 percent for the model. The sample sentences in the "Try a sample" button should be ones the rules handle well, so the demo doesn't fail on stage.
+- Fixed number: the prompt names "three" forms and "three" sample sentences. These are content, not chapter numbers, so they're fine.

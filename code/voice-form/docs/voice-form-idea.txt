@@ -1,0 +1,9 @@
+VoiceForm: speak the form, save offline
+
+The problem: An ASHA worker visits a pregnant woman, then has to type the visit into a form on a laptop or phone. Network coverage in the field is often poor, so the form has to work offline. Typing on a phone's small keyboard while standing in a courtyard is painful. Booth-level officers and field technicians have the same trouble with their own forms. And the records they produce feed health, election and service systems that need them to be right.
+
+Why voice: Speaking is the one thing these workers already do well. Saying a name, village, weeks of pregnancy and blood pressure aloud takes seconds, in their own language, with hands busy. We think typing is the real barrier here and voice removes it.
+
+How it works: The worker speaks Marathi, Hindi or English (more languages can be added). Plain code turns spoken numbers, dates and BP readings into values. A small language model, running on the same laptop, picks out which words belong to which field, and it has to quote them. Nothing is saved until the worker confirms.
+
+Why it stays on the device: There's no cloud call at any step. Health and voter data never leave the machine and a weak network doesn't matter. The models are about 2 billion parameters or smaller, so a plain CPU laptop runs them and phone-class hardware is the goal. Each value shows the words it came from, so a mis-heard name gets caught at the confirm screen. It does data entry only, no advice.

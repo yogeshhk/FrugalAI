@@ -1,0 +1,168 @@
+{
+  "dataset_name": "finance_hinglish_eval",
+  "domain": "finance",
+  "language_pair": "en_hi",
+  "size": 20,
+  "samples": [
+    {
+      "id": "fin_eval_001",
+      "english": "Asset value minus liability equals equity.",
+      "hinglish_roman": "asset value minus liability, equity ke barabar hota hai",
+      "hinglish_devanagari": "एसेट वैल्यू माइनस लायबिलिटी, इक्विटी के बराबर होता है",
+      "technical_terms": ["asset", "liability", "equity"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_002",
+      "english": "The company declared a dividend for its shareholders.",
+      "hinglish_roman": "company ne apne shareholders ke liye ek dividend declare kiya",
+      "hinglish_devanagari": "कंपनी ने अपने शेयरहोल्डर्स के लिए एक डिविडेंड डिक्लेयर किया",
+      "technical_terms": ["dividend"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_003",
+      "english": "A diversified portfolio reduces investment risk.",
+      "hinglish_roman": "ek diversified portfolio investment risk ko kam karta hai",
+      "hinglish_devanagari": "एक डायवर्सिफाइड पोर्टफोलियो इन्वेस्टमेंट रिस्क को कम करता है",
+      "technical_terms": ["portfolio", "investment", "risk"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_004",
+      "english": "Inflation reduces the purchasing power of money.",
+      "hinglish_roman": "inflation paise ki purchasing power ko kam karti hai",
+      "hinglish_devanagari": "इन्फ्लेशन पैसे की पर्चेजिंग पावर को कम करती है",
+      "technical_terms": ["inflation"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_005",
+      "english": "Depreciation reduces the book value of an asset over time.",
+      "hinglish_roman": "depreciation samay ke saath ek asset ki book value ko kam karta hai",
+      "hinglish_devanagari": "डेप्रिसिएशन समय के साथ एक एसेट की बुक वैल्यू को कम करता है",
+      "technical_terms": ["depreciation", "book value", "asset"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_006",
+      "english": "Liquidity shows how quickly an asset can be converted to cash.",
+      "hinglish_roman": "liquidity yeh dikhati hai ki ek asset kitni jaldi cash mein convert ho sakta hai",
+      "hinglish_devanagari": "लिक्विडिटी यह दिखाती है कि एक एसेट कितनी जल्दी कैश में कन्वर्ट हो सकता है",
+      "technical_terms": ["liquidity", "asset", "cash"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_007",
+      "english": "Leverage means using borrowed capital to increase potential return.",
+      "hinglish_roman": "leverage ka matlab hai potential return badhane ke liye borrowed capital use karna",
+      "hinglish_devanagari": "लीवरेज का मतलब है पोटेंशियल रिटर्न बढ़ाने के लिए बॉरोड कैपिटल यूज़ करना",
+      "technical_terms": ["leverage", "capital", "return"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_008",
+      "english": "A bond pays fixed interest over its term.",
+      "hinglish_roman": "ek bond apne term ke dauran fixed interest deta hai",
+      "hinglish_devanagari": "एक बॉन्ड अपने टर्म के दौरान फिक्स्ड इंटरेस्ट देता है",
+      "technical_terms": ["bond", "interest"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_009",
+      "english": "The stock market reacted sharply to the interest rate decision.",
+      "hinglish_roman": "stock market ne interest rate decision par tez reaction diya",
+      "hinglish_devanagari": "स्टॉक मार्केट ने इंटरेस्ट रेट डिसीजन पर तेज़ रिएक्शन दिया",
+      "technical_terms": ["stock market", "interest rate"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_010",
+      "english": "Return on investment measures the profitability of an investment.",
+      "hinglish_roman": "return on investment ek investment ki profitability ko measure karta hai",
+      "hinglish_devanagari": "रिटर्न ऑन इन्वेस्टमेंट एक इन्वेस्टमेंट की प्रॉफिटेबिलिटी को मेजर करता है",
+      "technical_terms": ["return on investment", "investment"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_011",
+      "english": "The balance sheet shows asset, liability, and equity.",
+      "hinglish_roman": "balance sheet asset, liability aur equity dikhati hai",
+      "hinglish_devanagari": "बैलेंस शीट एसेट, लायबिलिटी और इक्विटी दिखाती है",
+      "technical_terms": ["balance sheet", "asset", "liability", "equity"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_012",
+      "english": "Cash flow tracks money moving in and out of a business.",
+      "hinglish_roman": "cash flow business mein aane aur jaane wale paise ko track karta hai",
+      "hinglish_devanagari": "कैश फ्लो बिजनेस में आने और जाने वाले पैसे को ट्रैक करता है",
+      "technical_terms": ["cash flow"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_013",
+      "english": "Market capitalization is the total value of a company's share.",
+      "hinglish_roman": "market capitalization ek company ke share ki total value hoti hai",
+      "hinglish_devanagari": "मार्केट कैपिटलाइज़ेशन एक कंपनी के शेयर की टोटल वैल्यू होती है",
+      "technical_terms": ["market capitalization", "share"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_014",
+      "english": "A mutual fund pools money from many investors.",
+      "hinglish_roman": "ek mutual fund bahut saare investors se paisa pool karta hai",
+      "hinglish_devanagari": "एक म्यूचुअल फंड बहुत सारे इन्वेस्टर्स से पैसा पूल करता है",
+      "technical_terms": ["mutual fund", "investor"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_015",
+      "english": "Venture capital funds early-stage startups.",
+      "hinglish_roman": "venture capital early-stage startups ko fund karta hai",
+      "hinglish_devanagari": "वेंचर कैपिटल अर्ली-स्टेज स्टार्टअप्स को फंड करता है",
+      "technical_terms": ["venture capital"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_016",
+      "english": "The central bank uses monetary policy to control inflation.",
+      "hinglish_roman": "central bank inflation ko control karne ke liye monetary policy use karta hai",
+      "hinglish_devanagari": "सेंट्रल बैंक इन्फ्लेशन को कंट्रोल करने के लिए मॉनेटरी पॉलिसी यूज़ करता है",
+      "technical_terms": ["monetary policy", "inflation"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_017",
+      "english": "Credit risk is the chance that a borrower will default on a loan.",
+      "hinglish_roman": "credit risk yeh chance hota hai ki ek borrower loan par default kar de",
+      "hinglish_devanagari": "क्रेडिट रिस्क यह चांस होता है कि एक बॉरोअर लोन पर डिफॉल्ट कर दे",
+      "technical_terms": ["credit risk", "loan"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_018",
+      "english": "An initial public offering lets a company raise capital from the public.",
+      "hinglish_roman": "ek initial public offering company ko public se capital raise karne deti hai",
+      "hinglish_devanagari": "एक इनिशियल पब्लिक ऑफरिंग कंपनी को पब्लिक से कैपिटल रेज़ करने देती है",
+      "technical_terms": ["initial public offering", "capital"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_019",
+      "english": "A bear market means falling prices and low investor confidence.",
+      "hinglish_roman": "ek bear market ka matlab hai girti hui prices aur kam investor confidence",
+      "hinglish_devanagari": "एक बियर मार्केट का मतलब है गिरती हुई प्राइसेज़ और कम इन्वेस्टर कॉन्फिडेंस",
+      "technical_terms": ["bear market", "investor"],
+      "domain": "finance"
+    },
+    {
+      "id": "fin_eval_020",
+      "english": "Working capital is needed to fund daily business operations.",
+      "hinglish_roman": "daily business operations ko fund karne ke liye working capital chahiye hota hai",
+      "hinglish_devanagari": "डेली बिजनेस ऑपरेशंस को फंड करने के लिए वर्किंग कैपिटल चाहिए होता है",
+      "technical_terms": ["working capital"],
+      "domain": "finance"
+    }
+  ]
+}

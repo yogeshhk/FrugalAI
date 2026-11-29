@@ -38,6 +38,11 @@ helpline:
     - My tractor engine will not start.
     - How do I apply for PM-KISAN?
 
+# The research and code-review agents (wfagent/agents.py); they use the llm section above.
+agents:
+  research_max_tokens: 400          # reply limit for each of the three research steps
+  review_max_tokens: 350            # reply limit for the review feedback
+
 # The FAQ intake (faqintake).
 faq:
   sample: sample_faqs               # the invented sample entries, used when no folder of your own is set

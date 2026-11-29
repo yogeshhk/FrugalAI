@@ -1,0 +1,279 @@
+# Programming Domain Glossary
+# Terms listed here are bracketed before LLM translation so they are
+# preserved as English technical terms in the output.
+#
+# WHAT TO PUT HERE: Nouns, concepts, data structures, proper technical names
+#  , things whose English form professionals actually use when speaking.
+#
+# WHAT NOT TO PUT HERE: Verbs (iterate, compile, assign, return...)
+#  , the LLM translates these naturally with correct conjugation and
+#   produces proper Devanagari (इटरेट करता है, कंपाइल करता है, etc.)
+
+domain: programming
+version: "2.2"
+
+# Single-word terms (unigrams), nouns and concepts only
+terms:
+  # Core OOP
+  - variable
+  - variables
+  - function
+  - functions
+  - class
+  - classes
+  - object
+  - objects
+  - method
+  - methods
+  - instance
+  - instances
+  - inheritance
+  - polymorphism
+  - encapsulation
+  - constructor
+  - destructor
+  - property
+  - attribute
+
+  # Data structures
+  - array
+  - arrays
+  - list
+  - lists
+  - dictionary
+  - tuple
+  - set
+  - stack
+  - queue
+  - node
+  - nodes
+  - iterator
+  - iterators
+  - generator
+  - generators
+  - yield
+  - index
+  - indices
+  - element
+  - length
+  - size
+  - capacity
+  - value
+  - values
+
+  # Types & primitives
+  - string
+  - strings
+  - integer
+  - integers
+  - boolean
+  - pointer
+  - reference
+  - constant
+  - operator
+  - operand
+
+  # Control flow (nouns/names only, not verbs)
+  - loop
+  - loops
+  - condition
+  - conditions
+  - expression
+  - statement
+  - block
+  - scope
+  - global
+  - local
+  - static
+  - exception
+  - exceptions
+
+  # Language / tooling
+  - syntax
+  - runtime
+  - memory
+  - algorithm
+  - error
+  - errors
+  - compiler
+  - package
+  - module
+  - modules
+  - library
+  - framework
+  - API
+  - SDK
+  - callback
+  - thread
+  - event
+  - handler
+  - decorator
+  - annotation
+
+  # Web / backend
+  - server
+  - client
+  - database
+  - query
+  - table
+  - row
+  - column
+  - constraint
+  - schema
+  - migration
+  - token
+  - session
+  - cookie
+  - cache
+  - request
+  - response
+  - header
+  - body
+  - payload
+  - endpoint
+  - route
+  - controller
+  - service
+  - repository
+  - model
+  - view
+  - template
+  - middleware
+  - router
+
+# Compound terms (bigrams, trigrams), noun phrases only
+compound_terms:
+  # Generators & iterators
+  - yield statement
+  - generator expression
+  - generator function
+  - lazy evaluation
+
+  # Loops & control flow
+  - for loop
+  - while loop
+  - do while loop
+  - if statement
+  - else statement
+  - elif statement
+  - switch statement
+  - case statement
+
+  # Exception handling
+  - try catch
+  - try except
+  - finally block
+  - try catch block
+  - error handling
+  - exception handling
+
+  # Variable kinds
+  - member variable
+  - member variables
+  - class variable
+  - class variables
+  - instance variable
+  - instance variables
+  - local variable
+  - local variables
+  - global variable
+  - global variables
+  - static variable
+  - static variables
+  - constant variable
+  - constant variables
+
+  # Types & signatures
+  - data type
+  - return type
+  - parameter type
+
+  # Calls & definitions
+  - function call
+  - method call
+  - function definition
+  - method definition
+  - class definition
+
+  # OOP concepts
+  - object oriented
+  - object-oriented programming
+  - inheritance hierarchy
+  - method overriding
+  - method overloading
+  - access modifier
+  - public method
+  - private method
+  - protected method
+  - abstract class
+  - interface class
+  - abstract method
+  - virtual method
+  - static method
+  - instance method
+  - getter setter
+
+  # Function types
+  - callback function
+  - anonymous function
+  - arrow function
+  - lambda function
+  - higher order function
+  - pure function
+  - recursive function
+
+  # Scope
+  - variable scope
+  - global scope
+  - local scope
+  - block scope
+  - function scope
+
+  # Errors & edge cases
+  - syntax error
+  - runtime error
+  - null pointer
+  - memory leak
+  - infinite loop
+  - nested loop
+  - compile time
+  - run time
+  - source code
+
+  # Events
+  - event handler
+
+  # Web / API
+  - database connection
+  - sql query
+  - rest api
+  - http request
+  - http response
+  - json data
+  - xml data
+  - api endpoint
+  - web service
+  - client server
+  - front end
+  - back end
+  - full stack
+
+  # Testing
+  - unit test
+  - integration test
+  - test case
+  - test suite
+  - mock object
+  - test driven development
+
+  # Dev practices
+  - continuous integration
+  - version control
+  - code review
+
+  # Design patterns
+  - design pattern
+  - singleton pattern
+  - factory pattern
+  - observer pattern
+  - mvc pattern

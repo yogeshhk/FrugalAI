@@ -175,6 +175,29 @@ one live run answered correctly (call counts, tokens and time pending: earlier r
 evaluation (`eval/cases.json`, `python -m wfagent eval`, needs LM Studio) has not been run; `results/results_scripted_plumbing.csv` holds a scripted-model run
 that only checks the plumbing and is not a model result (a real run writes `results/results.csv`). Print the graph with `python -m wfagent graph`.
 
+## Research and code-review agents (from the former AIOOLL repo)
+
+`wfagent/agents.py` holds two more graph patterns, ported from AIOOLL's agents module. The model is the `llm` section
+of `config.yaml` through `frugalai_common.chat.make_chat` (LM Studio by default), not Ollama; reply limits are in the
+`agents` section.
+
+- `ResearchAgent`: a linear graph, plan, then research, then synthesize; three model calls. It has no retrieval, so
+  its "facts" are what the model remembers and must be checked.
+- `CodeReviewAgent`: a branching graph. Plain code parses the Python (it never runs it) and picks the branch: a
+  syntax error is major, more than five lines with no function is minor, anything else passes; the model only writes
+  the feedback for that branch.
+- Four tools without a model: `calculator` (parses the expression and allows only numbers, arithmetic and a fixed
+  list of math functions, with a cap on exponents; no `eval`), `word_counter`, `python_syntax_checker`,
+  `text_summarizer` (first, middle and last long sentence).
+
+```bash
+python -m wfagent research "quantised language models"     # needs LM Studio; --fake for an offline run
+python -m wfagent review path/to/file.py                   # the file is parsed, never run
+```
+
+Not measured yet: no run against a real model has been recorded (pending). The offline tests
+(`tests/test_wfagent_agents.py`) use the fake chat kind.
+
 ## Notes
 - `eval/intake_cases.json` was written by Claude and not reviewed; gold labels are only covered or new. The topic-drift threshold was set on the 24 first-version drafts (in-sample).
 - The workflow does the mechanical half of the skill; judgment and fact checking stay with the author or a stronger model, and every draft is marked unverified. The graph reads the

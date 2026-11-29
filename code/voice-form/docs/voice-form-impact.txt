@@ -1,0 +1,12 @@
+Who benefits: ASHA workers, booth-level officers and field technicians are the first group. They fill forms standing in a courtyard or a lane, on a phone, often with weak network and often in Marathi or Hindi on a keyboard built for English. The second group is everyone who relies on what they record. A pregnant woman's visit, a voter's entry or a service request is only useful if it is entered correctly.
+
+What changes: Today a worker types a visit later, from memory, or types slowly and gives up on some fields. With VoiceForm, the worker says the name, village, weeks of pregnancy and blood pressure aloud, in their own language. The form fills itself and shows the exact words each value came from. Anything missing becomes a short follow-up question. Nothing is saved until the worker confirms. All of it runs on the device, so a weak network does not
+matter and health and voter data never leave the machine.
+
+How we would know: We would measure four things, each against a typing baseline:
+- Time to complete one form.
+- Corrections per form at the confirm screen. 
+- Share of forms correct at first confirm.
+- Records saved with zero network calls. The app already counts blocked connections.
+
+Honest limit: Real speech, other accents and field noise are not measured so far, not a proven field result.

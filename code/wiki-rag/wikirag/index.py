@@ -89,21 +89,38 @@ class WikiIndex:
 
         for rel in changed:
             text = (wiki / rel).read_text(encoding="utf-8", errors="replace")
-            new_chunks = chunk_markdown(text, rel, self.max_chars)
-            vecs: List[Optional[List[float]]] = [None] * len(new_chunks)
-            if embedder and new_chunks:
-                got: List[List[float]] = []
-                for start in range(0, len(new_chunks), 16):
-                    batch = [doc_prefix + c.index_text() for c in new_chunks[start:start + 16]]
-                    got.extend(embedder(batch))
-                vecs = list(got)
-            self.chunks.extend(new_chunks)
-            self.vectors.extend(vecs)
+            self._append(chunk_markdown(text, rel, self.max_chars), embedder, doc_prefix)
 
         self.manifest = found
         self._bm25 = None
         return {"added": added, "updated": updated, "removed": removed,
                 "unchanged": len(found) - len(changed), "chunks": len(self.chunks)}
+
+    def _append(self, new_chunks: List[Chunk], embedder: Optional[Embedder], doc_prefix: str) -> None:
+        vecs: List[Optional[List[float]]] = [None] * len(new_chunks)
+        if embedder and new_chunks:
+            got: List[List[float]] = []
+            for start in range(0, len(new_chunks), 16):
+                batch = [doc_prefix + c.index_text() for c in new_chunks[start:start + 16]]
+                got.extend(embedder(batch))
+            vecs = list(got)
+        self.chunks.extend(new_chunks)
+        self.vectors.extend(vecs)
+
+    def add_text(self, text: str, source: str, embedder: Optional[Embedder] = None, doc_prefix: str = "") -> int:
+        """Index a text that is not a file in the folder (pasted while running). Returns the number of chunks.
+
+        Adding the same source again replaces its chunks. A later sync leaves it alone, because sync only touches
+        sources it found in the folder. A source name that is already a note in the folder is refused."""
+        if source in self.manifest:
+            raise ValueError("%r is a note in the folder; edit the file instead" % source)
+        keep = [i for i, c in enumerate(self.chunks) if c.source != source]
+        self.chunks = [self.chunks[i] for i in keep]
+        self.vectors = [self.vectors[i] for i in keep]
+        new_chunks = chunk_markdown(text, source, self.max_chars)
+        self._append(new_chunks, embedder, doc_prefix)
+        self._bm25 = None
+        return len(new_chunks)
 
     # ----- search -------------------------------------------------------------------------------
     def _bm25_model(self) -> BM25:

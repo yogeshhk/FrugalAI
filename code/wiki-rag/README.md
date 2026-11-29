@@ -15,7 +15,9 @@ standard scientific packages. Start here for text notes; start there when the an
 ## How it works
 
 1. **Index.** Notes are split by heading and paragraph into chunks of at most 800 characters. A manifest of
-   file modification times means only new or changed notes are re-read.
+   file modification times means only new or changed notes are re-read. While running, `WikiRag.add_note` saves a
+   new note and indexes it at once; `WikiRag.add_document` indexes pasted text without writing a file (it lasts as
+   long as the index; the idea comes from the former AIOOLL repo's RAG module).
 2. **Retrieve.** BM25 ranks chunks by word match. It is pure Python and needs no model, so it costs almost
    nothing on an old laptop. Optionally, embeddings from the backend (for example nomic-embed-text in LM
    Studio) are fused with BM25 by reciprocal rank fusion.

@@ -56,7 +56,7 @@ point folds into slide 5, state space models are dropped, and the energy-per-tas
 | # | Slide | Content | Source |
 |---|-------|---------|--------|
 | 22 | The Platform Map | TikZ diagram of the five platforms, by memory and power | own diagram |
-| 23 | Old Laptop, CPU Only | AIOOLL on an i3-8130U, 8 GB (about 8 tok/s for Gemma2 2B, as that repo reports); our harness: 53.7 tok/s median for Qwen3 1.7B on a 16 GB PC; Gemma 2 2B number measured after download | AIOOLL README, FrugalAI results |
+| 23 | Old Laptop, CPU Only | Old laptop, i3-8130U, 8 GB: tokens per second pending (not yet measured with the FrugalAI harness); our harness: 53.7 tok/s median for Qwen3 1.7B on a 16 GB PC; Gemma 2 2B number measured after download | code/common/devices/old-dell.md, FrugalAI results |
 | 24 | Raspberry Pi 5 | 2.4 GHz quad-core Cortex-A76, 1 to 16 GB RAM, 5 V 5 A supply, active cooling advised; not yet measured by us | N4 |
 | 25 | Phones | On-device inference; pointer to the mobile LLM list; our M4 roadmap item | related lists in AWESOME.md |
 | 26 | Microcontrollers: TinyML | Arduino Nano 33 BLE Sense: nRF52840, 64 MHz Cortex-M4F, 256 KB RAM, 1 MB flash, microphone and IMU; keyword spotting and sensor tasks | N5, N6 |
@@ -65,7 +65,7 @@ point folds into slide 5, state space models are dropped, and the energy-per-tas
 | # | Slide | Content | Source |
 |---|-------|---------|--------|
 | 27 | Offline Wiki on an Old Laptop | BM25 plus a small model; 10 of 10 sample questions found at rank 1; retrieval under 1 ms | recipes/offline-wiki-rag |
-| 28 | AIOOLL | Six modules of AI on an old Linux laptop | AIOOLL README |
+| 28 | AI on an Old Laptop, No Model Server | classic-ml, cpu-deep-learning and classic-vision (from the former AIOOLL repo, now merged) | code/classic-ml, code/cpu-deep-learning, code/classic-vision READMEs |
 | 29 | A Workflow with a Small Model | LangGraph workflow node on Gemma 2 2B, one model variable; real numbers after download | Code/langgraph |
 | 30 | The Awesome List | AWESOME.md sections and entry criteria | AWESOME.md |
 

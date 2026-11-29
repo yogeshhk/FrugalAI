@@ -36,7 +36,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Old Laptop, CPU Only}
 \begin{itemize}
-\item AIOOLL (AI on an old Linux laptop): Intel i3-8130U, 8 GB RAM, SSD; about 8 tokens per second for Gemma 2 2B.
+\item Old Linux laptop (Intel i3-8130U, 8 GB RAM, SSD, CPU only): tokens per second pending, not yet measured with the FrugalAI harness.
 % [upgrade-deck: rewritten 2026-11-08 | Task 5c | four sentences in one bullet]
 % \item The FrugalAI harness on a 10-core, 16 GB Windows PC that also has a small NVIDIA GPU (GeForce MX570, 2 GB), which LM Studio can use. Median decode speed with the GPU off (15 runs, one model loaded): Qwen3 1.7B 20.3 tokens per second, Gemma 2 2B 10.9. With the GPU on: 54.0 and 12.2. Engine memory about 2.1 GB and 3.4 GB.
 \item FrugalAI harness, a 10-core, 16 GB Windows PC, CPU only, median of 15 runs: Qwen3 1.7B 20.3 tokens per second, Gemma 2 2B 10.9.
@@ -49,7 +49,7 @@
 % \item This is a development machine, not a frugal-tier device. The small GPU helps Qwen3, which fits in its 2 GB, about 2.7 times; it barely helps Gemma, which does not fit.
 % \item The old Dell laptop and the Raspberry Pi: not measured yet. The method is written first (decode speed, first-token time, peak memory, a median over repeats).
 \end{itemize}
-{\tiny (Ref: AIOOLL README, as reported there; FrugalAI benchmarks, 19 October 2026)}
+{\tiny (Ref: FrugalAI benchmarks, 19 October 2026; code/common/devices/old-dell.md)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

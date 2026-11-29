@@ -1,0 +1,148 @@
+# Finance Domain Glossary
+# Plain list of finance terms (unigrams, bigrams, n-grams)
+# These terms will be preserved in English and bracketed during translation
+
+domain: finance
+version: "2.0"
+
+# Single-word terms (unigrams)
+terms:
+  - asset
+  - liability
+  - equity
+  - dividend
+  - portfolio
+  - inflation
+  - depreciation
+  - amortization
+  - liquidity
+  - leverage
+  - collateral
+  - revenue
+  - profit
+  - audit
+  - budget
+  - mortgage
+  - interest
+  - yield
+  - volatility
+  - benchmark
+  - derivative
+  - hedge
+  - bond
+  - stock
+  - index
+  - recession
+  - deficit
+  - surplus
+  - subsidy
+  - tariff
+  - cash
+  - capital
+  - investment
+  - saving
+  - loan
+  - credit
+  - debit
+  - tax
+  - VAT
+  - GST
+  - income
+  - expense
+  - cost
+  - price
+  - value
+  - worth
+  - gain
+  - loss
+  - risk
+  - return
+  - share
+  - market
+  - trade
+  - broker
+  - investor
+  - issuer
+  - buyer
+  - seller
+  - bidder
+  - offer
+  - demand
+  - supply
+
+# Compound terms (bigrams, trigrams, n-grams)
+compound_terms:
+  - return on investment
+  - profit and loss
+  - balance sheet
+  - cash flow
+  - net worth
+  - gross profit
+  - net profit
+  - market cap
+  - market capitalization
+  - earnings per share
+  - price to earnings
+  - interest rate
+  - exchange rate
+  - fiscal policy
+  - monetary policy
+  - capital gains
+  - capital expenditure
+  - working capital
+  - fixed income
+  - mutual fund
+  - hedge fund
+  - venture capital
+  - private equity
+  - initial public offering
+  - bear market
+  - bull market
+  - stock market
+  - bond market
+  - money market
+  - capital market
+  - foreign exchange
+  - consumer price index
+  - wholesale price index
+  - gross domestic product
+  - net domestic product
+  - fiscal year
+  - financial year
+  - annual report
+  - quarterly report
+  - balance of trade
+  - current account
+  - capital account
+  - foreign direct investment
+  - portfolio investment
+  - risk management
+  - credit risk
+  - market risk
+  - operational risk
+  - liquidity risk
+  - interest rate risk
+  - currency risk
+  - credit rating
+  - credit score
+  - default risk
+  - sovereign debt
+  - corporate debt
+  - government bond
+  - treasury bond
+  - municipal bond
+  - junk bond
+  - investment grade
+  - dividend yield
+  - price to book
+  - price to sales
+  - enterprise value
+  - book value
+  - market value
+  - face value
+  - par value
+  - call option
+  - put option
+  - futures contract
+  - forward contract
+  - swap agreement

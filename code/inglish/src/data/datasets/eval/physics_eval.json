@@ -1,0 +1,168 @@
+{
+  "dataset_name": "physics_hinglish_eval",
+  "domain": "physics",
+  "language_pair": "en_hi",
+  "size": 20,
+  "samples": [
+    {
+      "id": "phys_eval_001",
+      "english": "Force is equal to mass times acceleration.",
+      "hinglish_roman": "force, mass aur acceleration ke product ke barabar hota hai",
+      "hinglish_devanagari": "फोर्स, मास और एक्सीलरेशन के प्रोडक्ट के बराबर होता है",
+      "technical_terms": ["force", "mass", "acceleration"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_002",
+      "english": "Kinetic energy depends on velocity and mass.",
+      "hinglish_roman": "kinetic energy velocity aur mass par depend karti hai",
+      "hinglish_devanagari": "काइनेटिक एनर्जी वेलोसिटी और मास पर डिपेंड करती है",
+      "technical_terms": ["kinetic energy", "velocity", "mass"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_003",
+      "english": "Newton's law describes the relationship between force and acceleration.",
+      "hinglish_roman": "newton's law force aur acceleration ke beech ka relationship describe karta hai",
+      "hinglish_devanagari": "न्यूटन्स लॉ फोर्स और एक्सीलरेशन के बीच का रिलेशनशिप डिस्क्राइब करता है",
+      "technical_terms": ["newton's law", "force", "acceleration"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_004",
+      "english": "The electric field around a charge decreases with distance.",
+      "hinglish_roman": "charge ke around electric field distance ke saath kam hota hai",
+      "hinglish_devanagari": "चार्ज के अराउंड इलेक्ट्रिक फील्ड डिस्टेंस के साथ कम होता है",
+      "technical_terms": ["electric field", "charge"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_005",
+      "english": "Gravity pulls objects toward the center of mass.",
+      "hinglish_roman": "gravity objects ko center of mass ki taraf kheenchti hai",
+      "hinglish_devanagari": "ग्रेविटी ऑब्जेक्ट्स को सेंटर ऑफ मास की तरफ खींचती है",
+      "technical_terms": ["gravity", "center of mass"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_006",
+      "english": "Angular momentum is conserved in a closed system.",
+      "hinglish_roman": "angular momentum ek closed system mein conserve hota hai",
+      "hinglish_devanagari": "एंगुलर मोमेंटम एक क्लोज्ड सिस्टम में कंजर्व होता है",
+      "technical_terms": ["angular momentum"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_007",
+      "english": "Friction opposes the relative motion between two surfaces.",
+      "hinglish_roman": "friction do surfaces ke beech relative motion ko oppose karta hai",
+      "hinglish_devanagari": "फ्रिक्शन दो सर्फेसेज़ के बीच रिलेटिव मोशन को अपोज़ करता है",
+      "technical_terms": ["friction"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_008",
+      "english": "The wavelength of visible light ranges from 400 to 700 nanometers.",
+      "hinglish_roman": "visible light ki wavelength 400 se 700 nanometers tak hoti hai",
+      "hinglish_devanagari": "विज़िबल लाइट की वेवलेंथ 400 से 700 नैनोमीटर्स तक होती है",
+      "technical_terms": ["wavelength", "visible light"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_009",
+      "english": "Ohm's law relates voltage, current, and resistance.",
+      "hinglish_roman": "ohm's law voltage, current aur resistance ko relate karta hai",
+      "hinglish_devanagari": "ओम्स लॉ वोल्टेज, करंट और रेजिस्टेंस को रिलेट करता है",
+      "technical_terms": ["ohm's law", "voltage", "current", "resistance"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_010",
+      "english": "A capacitor stores energy in an electric field.",
+      "hinglish_roman": "capacitor electric field mein energy store karta hai",
+      "hinglish_devanagari": "कैपेसिटर इलेक्ट्रिक फील्ड में एनर्जी स्टोर करता है",
+      "technical_terms": ["capacitor", "electric field", "energy"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_011",
+      "english": "Nuclear fusion powers the sun.",
+      "hinglish_roman": "nuclear fusion sooraj ko power karta hai",
+      "hinglish_devanagari": "न्यूक्लियर फ्यूज़न सूरज को पावर करता है",
+      "technical_terms": ["nuclear fusion"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_012",
+      "english": "The speed of light is a universal constant.",
+      "hinglish_roman": "speed of light ek universal constant hai",
+      "hinglish_devanagari": "स्पीड ऑफ लाइट एक यूनिवर्सल कॉन्स्टेंट है",
+      "technical_terms": ["speed of light"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_013",
+      "english": "Quantum mechanics describes the behavior of a particle at a very small scale.",
+      "hinglish_roman": "quantum mechanics ek particle ke behavior ko bahut chhote scale par describe karta hai",
+      "hinglish_devanagari": "क्वांटम मैकेनिक्स एक पार्टिकल के बिहेवियर को बहुत छोटे स्केल पर डिस्क्राइब करता है",
+      "technical_terms": ["quantum mechanics", "particle"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_014",
+      "english": "An electron has a negative charge.",
+      "hinglish_roman": "electron ka charge negative hota hai",
+      "hinglish_devanagari": "इलेक्ट्रॉन का चार्ज नेगेटिव होता है",
+      "technical_terms": ["electron", "charge"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_015",
+      "english": "A nucleus contains a proton and a neutron.",
+      "hinglish_roman": "ek nucleus mein ek proton aur ek neutron hote hain",
+      "hinglish_devanagari": "एक न्यूक्लियस में एक प्रोटॉन और एक न्यूट्रॉन होते हैं",
+      "technical_terms": ["nucleus", "proton", "neutron"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_016",
+      "english": "Torque is the rotational equivalent of force.",
+      "hinglish_roman": "torque force ka rotational equivalent hai",
+      "hinglish_devanagari": "टॉर्क फोर्स का रोटेशनल इक्विवेलेंट है",
+      "technical_terms": ["torque", "force"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_017",
+      "english": "Thermal equilibrium occurs when two objects reach the same temperature.",
+      "hinglish_roman": "thermal equilibrium tab hota hai jab do objects same temperature tak pahunchte hain",
+      "hinglish_devanagari": "थर्मल इक्विलिब्रियम तब होता है जब दो ऑब्जेक्ट्स सेम टेम्परेचर तक पहुंचते हैं",
+      "technical_terms": ["thermal equilibrium", "temperature"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_018",
+      "english": "The photoelectric effect proves that light behaves like a particle.",
+      "hinglish_roman": "photoelectric effect prove karta hai ki light ek particle ki tarah behave karti hai",
+      "hinglish_devanagari": "फोटोइलेक्ट्रिक इफेक्ट प्रूव करता है कि लाइट एक पार्टिकल की तरह बिहेव करती है",
+      "technical_terms": ["photoelectric effect", "particle"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_019",
+      "english": "Entropy always increases in an isolated system.",
+      "hinglish_roman": "ek isolated system mein entropy hamesha increase hoti hai",
+      "hinglish_devanagari": "एक आइसोलेटेड सिस्टम में एंट्रॉपी हमेशा इंक्रीज़ होती है",
+      "technical_terms": ["entropy"],
+      "domain": "physics"
+    },
+    {
+      "id": "phys_eval_020",
+      "english": "A transistor acts as a switch or amplifier in a circuit.",
+      "hinglish_roman": "ek transistor circuit mein switch ya amplifier ki tarah kaam karta hai",
+      "hinglish_devanagari": "एक ट्रांजिस्टर सर्किट में स्विच या एम्पलीफायर की तरह काम करता है",
+      "technical_terms": ["transistor", "circuit"],
+      "domain": "physics"
+    }
+  ]
+}

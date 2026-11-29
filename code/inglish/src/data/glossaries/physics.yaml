@@ -1,0 +1,121 @@
+# Physics Domain Glossary
+# Plain list of physics terms (unigrams, bigrams, n-grams)
+# These terms will be preserved in English and bracketed during translation
+
+domain: physics
+version: "2.0"
+
+# Single-word terms (unigrams)
+terms:
+  - force
+  - mass
+  - velocity
+  - acceleration
+  - momentum
+  - energy
+  - work
+  - power
+  - pressure
+  - temperature
+  - wavelength
+  - frequency
+  - amplitude
+  - voltage
+  - current
+  - resistance
+  - charge
+  - field
+  - gravity
+  - friction
+  - density
+  - displacement
+  - torque
+  - inertia
+  - entropy
+  - photon
+  - electron
+  - proton
+  - neutron
+  - nucleus
+  - atom
+  - molecule
+  - particle
+  - wave
+  - vector
+  - scalar
+  - dimension
+  - unit
+  - quantum
+  - relativity
+  - physics
+  - mechanic
+  - optics
+  - thermodynamics
+  - electromagnetism
+  - magnet
+  - circuit
+  - capacitor
+  - inductor
+  - transistor
+  - diode
+  - sensor
+  - actuator
+  - impulse
+  - collision
+  - equilibrium
+
+# Compound terms (bigrams, trigrams, n-grams)
+compound_terms:
+  - kinetic energy
+  - potential energy
+  - newton's law
+  - ohm's law
+  - electric field
+  - magnetic field
+  - electromagnetic wave
+  - wave-particle duality
+  - center of mass
+  - center of gravity
+  - angular momentum
+  - angular velocity
+  - free fall
+  - terminal velocity
+  - simple harmonic motion
+  - thermal equilibrium
+  - specific heat
+  - refractive index
+  - total internal reflection
+  - nuclear fission
+  - nuclear fusion
+  - speed of light
+  - gravitational potential
+  - electric potential
+  - magnetic flux
+  - law of motion
+  - universal gravitation
+  - conservation of energy
+  - conservation of momentum
+  - principle of superposition
+  - doppler effect
+  - photoelectric effect
+  - quantum mechanics
+  - special relativity
+  - general relativity
+  - black body radiation
+  - standing wave
+  - longitudinal wave
+  - transverse wave
+  - mechanical wave
+  - electromagnetic spectrum
+  - visible light
+  - infrared radiation
+  - ultraviolet radiation
+  - electric circuit
+  - parallel circuit
+  - series circuit
+  - magnetic force
+  - lorentz force
+  - faraday's law
+  - lenz's law
+  - gauss's law
+  - maxwell's equations

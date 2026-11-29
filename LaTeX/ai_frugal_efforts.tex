@@ -26,14 +26,14 @@
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{AIOOLL: AI on an Old Linux Laptop}
+\begin{frame}[fragile]\frametitle{AI on an Old Laptop, No Model Server}
 \begin{itemize}
-\item Six independent modules, each with a runnable driver, tests and a Streamlit UI: classical ML, deep learning, RAG, agents, computer vision, local LLM inference.
-\item Local models through Ollama; the README lists Gemma 2 2B, Qwen2 1.5B, TinyLlama 1.1B, Phi-3 Mini 3.8B and an embedding model.
-\item Offline by design: no module may need the internet at run time.
-\item Open source (MIT), and the first entry in the FrugalAI awesome list.
+\item Three projects, each with a runnable core, tests and a Streamlit page: classic ML (scikit-learn), CPU deep learning (a small LSTM and MLP in PyTorch), classic vision (OpenCV).
+\item Retrieval and agent pieces folded into the wiki Q\&A and workflow-agent projects; a benchmark leaderboard in the shared code.
+\item Offline by design: no project may need the internet at run time.
+\item Open source (MIT); grew out of the earlier AIOOLL (AI on an old Linux laptop) repo, now merged.
 \end{itemize}
-{\tiny (Ref: github.com/yogeshhk/AIOOLL)}
+{\tiny (Ref: FrugalAI repository, code/classic-ml, code/cpu-deep-learning, code/classic-vision)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
