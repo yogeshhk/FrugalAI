@@ -1,6 +1,6 @@
 # Project: classic-ml
 
-> Status: built: yes | measured: no (pending) | reviewed-by-author: no | needs LM Studio: no
+> Status: built: yes | measured: one run on a laptop, old laptop pending | reviewed-by-author: no | needs LM Studio: no
 
 Classical machine learning with scikit-learn on a CPU-only machine: spam detection and house price regression,
 each comparing a few algorithms. It shows how much a plain, well-validated model does before any language model is
@@ -46,7 +46,11 @@ for both regressors, and a larger, newer house must cost more than a small old o
 scores and training times of a run on the machine in front of you, never typed-in numbers.
 
 ## Measured resource use
-Pending. No training time or memory figure has been recorded on a named device yet.
+One run, 2026-11-29, on a laptop with a 12th Gen Intel Core i7-1255U (12 logical cores, 16 GB RAM), CPU only,
+`python classicml.py` with the settings in `config.yaml`: the whole script (both tasks, all algorithms,
+cross-validation, saving models and plots) took 2.3 s wall time with a 198 MB peak working set of the Python
+process. The slowest single fit was Random Forest on the spam set, 0.113 s. One run, not a median. The old laptop
+(8 GB, CPU only) is still pending.
 
 ## Limits
 - The spam set has a few dozen messages and the house set is synthetic: high scores here say little about real data.

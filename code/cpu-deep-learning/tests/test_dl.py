@@ -12,7 +12,7 @@ def test_settings_come_from_config_yaml_and_fall_back(tmp_path):
     cfg = tmp_path / "c.yaml"
     cfg.write_text("lstm:\n  epochs: 5\n", encoding="utf-8")
     s = load_settings(cfg)
-    assert s["lstm"]["epochs"] == 5 and s["lstm"]["hidden_dim"] == 64 and s["cpu"]["threads"] >= 1
+    assert s["lstm"]["epochs"] == 5 and s["lstm"]["hidden_dim"] == 48 and s["cpu"]["threads"] >= 1
 
 
 def test_tabular_mlp_trains_from_its_own_data_file():

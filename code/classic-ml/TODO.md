@@ -2,4 +2,4 @@
 
 Open actions only, one line each. Results live in `README.md`.
 
-- [ ] Time `python classicml.py` (training and peak RAM) on a named device, such as the old laptop; record it in the README.
+- [ ] Time `python classicml.py` (training and peak RAM) on the old laptop (8 GB, CPU only); add it to the README.

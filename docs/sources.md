@@ -486,6 +486,62 @@ tag gpl-3.0. None of this makes a Sarvam small model fit the `AWESOME.md` criter
 downloadable weights): no Edge weights exist, and `sarvam-1` is non-commercial. Nothing was run, so no speed or
 quality figure is taken from these pages.
 
+<a id="s62"></a>
+## S62. Stanford HAI: AI Index Report 2026, Economy chapter
+Publisher: Stanford Institute for Human-Centered AI. URL: https://hai.stanford.edu/ai-index/2026-ai-index-report/economy.
+Read 2026-11-29. Used for: the deck's Why opening. The page says the United States leads "in global private AI
+investment, committing 23 times more than China"; its chart gives US AI investment of 285.88 billion USD in 2025,
+China 12.41 billion and Europe 20.92 billion; global private AI investment 344.66 billion; total corporate AI
+investment a record 581.69 billion (mergers and acquisitions 214.44 billion). The page warns that private figures
+likely understate China, whose government guidance funds put an estimated 184 billion into AI firms between 2000 and
+2023. So the US figure is hundreds of billions a year, not trillions.
+
+<a id="s63"></a>
+## S63. PIB Backgrounder: 12 Years of PM Jan Dhan Yojana
+Publisher: Press Information Bureau, Government of India. Date: 27 August 2026. URL:
+https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9716_20260827_14055201.pdf. Read 2026-11-29
+(first two pages). Used for: "PM-JDY accounts have grown from 14.72 crore in 2015 to 59.09 crore as of 19th August
+2026, with 32.92 crore female beneficiaries". These are accounts, not unique people, and they are people now inside
+the banking system, so the figure cannot stand for "500 million unbanked".
+
+<a id="s64"></a>
+## S64. The "invents, scales" line: Asia Times and The Generalist
+Jan Krikke, "India's AI moment more about deployment than discovery", Asia Times, 17 July 2026, URL:
+https://asiatimes.com/2026/07/indias-ai-moment-more-about-deployment-than-discovery/: "Put simply, America invents.
+China scales. India integrates." stated in the author's own voice, no source named. Mario Gabriele, "America Invents,
+China Applies", The Generalist, 26 June 2026, URL: https://www.generalist.com/p/generalist-intelligence-june-26 (free
+part only): calls "America invents, China applies" something "old China hands often say". Read 2026-11-29. Used for:
+the attribution note on the deck's opening line. No single originator found; the two-country saying predates both.
+
+<a id="s65"></a>
+## S65. Stanford HAI: AI Index Report 2026, Research and Development chapter
+Publisher: Stanford Institute for Human-Centered AI. URL:
+https://hai.stanford.edu/ai-index/2026-ai-index-report/research-and-development. Read 2026-11-29. Used for: the chart
+of "net flows of AI authors and inventors across 19 countries, 2010-25", whose caption says "India's sharply negative
+flow rebounds near the end"; and "The number of AI researchers and developers moving to the United States has dropped
+89% since 2017." The page gives no India count or rank; those come from [S66](sources.md#s66) (to verify in the full
+report, whose chapter PDF was not found).
+
+<a id="s66"></a>
+## S66. ThePrint: IndiaAI Mission compute subsidy analysis
+Vrinda Tulsian, "IndiaAI Mission: 9 model builders get Rs 1,058 cr of govt's compute subsidy, researchers only Rs 10
+cr", ThePrint, 20 October 2026. URL:
+https://theprint.in/tech/indiaai-mission-9-model-builders-get-rs-1058-cr-of-govts-compute-subsidy-researchers-only-rs-10-cr/3076401/.
+Read 2026-11-29. Used for: its analysis of all 304 approvals on the IndiaAI Compute Portal (as updated 8 October
+2026): Rs 1,058 crore of Rs 1,275 crore committed (83 percent) to 16 foundation-model approvals; Rs 10.14 crore
+(0.8 percent) to researchers, students and fellows; mission outlay Rs 10,372 crore approved March 2024; most users
+get 40 percent paid. Also, attributed to the AI Index 2026: India had 50,460 AI authors and inventors in 2025, second
+after the US, and the largest net outflow of AI talent of any country the report tracked (to verify in the report).
+
+<a id="s67"></a>
+## S67. Hugging Face model card: EmbeddingNandi-150M
+Publisher: FrontiersMind. URL: https://huggingface.co/FrontiersMind/EmbeddingNandi-150M. Read 2026-11-29. Used for:
+the embedding-model trial in `TODO.md`. Apache-2.0; 146M parameters (150M in the intro table); built on NandiBERT-150M;
+768 dimensions (Matryoshka 512, 256, 128); 16,384-token context; English, 13 Indic languages in native script
+(Marathi and Hindi included), romanized Indic, Arabic, Indonesian and Malay. Loads with sentence-transformers and
+`trust_remote_code=True`; `encode_query` and `encode_document` add the query and document prompts; float32 advised on
+CPU. MTEB scores on the card were run by the developer (self-reported); no GGUF or ONNX file stated.
+
 ## Background reading, not yet used for claims
 - EY India, "The AIdea of India 2026: Small Language Models in India":
   https://www.ey.com/en_in/insights/ai/agentic-ai-india/small-language-models

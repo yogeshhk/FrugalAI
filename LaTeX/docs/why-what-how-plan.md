@@ -1,6 +1,7 @@
 # Plan: restructure the Frugal AI deck as Why, What, How
 
-Status: planned, not started. Author's idea; analysis drafted by Claude. Every figure below is "to verify" until it
+Status: applied 2026-11-29; no open items. Each section's intro slide sits in its first part file and its summary
+slide in its last (see "What was done" at the end). Author's idea; analysis drafted by Claude. Every figure below is "to verify" until it
 has an entry in `docs/sources.md` from a primary source (Stanford AI Index, PIB, IndiaAI).
 
 ## The idea
@@ -32,6 +33,27 @@ To check before it goes on a slide:
 - UPI going global: source the countries where UPI is live today; "100 other countries want" is an aspiration, so
   phrase it as one, not as fact.
 - The invent, industrialise, democratise contrast may echo a public speaker's line; if so, attribute it.
+
+Findings (checked 2026-11-29; sources in `docs/sources.md`):
+- US investment ([S62](../../docs/sources.md#s62)): AI Index 2026 gives US AI investment of about 286 billion USD in
+  2025, 23 times China's private figure; global private 345 billion; all corporate AI investment 582 billion.
+  "Trillions" is not supported: say "close to 300 billion dollars a year" for the US, or "nearly 600 billion dollars
+  worldwide in 2025". Note on the slide that China's state funds are not in the private figure.
+- UPI countries: to verify. Search results quote PIB as saying UPI is operational in 11 countries (UAE, France,
+  Bhutan, Sri Lanka, Nepal, Singapore, Mauritius, Qatar, Cambodia, Greece, Maldives; Greece and Maldives in 2026),
+  but the PIB pages refuse automated reading, so open the PIB release "UPI Completes 10 Years" in a browser and
+  confirm before using the number. Some of these are remittance links, not shop payments.
+- "500 million": no source found for 500 million unbanked, uninsured or underserved. Two sourced alternatives:
+  - Health: NITI Aayog, "Health Insurance for India's Missing Middle" (October 2021): about 30 percent of the
+    population, some 40 crore (400 million) people, have no health insurance. To verify: the report PDF refused
+    automated reading; the figure is from consistent press reports of it.
+  - Finance: 59.09 crore Jan Dhan accounts as of 19 August 2026 ([S63](../../docs/sources.md#s63)): people newly
+    inside banking who are the users of low-cost services, not an unserved count.
+  Author to choose: "400 million people without health insurance" (once the PDF is read), or reframe the line.
+- The opening line ([S64](../../docs/sources.md#s64)): no single originator. "America invents, China applies" is an
+  old saying among China watchers; Jan Krikke (Asia Times, July 2026) wrote "America invents. China scales. India
+  integrates." The author's version with "India democratises" is the author's own twist: present it as such, or
+  credit it as "after a common saying".
 
 ## Why (author's argument, with challenges)
 Author's points, in order of strength, and what to check or sharpen:
@@ -70,22 +92,21 @@ Counter-arguments to answer on a slide (do not hide them):
 Later. Existing parts map here: Platforms, the project parts (wiki, voice), Demo, Limits, Join In. One use case is
 shown end to end (the voice-form or wiki demo).
 
-## TODO for the deck (do in this order)
-- [ ] Map every live frame to Why, What or How; list frames that fit none.
-- [ ] Add three section dividers (Why, What, How) in `seminar_ai_frugal_content.tex`; keep part files, regroup the
-  `\input` lines.
-- [ ] Write a new Why opening on the author's argument: group talent and brain drain, money and infrastructure
-  dependence, the size of the need. Source each figure first.
-- [ ] Add a counter-arguments slide (big providers, quality gap, "second-best" framing).
-- [ ] Write the What part: SLMs, low connectivity, below-the-radar use cases, entrepreneurship over services.
-  Phrase employment as a hypothesis unless sourced.
-- [ ] Keep the existing "What Is Frugal AI?" and "Three Levers" slides as the bridge into What.
-- [ ] How: keep the existing project and demo parts; one use case end to end.
-- [ ] Add new sources to `docs/sources.md`; update `docs/seminar_outline.md`.
-- [ ] Compile both drivers once, verify the PDF, deliver per the repo rules.
+## What was done (2026-11-29)
+Frame map (2026-11-29): the existing part order already ran Why, What, How, so no frame moved. Why: `why`, `india`,
+`frontier` (Frontier-Minus-N is the hinge). What: `models`, `platforms`. How: `proj_wiki`, `proj_voice`, `demo`,
+`limits`. Fits none: Join In and the Sources slides, kept as the close.
+- UPI and "500 million" lines: dropped from the opening slide by the author (2026-11-29).
+- Talent and compute slides added to `ai_frugal_frontier.tex` (2026-11-29; sources S65, S66). The talent count and
+  "largest outflow" are ThePrint's report of the AI Index, attributed on the slide. No GPU count is used: the
+  Lok Sabha and PIB figures could not be read.
+- "Below the Radar of Big Companies" slide added to `ai_frugal_platforms.tex`; the entrepreneurship point is shown
+  as a hypothesis with no data.
+- Section intro and summary slides merged into the first and last part file of each section (author, 2026-11-29: no
+  separate file for one or two slides).
 
 ## Skill note: `/upgrade-deck`
-Proposal for the skill (not yet edited):
+Applied to the skill on 2026-11-29 (deck kind in Step 2, "Public-facing shape" in Task 3):
 - Step zero: classify the deck as academic (syllabus-driven) or public-facing (seminar, talk, "AI for X").
 - Public-facing: check for the Why, What, How shape; flag a missing Why or a How with no use case.
 - Academic: follow the syllabus; at most suggest a short Why opening (a few slides on motivation).

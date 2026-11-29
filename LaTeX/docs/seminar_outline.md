@@ -1,5 +1,19 @@
 # Seminar AI Frugal: slide outline (draft for review)
 
+## Current structure (2026-11-29)
+The deck runs in three sections; the order lives only in `seminar_ai_frugal_content.tex`. The first part of a
+section carries its intro slide and the last part its summary slide. Plan: `why-what-how-plan.md`.
+- Why: `ai_frugal_why` (section intro, opening lines), `ai_frugal_india`, `ai_frugal_frontier` (talent and compute
+  slides, section summary).
+- What: `ai_frugal_models` (section intro), `ai_frugal_platforms` (below-the-radar and objections slides, section
+  summary).
+- How: `ai_frugal_proj_wiki` (section intro), `ai_frugal_proj_voice`, `ai_frugal_demo`, `ai_frugal_limits` (section
+  summary).
+- Close: `ai_frugal_join`.
+
+The draft below is the original pre-writing outline, kept for its source notes; its slide numbers and part
+names are out of date.
+
 Driver: `Main_Seminar_AI_Frugal_{Presentation,CheatSheet}.tex`, aggregator `seminar_ai_frugal_content.tex`,
 topic files `ai_frugal_*.tex`. About 39 content slides. Sources named S1 to S22 are in
 `FrugalAI/docs/sources.md`; N1 to N6 are new and are listed at the end. Nothing here is written as a `.tex`

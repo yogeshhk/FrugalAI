@@ -1,6 +1,6 @@
 # Project: cpu-deep-learning
 
-> Status: built: yes | measured: no (pending) | reviewed-by-author: no | needs LM Studio: no
+> Status: built: yes | measured: one run on a laptop, old laptop pending | reviewed-by-author: no | needs LM Studio: no
 
 Small PyTorch models trained from scratch on a CPU-only machine: a bidirectional LSTM for sentiment and an MLP for
 house prices. It shows that training (not only running) a neural network fits an old laptop when the model and the
@@ -44,10 +44,20 @@ the MLP reports test R2 on a held-out fifth of the houses. The tests check shape
 that training lowers the loss, a final accuracy above 0.7, and a parameter budget for each model.
 
 ## Measured resource use
-Pending. No training time or memory figure has been recorded on a named device yet.
+One run, 2026-11-29, on a laptop with a 12th Gen Intel Core i7-1255U (12 logical cores, 16 GB RAM), CPU only,
+4 PyTorch threads (`config.yaml`), `python cpudl.py` with the settings in `config.yaml`:
+
+| Model | Training time | Result |
+|---|---|---|
+| LSTM sentiment (30 epochs, 24 reviews) | 1.9 s | training accuracy 0.750 |
+| MLP house prices (100 epochs) | 2.3 s | test R2 0.9354 |
+
+Whole script, including imports, data loading and saving plots: 7.0 s wall time, 566 MB peak working set of the
+Python process. One run, not a median. The old laptop (8 GB, CPU only) is still pending.
 
 ## Limits
-- The LSTM parameter-count test fails: the model has more parameters than the test's budget (see `TODO.md`).
+- The LSTM uses `hidden_dim` 48 (about 94,000 parameters) to stay under the test's 100,000 budget; AIOOLL used 64
+  (156,961 parameters), which failed that test.
 - `TabularMLP` uses batch normalisation: call `model.eval()` before predicting a single row. Training drops a last
   batch of one row for the same reason.
 

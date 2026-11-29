@@ -28,7 +28,7 @@ Parent rules in the `GitHub/CLAUDE.md` above this repo and the user's global ins
 and `inglish` (ex-Inglish, translation and podcast generation). Copy `code/_template/` for a new one.
 - `code/common/`: `frugalai_common/` (chat kinds in `chat.py`, embedding kinds in `embedder.py`, LangChain embedding cache in `embed.py`, offline guard in `netguard.py`, machine panel in `machine.py`, benchmark runner, demo helpers), `benchmarks/` (method and results), `devices/` (per-device setup). A project's own `llm.py` and `embed.py` only bind these to its URL and model ids.
 - `_scripts/`: repo tools (AWESOME and link checkers, demo recorder `record_demo.py`).
-- `LaTeX/`: the seminar deck "Frugal AI: Small Is Beautiful": drivers `Main_Seminar_AI_Frugal_{Presentation,CheatSheet}.tex`, content file `seminar_ai_frugal_content.tex` (the one place for part order), `ai_frugal_*.tex` topic files, `make_frugal.bat` (`texify -cp --pdf`), `_scripts/make_charts.py`, outline `docs/seminar_outline.md`. The templates, `about_me`, `thanks` and their images are copies from TeachingDataScience, so apply a template fix in both places. Deliver each rebuilt PDF to `Publications/Presentations` and the ToPrint folder; keep no PDF in `LaTeX/`. The talk deck `ai_frugal_demo.tex` uses the recorded screenshots and MP4.
+- `LaTeX/`: the seminar deck "Frugal AI: Small Is Beautiful": drivers `Main_Seminar_AI_Frugal_{Presentation,CheatSheet}.tex`, content file `seminar_ai_frugal_content.tex` (the one place for part order), `ai_frugal_*.tex` topic files, `make_frugal.bat` (`texify -cp --pdf`), `_scripts/make_charts.py`, outline `docs/seminar_outline.md`. The templates, `about_me`, `thanks` and their images are copies from TeachingDataScience, so apply a template fix in both places. Deliver each rebuilt PDF to the ToPrint folder only (not `Publications/Presentations`, author, 2026-11-29); keep no PDF in `LaTeX/`. The talk deck `ai_frugal_demo.tex` uses the recorded screenshots and MP4.
 
 ## Project shape
 Plan in `code/voice-form/docs/refactor-report.md`. One core class per package does the work and never imports a UI. `config.yaml` in the project folder holds the choices, with the language model as `http`, `llama_cpp` (a GGUF inside the program) or `fake` through `frugalai_common.chat.make_chat`. The pages only draw and call the core. Demo pages: a Streamlit `app.py` (the backup) and a Flet `app_flet.py` (flet 1.1.2, desktop window; the start of an Android app) in each of voice-form, quantum-wiki, wiki-rag, workflow-agent and finetune-slm. Run from the project folder with `conda run -n genai streamlit run app.py` or `conda run -n genai python app_flet.py`. Each calls `frugalai_common.demo.install_guard()` first.
@@ -47,8 +47,8 @@ its classical ML, deep learning and vision modules are the projects `classic-ml`
 (`wfagent/agents.py`, on `frugalai_common.chat`, not Ollama) and its inference module into `code/common`
 (`frugalai_common.leaderboard`); the Ollama client and chat session were dropped as duplicates of
 `frugalai_common.chat`. `code/inglish/` (technical English to Indian-language translation and podcasts; the base for
-the planned Dhir language model work beside `dhir-server`) still carries its own README, TODO, environment and CI
-files until those are folded in.
+the planned Dhir language model work beside `dhir-server`) still carries its own README and CLAUDE.md until
+those are folded in; its `src/conftest.py` puts `src/` on the path so its tests run from the repo root.
 
 ## Working style
 Plan first, one package at a time, check the destination before writing, list the result afterwards.

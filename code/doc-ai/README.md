@@ -83,24 +83,37 @@ model out for them even if it is fine for a student demo.
 
 | Model | Size | Licence (weights) | Indian languages | Layout, tables, charts | Notes |
 |---|---|---|---|---|---|
-| [PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | 0.9B (card metadata says 1.0B) | Apache-2.0 | 1.6 card says only "multilingual"; the 1.0 technical report ([arXiv 2510.14528](https://arxiv.org/abs/2510.14528)) lists Hindi and Marathi in its Devanagari group, to verify for 1.6 | layout, text, tables, formulas, charts, seals | First choice: small, open licence, full layout. Third-party GGUF quantisations exist (to verify which runtime loads them). Handwriting not stated for 1.6. |
-| [Surya 2.5](https://github.com/datalab-to/surya) | 689M | Modified OpenRAIL-M: free for research, personal use and startups under 5M USD funding or revenue | 90+ languages; its own table gives Hindi 67.6 percent pass rate; Marathi not stated | layout, tables as HTML with merged cells, math | Runs on CPU through llama.cpp (the repo builds a GGUF). Licence rules out banks and insurers without a paid licence. Handwriting sent to the vendor's hosted model, so not covered locally. |
+| [PaddleOCR-VL-1.6](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | 0.9B (ERNIE-4.5-0.3B language model; card metadata says 1.0B) | Apache-2.0 | The 1.6 report ([arXiv 2606.03264](https://arxiv.org/abs/2606.03264)) names no Indian language, only "multilingual" and "rare scripts"; the 1.0 report ([arXiv 2510.14528](https://arxiv.org/abs/2510.14528)) lists Hindi and Marathi in its Devanagari group. Devanagari in 1.6 is untested until we run it. | layout, text, tables, formulas, charts, seals | First choice: small, open licence, full layout. Handwriting: the 1.6 report evaluates Chinese and English handwriting only. GGUF: the PaddlePaddle organisation publishes [PaddleOCR-VL-1.6-GGUF](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6-GGUF) (Apache-2.0, model file plus an `mmproj` vision file); the card gives llama.cpp `llama-server` and Ollama commands, lists LM Studio as a local app, and runs inside PaddleOCR with `--vl_rec_backend llama-cpp-server`. It credits llama.cpp PR 18825, which the card says covers 1.5 and 1.0; 1.6 support is to verify when we load it. |
+| [Surya 2.5](https://github.com/datalab-to/surya) | 689M | Modified OpenRAIL-M: free for research, personal use and startups under 5M USD funding or revenue | 91 languages; its [multilingual table](https://github.com/datalab-to/surya/blob/master/static/docs/multilingual.md) gives Marathi 68.0 percent and Hindi 67.6 percent pass rate (overall 74.9 percent; the page does not define a pass) | layout, tables as HTML with merged cells, math | Runs on CPU through llama.cpp (the repo builds a GGUF). Licence rules out banks and insurers without a paid licence. Handwriting sent to the vendor's hosted model, so not covered locally. |
 | [Indra OCR](https://github.com/datalab-to/indra) | very small ONNX model (repo says about 1M parameters, about 114 MB download) | Modified OpenRAIL-M, same revenue limit as Surya | Devanagari (Hindi, Marathi, Nepali), Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Gurmukhi, Odia | layout; tables as HTML, complex tables listed as a limit | CPU only, no PyTorch: the candidate for a Raspberry Pi or an old laptop. Handwritten forms supported; "cursive and faint pencil remain difficult". Windows not listed as tested. Not a VLM. |
 | [granite-docling-258M](https://huggingface.co/ibm-granite/granite-docling-258M) | 258M | Apache-2.0 | English; Japanese, Arabic, Chinese experimental; no Indian language | layout, tables, charts to tables, formulas | Layout and table baseline for English pages only. Fits the Docling pipeline quantum-wiki already uses. |
-| dots.ocr, DeepSeek-OCR, Nanonets-OCR2 | about 3B each | per the [Hugging Face OCR blog](https://huggingface.co/blog/ocr-open-models): open, except Nanonets "unclear" | dots.ocr "language info not available"; DeepSeek-OCR "nearly 100 languages"; Indian languages not stated | page to Markdown | Second round only, if the small models fail. Cards not yet read. |
+| [dots.ocr](https://huggingface.co/rednote-hilab/dots.ocr) | card: 1.7B language model; metadata 3B | MIT | none named (an in-house "100 languages" benchmark, languages not listed) | page to Markdown, layout | Card examples need CUDA and flash-attention; community llama.cpp quantisations exist. Handwriting not stated. |
+| [DeepSeek-OCR](https://huggingface.co/deepseek-ai/DeepSeek-OCR) | metadata 3B | MIT | none named (tag "multilingual") | page to Markdown | Card: tested on CUDA 11.8, "on NVIDIA GPUs"; community llama.cpp quantisations exist. Handwriting not stated. |
+| [Nanonets-OCR2-3B](https://huggingface.co/nanonets/Nanonets-OCR2-3B) | name 3B, metadata 4B | none found: no licence tag, no licence line, no LICENSE file in the repo (checked 2026-11-29); base model Qwen/Qwen2.5-VL-3B-Instruct | none named ("English, Chinese, French, ... and many more") | page to Markdown, tables | The only one of the three whose card says it is "trained on handwritten documents across multiple languages". With no licence it cannot be used beyond private testing. |
 | Tesseract with Hindi and Marathi data | small, classic OCR | Apache-2.0 (to verify for the trained data used) | Hindi, Marathi | none built in | The plain baseline every result is compared against. |
 
 Ruled out
 - Patram (BharatGen, [Patram-7B-Instruct](https://huggingface.co/bharatgenai/patram-7b-instruct)): Apache-2.0 and
   good at tables and charts, but 7B (card metadata 8B), and its card says English only with "Indian language support
-  upcoming". Too large for the target hardware and no Indian languages yet. The card mentions versions 1.0 to 1.2;
-  a "Patram 1.5" was not found on 2026-11-29 (to verify). Watch for an Indic release or a smaller variant.
+  upcoming". Too large for the target hardware and no Indian languages yet. Released versions on the card: 1.0
+  (2025-06-02), 1.1 (2025-08-08), 1.2 (2026-02-17). No "Patram 1.5" on the card or in news search on 2026-11-29.
+  Watch for an Indic release or a smaller variant.
 - Sarvam Vision: 3B, Indian-language document model, but offered only through Sarvam's API; no downloadable weights
   on its Hugging Face organisation on 2026-11-29. Fails the offline rule.
 - Chandra (Datalab), olmOCR-2, Qwen3-VL 8B and similar: 8B to 9B, too large; Chandra also carries a restricted licence.
 
-Not yet found: a small open model with verified handwritten Marathi or Hindi results. Mixed handwriting is the open
-risk of this project.
+Handwritten Hindi and Marathi (searched 2026-11-29)
+- [HindiOCR-VLM](https://hindiocr-vlm.github.io/) (CVIT, IIIT Hyderabad): a vision-language model fine-tuned for
+  Hindi from an unnamed Chinese and English document model. Its page gives handwritten Hindi WRR 75.21 and CRR 89.78
+  (developer's own table; Google OCR 73.27 and 80.88 on the same table). Weights sit in a Google Drive folder. Its
+  code repository ([shaoncvit/Hindi_Ocr_2.0](https://github.com/shaoncvit/Hindi_Ocr_2.0), read 2026-11-29) has no
+  LICENSE file and no licence section, fine-tunes stepfun-ai/GOT-OCR2_0, and states no parameter count and no Marathi
+  result. Without a licence it is not a candidate; it would need the authors' permission.
+- The national NLTM OCR programme ([ilocr.iiit.ac.in](https://ilocr.iiit.ac.in/)) lists handwritten Marathi and Hindi
+  recognition, but as hosted APIs; not read further, and an API fails the offline rule unless weights are released.
+
+Still not found: a small open model, with a clear licence, that has verified handwritten Marathi results. Mixed
+handwriting stays the open risk of this project.
 
 ## Evaluation (planned)
 - [sarvamai/indic-ocr-bench](https://huggingface.co/datasets/sarvamai/indic-ocr-bench): Apache-2.0, 22 scheduled

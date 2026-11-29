@@ -1,6 +1,6 @@
 # Project: classic-vision
 
-> Status: built: yes | measured: no (pending) | reviewed-by-author: no | needs LM Studio: no
+> Status: built: yes | measured: one run on a laptop (synthetic images), old laptop and Pi pending | reviewed-by-author: no | needs LM Studio: no
 
 Classical computer vision with OpenCV on a CPU-only machine: face detection, motion detection and image analysis,
 with no deep learning and no GPU. The tasks a camera on a Raspberry Pi or an old laptop most often needs, done by
@@ -46,8 +46,14 @@ motion is found once the synthetic object starts moving, and that the face detec
 is no labelled photo set yet, so face detection accuracy is not measured.
 
 ## Measured resource use
-Pending. `python classicvision.py` prints detection time and an FPS estimate for the machine it runs on; no figure
-has been recorded for a named device yet.
+One run, 2026-11-29, on a laptop with a 12th Gen Intel Core i7-1255U (12 logical cores, 16 GB RAM), CPU only,
+`python classicvision.py`:
+- Face detection (Haar cascade) on 20 synthetic images: 55.9 ms per image, about 17.9 frames per second.
+- Motion detection: 60 synthetic frames processed.
+- Whole script: 2.3 s wall time, 323 MB peak working set of the Python process.
+
+Synthetic images only, one run, not a median; a real camera frame may take longer. The old laptop and the Raspberry
+Pi 3 are still pending.
 
 ## Limits
 - Haar cascades find frontal, well-lit faces; they miss turned faces and give false hits on textured areas.

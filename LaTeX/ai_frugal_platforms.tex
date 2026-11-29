@@ -97,3 +97,55 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 \end{itemize}
 {\tiny (Ref: Arduino Nano 33 BLE Sense documentation; Nordic nRF52840 product page)}
 \end{frame}
+
+% ---- What section close (this part closes the What section): below-the-radar use cases, objections, summary.
+% The answers are the author's argument (docs/why-what-how-plan.md), labelled as such; no new figures.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{Below the Radar of Big Companies}
+\begin{itemize}
+\item Many useful jobs are too small, too local or too low-margin for a global provider to tune a model for.
+	\begin{itemize}
+	\item One district's forms, one college's syllabus, one archive's old script.
+	\item In this talk: a spoken Marathi form, a wiki over a syllabus PDF, Modi-script records.
+	\end{itemize}
+\item A small model on hardware you own makes such a job worth doing for a local firm, a college or an office.
+\item \textbf{A hypothesis, not a finding}: small, local AI apps could be a path for entrepreneurs beyond the IT-services model.
+	\begin{itemize}
+	\item We have no data on this yet.
+	\end{itemize}
+\end{itemize}
+{\tiny (Our argument, not a measurement.)}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{But Is Bigger Not Better?}
+\begin{itemize}
+\item \textbf{``Big providers already speak Indian languages.''}
+	\begin{itemize}
+	\item Through their cloud: a per-token price, a connection, data leaving the device.
+	\item They tune for the tasks that pay; the long tail is left over.
+	\end{itemize}
+\item \textbf{``Small models are worse.''}
+	\begin{itemize}
+	\item In general, yes. For one narrow task, a fitted small model is often good enough.
+	\item Measure it on your own task: our numbers come in the How section.
+	\end{itemize}
+\item \textbf{``Frugal means second-best.''}
+	\begin{itemize}
+	\item Frugal means fitted: the right size, the right place, the right task.
+	\end{itemize}
+\end{itemize}
+{\tiny (Our argument, not a measurement.)}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{What: In Short}
+\begin{itemize}
+\item \textbf{Small models}: roughly 0.5 to 4 billion parameters, made smaller by quantisation and distillation.
+\item \textbf{Hardware you own}: an old laptop, a Raspberry Pi, a phone; microcontrollers for small classifiers, not language models.
+\item \textbf{Below the radar}: small, local jobs that big providers skip; possibly a path for local firms (a hypothesis).
+\item \textbf{Choose in this order}: the job, then the smallest model and the closest hardware that do it.
+\item Next: two projects built this way, and a demo with no internet.
+\end{itemize}
+\end{frame}

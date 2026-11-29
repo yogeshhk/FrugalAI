@@ -35,7 +35,7 @@ MODELS_DIR.mkdir(exist_ok=True)
 
 DEFAULTS = {
     "cpu": {"threads": 4},
-    "lstm": {"epochs": 30, "embed_dim": 32, "hidden_dim": 64, "dropout": 0.3, "batch_size": 8, "lr": 0.001},
+    "lstm": {"epochs": 30, "embed_dim": 32, "hidden_dim": 48, "dropout": 0.3, "batch_size": 8, "lr": 0.001},
     "mlp": {"epochs": 100, "batch_size": 16, "lr": 0.001, "data": "data/house_prices.csv"},
 }
 
