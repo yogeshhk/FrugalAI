@@ -56,6 +56,10 @@ code/cpu-deep-learning/models/*.pkl
 code/cpu-deep-learning/models/*.pt
 code/cpu-deep-learning/results/*.png
 
+# Third-party papers and saved web pages (Frugal AI Hub etc.): licence not ours, so they live in Google Drive
+# (Teaching/DataScience/References/FrugalAI), not in this public repo. See refs/README.md.
+refs/*.pdf
+
 # Local scratch
 scratch/
 *.log
