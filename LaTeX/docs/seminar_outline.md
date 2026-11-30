@@ -75,11 +75,10 @@ point folds into slide 5, state space models are dropped, and the energy-per-tas
 | 25 | Phones | On-device inference; pointer to the mobile LLM list; our M4 roadmap item | related lists in AWESOME.md |
 | 26 | Microcontrollers: TinyML | Arduino Nano 33 BLE Sense: nRF52840, 64 MHz Cortex-M4F, 256 KB RAM, 1 MB flash, microphone and IMU; keyword spotting and sensor tasks | N5, N6 |
 
-## 5. Efforts you can reproduce (4)
+## 5. Efforts you can reproduce (3)
 | # | Slide | Content | Source |
 |---|-------|---------|--------|
 | 27 | Offline Wiki on an Old Laptop | BM25 plus a small model; 10 of 10 sample questions found at rank 1; retrieval under 1 ms | recipes/offline-wiki-rag |
-| 28 | AI on an Old Laptop, No Model Server | classic-ml, cpu-deep-learning and classic-vision (from the former AIOOLL repo, now merged) | code/classic-ml, code/cpu-deep-learning, code/classic-vision READMEs |
 | 29 | A Workflow with a Small Model | LangGraph workflow node on Gemma 2 2B, one model variable; real numbers after download | Code/langgraph |
 | 30 | The Awesome List | AWESOME.md sections and entry criteria | AWESOME.md |
 

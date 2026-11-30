@@ -48,13 +48,6 @@ code/voice-form/results/*_log.txt
 # workflow-agent: model-written drafts that imitate the author's private QCNP FAQ entries (they can come close to the
 # real text), so they stay local; the scores are published in results/drafts_summary.csv
 code/workflow-agent/results/drafts_leave_one_out*.jsonl
-# classic-ml and cpu-deep-learning: saved models and training plots that every run and test rewrites
-code/classic-ml/models/*.pkl
-code/classic-ml/models/*.pt
-code/classic-ml/results/*.png
-code/cpu-deep-learning/models/*.pkl
-code/cpu-deep-learning/models/*.pt
-code/cpu-deep-learning/results/*.png
 
 # Third-party papers and saved web pages (Frugal AI Hub etc.): licence not ours, so they live in Google Drive
 # (Teaching/DataScience/References/FrugalAI), not in this public repo. See refs/README.md.

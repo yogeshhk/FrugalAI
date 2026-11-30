@@ -42,17 +42,16 @@ your own machine. The pages need a local model server:
 | [code/voice-form/](code/voice-form/) | Speak a form in Marathi or Hindi (health visit, enumeration, service ticket); plain-code numbers and dates, a small model that must quote its evidence, confirm before save | Qwen3 1.7B; Dhir 2B optional; IndicConformer speech model | built; extraction measured on script text |
 | [code/workflow-agent/](code/workflow-agent/) | A LangGraph intake workflow with parallel checks, a draft step and a repair loop, plus a small helpline demo | Qwen3 1.7B, nomic-embed | built; first measurements |
 | [code/finetune-slm/](code/finetune-slm/) | LoRA fine-tuning of small models on a CPU: a 135M intent router and a Marathi question-answering study | none served (trains locally) | built; measured, one seed |
-| [code/classic-ml/](code/classic-ml/) | Spam detection and house prices with scikit-learn, several algorithms compared on the same split | none (no model server) | built; timing pending |
-| [code/cpu-deep-learning/](code/cpu-deep-learning/) | Train a small LSTM and an MLP from scratch with PyTorch on the CPU | none (trains locally) | built; timing pending |
-| [code/classic-vision/](code/classic-vision/) | Face detection, motion detection and image analysis with OpenCV, no deep learning | none (OpenCV's bundled cascades) | built; timing pending |
 | [code/doc-ai/](code/doc-ai/) | Local OCR and document understanding for Indian-language documents | to be chosen | requirements only |
 
 Target devices: an old laptop (CPU only, 8 GB RAM, no GPU), a Raspberry Pi 3 and an old Android phone. No benchmark
 exists yet for any of them, and the author's own phones did not run the apps.
 
-The last three came from the former AIOOLL repo (AI on an old Linux laptop); its RAG, agent and local-inference
-modules were folded into wiki-rag (add a document while running), workflow-agent (research and code-review agents)
-and `code/common` (the benchmark leaderboard). Two more folders are recipes, not finished apps:
+The former AIOOLL repo (AI on an old Linux laptop) is merged here: its RAG, agent and local-inference modules were
+folded into wiki-rag (add a document while running), workflow-agent (research and code-review agents) and
+`code/common` (the benchmark leaderboard); its classical ML, CPU deep learning and classical vision projects are
+general teaching code and moved to the `Code/` folder of
+[Teaching Data Science](https://github.com/yogeshhk/TeachingDataScience). Two more folders are recipes, not finished apps:
 [code/dhir-server/](code/dhir-server/) (how to run the Indian model Dhir 2B from its GGUF file with llama-server, which
 LM Studio cannot load) and [code/gesture-switch/](code/gesture-switch/) (a hand-gesture board for people who cannot
 speak or type, for a Raspberry Pi 3; a stub so far). [code/inglish/](code/inglish/) came in from an earlier standalone
@@ -99,12 +98,11 @@ next. Open actions are in [TODO.md](TODO.md).
 
 ## Related work
 
-- The former AIOOLL repo (AI on an old Linux laptop, a learning toolkit) is merged here: see
-  [code/classic-ml/](code/classic-ml/), [code/cpu-deep-learning/](code/cpu-deep-learning/),
-  [code/classic-vision/](code/classic-vision/), the agents in
+- The former AIOOLL repo (AI on an old Linux laptop, a learning toolkit) is merged here: see the agents in
   [code/workflow-agent/wfagent/agents.py](code/workflow-agent/wfagent/agents.py), the RAG pieces in
   [code/wiki-rag/](code/wiki-rag/) and the leaderboard in
-  [code/common/frugalai_common/leaderboard.py](code/common/frugalai_common/leaderboard.py).
+  [code/common/frugalai_common/leaderboard.py](code/common/frugalai_common/leaderboard.py). Its classical ML, CPU deep
+  learning and classical vision projects are in the `Code/` folder of Teaching Data Science.
 - The seminar deck "Frugal AI: Small Is Beautiful" is in [LaTeX/](LaTeX/) (build with `LaTeX/make_frugal.bat`).
 - [Teaching Data Science](https://github.com/yogeshhk/TeachingDataScience): the sister repo of AI and ML course material.
 

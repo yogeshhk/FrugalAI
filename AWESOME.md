@@ -29,8 +29,6 @@ Want your own effort here? See [How to add an entry](#how-to-add-an-entry).
 
 An ordinary PC with 8 to 16 GB of RAM and no discrete GPU. Integrated graphics are fine.
 
-- [FrugalAI classic ML, CPU deep learning and classic vision](code/classic-ml/) - Spam detection and house prices with scikit-learn, a small LSTM and MLP trained from scratch with PyTorch on the CPU (code/cpu-deep-learning/), and face and motion detection with OpenCV (code/classic-vision/), all with no model server, tests and Streamlit pages.
-  Hardware: written for a CPU-only laptop with 8 GB of RAM and no GPU; no run is recorded on a named device yet. Model: none downloaded; the models are trained locally and face detection uses the Haar cascades that ship with OpenCV. Licence: MIT. Measured: no, timing pending. Verified: 2026-11-29.
 - [FrugalAI offline wiki Q&A](code/wiki-rag/) - Ask questions of a folder of markdown notes: BM25 retrieval in pure Python, optional embeddings, and a small local model that answers only from the retrieved notes.
   Hardware: a 10-core, 16 GB Windows PC with GPU offload turned off in LM Studio; the old Dell and a Raspberry Pi are not measured yet. Model: Qwen3 1.7B Q4_K_M (Apache-2.0) and Gemma 2 2B Q5_K_M (Gemma terms of use), served by LM Studio (free); the Ollama path is untested. Licence: MIT. Measured: yes, CPU-only decode medians (n=15, one model loaded at a time) of 20.3 tokens/s for Qwen3 1.7B (thinking mode on) and 10.9 for Gemma 2 2B, from the shared benchmark command, not from this recipe itself. Verified: 2026-11-11.
 

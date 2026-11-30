@@ -24,8 +24,7 @@ Parent rules in the `GitHub/CLAUDE.md` above this repo and the user's global ins
 ## Layout
 - Top level: `README.md`, `CONTRIBUTING.md`, `LICENSE`, `IDEAS.md` (the one project-ideas list), `AWESOME.md`, `TODO.md`, `KEEP_NOTES.md` (local copy of the author's Google Keep note; Keep wins over `TODO.md`), this file.
 - `docs/`: concepts, landscape, limits, sources, safety, token frugality, the Pi kit, fine-tuning on CPU.
-- `code/`: everything that runs. Each project is a self-contained folder (code, data, tests, README, and a TODO only while an action is open): `wiki-rag`, `quantum-wiki`, `finetune-slm`, `workflow-agent`, `voice-form`, `gesture-switch` (camera and Pi 3, stub), `doc-ai` (local OCR and document understanding, requirements only), `dhir-server` (Dhir 2B with ZenteiQ's llama-server, which LM Studio cannot load: recipe and answer check, no server code), `classic-ml` (scikit-learn), `cpu-deep-learning` (PyTorch on the CPU) and `classic-vision` (OpenCV), the three no-model projects from ex-AIOOLL,
-and `inglish` (ex-Inglish, translation and podcast generation). Copy `code/_template/` for a new one.
+- `code/`: everything that runs. Each project is a self-contained folder (code, data, tests, README, and a TODO only while an action is open): `wiki-rag`, `quantum-wiki`, `finetune-slm`, `workflow-agent`, `voice-form`, `gesture-switch` (camera and Pi 3, stub), `doc-ai` (local OCR and document understanding, requirements only), `dhir-server` (Dhir 2B with ZenteiQ's llama-server, which LM Studio cannot load: recipe and answer check, no server code) and `inglish` (ex-Inglish, translation and podcast generation; it stays here for its social and Indian-language angle, author, 2026-11-30). Copy `code/_template/` for a new one.
 - `code/common/`: `frugalai_common/` (chat kinds in `chat.py`, embedding kinds in `embedder.py`, LangChain embedding cache in `embed.py`, offline guard in `netguard.py`, machine panel in `machine.py`, benchmark runner, demo helpers), `benchmarks/` (method and results), `devices/` (per-device setup). A project's own `llm.py` and `embed.py` only bind these to its URL and model ids.
 - `_scripts/`: repo tools (AWESOME and link checkers, demo recorder `record_demo.py`).
 - `LaTeX/`: the seminar deck "Frugal AI: Small Is Beautiful": drivers `Main_Seminar_AI_Frugal_{Presentation,CheatSheet}.tex`, content file `seminar_ai_frugal_content.tex` (the one place for part order), `ai_frugal_*.tex` topic files, `make_frugal.bat` (`texify -cp --pdf`), `_scripts/make_charts.py`, outline `docs/seminar_outline.md`. The templates, `about_me`, `thanks` and their images are copies from TeachingDataScience, so apply a template fix in both places. Deliver each rebuilt PDF to the ToPrint folder only (not `Publications/Presentations`, author, 2026-11-29); keep no PDF in `LaTeX/`. The talk deck `ai_frugal_demo.tex` uses the recorded screenshots and MP4.
@@ -42,8 +41,8 @@ Checks: `python -m pytest code -q` (all tests) and `python _scripts/check_links.
 
 ## Related
 The former `AIOOLL` and `Inglish` repos are merged here (author's decision, 2026-11-29). AIOOLL is fully dissolved:
-its classical ML, deep learning and vision modules are the projects `classic-ml`, `cpu-deep-learning` and
-`classic-vision`; its RAG module was folded into `wiki-rag` (`WikiRag.add_document`), its agents into `workflow-agent`
+its classical ML, deep learning and vision projects `classic-ml`, `cpu-deep-learning` and `classic-vision` moved to
+`TeachingDataScience/Code/` as general teaching code (author, 2026-11-30); its RAG module was folded into `wiki-rag` (`WikiRag.add_document`), its agents into `workflow-agent`
 (`wfagent/agents.py`, on `frugalai_common.chat`, not Ollama) and its inference module into `code/common`
 (`frugalai_common.leaderboard`); the Ollama client and chat session were dropped as duplicates of
 `frugalai_common.chat`. `code/inglish/` (technical English to Indian-language translation and podcasts; the base for
