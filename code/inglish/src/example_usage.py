@@ -33,10 +33,22 @@ def _separator(title: str = "") -> None:
         print(line)
 
 
+def _lmstudio_up(url: str = "http://localhost:1234/v1/models") -> bool:
+    """True when a local LM Studio server answers (offline first)."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=2):
+            return True
+    except Exception:
+        return False
+
+
 def _detect_provider() -> tuple:
-    """Return (provider, model) based on whichever API key is set."""
+    """Return (provider, model): LM Studio when it runs, else whichever API key is set."""
+    if _lmstudio_up():
+        return "lmstudio", "qwen/qwen3-1.7b"
     candidates = [
-        ("groq",      "llama-3.1-8b-instant",    "GROQ_API_KEY"),
+        ("groq",      "openai/gpt-oss-20b",      "GROQ_API_KEY"),
         ("gemini",    "gemini-2.0-flash",         "GEMINI_API_KEY"),
         ("gemini",    "gemini-2.0-flash",         "GOOGLE_API_KEY"),
         ("openai",    "gpt-4o-mini",              "OPENAI_API_KEY"),
@@ -45,7 +57,7 @@ def _detect_provider() -> tuple:
     for provider, model, env_var in candidates:
         if os.environ.get(env_var):
             return provider, model
-    return "groq", "llama-3.1-8b-instant"   # fallback, will raise a clear error
+    return "lmstudio", "qwen/qwen3-1.7b"   # fallback: start LM Studio's server, or set an API key
 
 
 # ---------------------------------------------------------------------------
@@ -122,11 +134,11 @@ def example_provider_comparison() -> None:
 
     rows = [
         ("gemini",    "gemini-2.0-flash",          "GEMINI_API_KEY"),
-        ("groq",      "llama-3.1-8b-instant",      "GROQ_API_KEY"),
+        ("groq",      "openai/gpt-oss-20b",        "GROQ_API_KEY"),
         ("openai",    "gpt-4o-mini",               "OPENAI_API_KEY"),
         ("anthropic", "claude-3-5-haiku-20241022", "ANTHROPIC_API_KEY"),
         ("ollama",    "llama3.1",                  "(none)"),
-        ("lmstudio",  "local-model",               "(none)"),
+        ("lmstudio",  "qwen/qwen3-1.7b",           "(none)"),
     ]
 
     print("\nAvailable LLM providers:\n")
@@ -135,7 +147,7 @@ def example_provider_comparison() -> None:
         print(f"  {provider:12s}  {model:38s}  {env_var}  [{key_set}]")
 
     print("\nTo switch provider, change TranslationConfig:")
-    print("  config = TranslationConfig(llm_provider='groq', llm_model='llama-3.1-8b-instant')")
+    print("  config = TranslationConfig(llm_provider='lmstudio', llm_model='qwen/qwen3-1.7b')")
     print("=" * 60)
 
 

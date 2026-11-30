@@ -63,7 +63,7 @@ class LLMTranslator(BaseTranslator):
     def __init__(
         self,
         target_language: str = "hi",
-        llm_provider: str = "gemini",
+        llm_provider: str = "lmstudio",
         llm_model: Optional[str] = None,
         temperature: float = 0.3,
     ):

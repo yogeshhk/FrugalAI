@@ -60,7 +60,10 @@ def main(argv=None):
 
     config.RESULTS.mkdir(parents=True, exist_ok=True)
     parts = args.parts.split(",")
-    summary = {}
+    # Update only the parts that run; keep the others already in the file (a draft-only run must not erase the
+    # theme and dup results).
+    summary_path = config.RESULTS / "intake_summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
     if "theme" in parts:
         for rich in (False, True):
             t = E.theme_eval(entries, emb, rich=rich)

@@ -84,7 +84,7 @@ the GPU.
 | Check | Result |
 |-------|--------|
 | Retrieval, 10 sample questions, BM25 only | hit@1 = 1.00, hit@3 = 1.00 (`results/sample_retrieval.csv`, recomputed 2026-10-25) |
-| Retrieval, same questions, BM25 + nomic embeddings | pending (earlier run, no results file kept; needs LM Studio to rerun) |
+| Retrieval, same questions, BM25 + nomic embeddings | hit@1 = 1.00, hit@3 = 1.00 (rerun 2026-11-30 on the same PC, `results/sample_retrieval_fused_2026-11-30.txt`) |
 | Retrieval time per question | under 1 ms (BM25, 6 small notes; the slowest of the 10 questions took 0.39 ms, `results/sample_retrieval.csv`) |
 | Grounded answers checked by hand | pending (an earlier hand check; nothing was saved, so no count is given) |
 | Dell and Raspberry Pi | not measured yet |
@@ -122,6 +122,21 @@ case for dense search. On this vault, fusing did slightly worse than dense alone
 side adds noise there); with only 32 paraphrase questions the gap is small, so do not read much into it.
 Retrieval time with embeddings was about 2.2 s per question, almost all of it the embedding call to the LM
 Studio server while another job was using the CPU, so it is not a clean speed figure. BM25 took under 1 ms.
+
+Rerun on 2026-11-30 (same PC, i7-1255U laptop, nothing else using LM Studio): the retrieval rows came out identical to
+the table above, and retrieval with embeddings still took about 2.1 s per question, so that time is the embedding
+call itself, not interference from another job. The same run also scored the answers (Qwen3 1.7B in LM Studio,
+context 16384, `--no-think`, fused retrieval; one run; `results/bench.csv`, `results/bench_answers.json`):
+
+| Question kind | n | Answer correct | Honest refusal | Generation seconds per question |
+|---------------|---|----------------|----------------|---------------------------------|
+| Lexical | 32 | 0.938 | n/a | 5.6 |
+| Paraphrase | 32 | 0.344 | n/a | 6.2 |
+| Unanswerable | 8 | n/a | 0.625 | 5.2 |
+
+Paraphrased questions are the weak spot: retrieval finds the right note for most of them (fused hit@3 0.91), but the
+1.7B model then misses the answer in about two of three. Three of the eight unanswerable questions got an invented
+answer instead of "not in the notes".
 
 ## Limits
 
@@ -161,7 +176,7 @@ Size: small is an evening, medium is a weekend, large is a few weekends.
 - Do: run `ask` and `eval` against Ollama and report what breaks; fix it in the pull request.
 
 ### Dense retrieval numbers (small)
-- BM25 plus embeddings is listed as pending because no results file was kept.
+- BM25 plus embeddings on the sample wiki was rerun on 2026-11-30 and its output kept in `results/`.
 - Do: rerun `eval` with `--embed-model` and commit the CSV next to `results/sample_retrieval.csv`.
 
 ### Your own vault, your own questions (medium)

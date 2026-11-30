@@ -48,12 +48,12 @@ def _wait_with_backoff(attempt: int, delay: float) -> float:
 # Default models per provider
 # ---------------------------------------------------------------------------
 _DEFAULT_MODELS: Dict[str, str] = {
-    "groq":              "llama-3.1-8b-instant",
+    "groq":              "openai/gpt-oss-20b",   # llama-3.1-8b-instant was retired by Groq
     "gemini":            "gemini-2.0-flash",
     "openai":            "gpt-4o-mini",
     "anthropic":         "claude-3-5-haiku-20241022",
     "ollama":            "llama3.1",
-    "lmstudio":          "local-model",
+    "lmstudio":          "qwen/qwen3-1.7b",      # FrugalAI's default small model
     "openai_compatible": "local-model",
     "none":              "",   # no-op provider for baseline/rule-only mode
 }
@@ -66,12 +66,12 @@ class LLMAdapter:
     Unified LLM interface using native provider SDKs (no LangChain).
 
     Usage:
-        adapter = LLMAdapter({"provider": "groq"})
+        adapter = LLMAdapter({"provider": "lmstudio"})
         text = adapter.generate("Translate this...")
     """
 
     def __init__(self, config: Dict[str, Any]):
-        self.provider    = config.get("provider", "groq")
+        self.provider    = config.get("provider", "lmstudio")   # offline first (FrugalAI rule)
         self.model       = config.get("model") or _DEFAULT_MODELS.get(self.provider, "")
         self.temperature = config.get("temperature", 0.3)
         self.max_tokens  = config.get("max_tokens", 1024)

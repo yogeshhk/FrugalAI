@@ -37,7 +37,7 @@ class TestTranslationConfig:
         config = TranslationConfig()
         assert config.domain == "programming"
         assert config.target_language == "hi"
-        assert config.llm_provider == "gemini"
+        assert config.llm_provider == "lmstudio"
         assert config.temperature == 0.3
 
     def test_custom_values(self):

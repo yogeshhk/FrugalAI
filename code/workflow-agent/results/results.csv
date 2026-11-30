@@ -1,0 +1,3 @@
+system,n,intent_accuracy,success_rate,invented_number_rate,fallback_rate,llm_calls_per_task,tokens_per_task,seconds_per_task,date
+workflow,31,0.903,0.774,0.0,0.0,2.0,237,7.16,2026-11-30
+plain_prompt,31,,0.194,0.258,0.0,1.0,76,4.17,2026-11-30

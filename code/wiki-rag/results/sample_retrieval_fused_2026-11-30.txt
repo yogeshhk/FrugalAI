@@ -1,0 +1,3 @@
+# wikirag eval sample_wiki --questions eval/questions.json --embed-model text-embedding-nomic-embed-text-v1.5
+# 2026-11-30, main PC (i7-1255U laptop), LM Studio serving nomic-embed-text-v1.5; console output of the run:
+retrieval over 10 questions: hit@1 = 1.00, hit@3 = 1.00

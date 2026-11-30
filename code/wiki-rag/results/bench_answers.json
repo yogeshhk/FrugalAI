@@ -1,1 +1,930 @@
-[]
+[
+ {
+  "q": "How often is the gas cylinder booked?",
+  "kind": "lexical",
+  "expected": "45",
+  "answer": "The gas cylinder is booked every 45 days. [home.md]",
+  "sources": [
+   "home.md",
+   "people.md",
+   "travel.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How frequently must I order cooking fuel?",
+  "kind": "paraphrase",
+  "expected": "45",
+  "answer": "Could not find answer in notes.  \n\n[home.md]  \nThe gas cylinder is booked every 45 days.",
+  "sources": [
+   "home.md",
+   "kitchen.md",
+   "garden.md"
+  ],
+  "correct": true,
+  "refused": true
+ },
+ {
+  "q": "When is the society maintenance paid?",
+  "kind": "lexical",
+  "expected": "10th",
+  "answer": "The society maintenance is paid on the 10th of each month. [home.md]",
+  "sources": [
+   "home.md",
+   "finance.md",
+   "people.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "By which day of the month must the building dues be cleared?",
+  "kind": "paraphrase",
+  "expected": "10th",
+  "answer": "The building dues must be cleared by the last day of the month.  \n[home.md]",
+  "sources": [
+   "home.md",
+   "people.md",
+   "kitchen.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "Where is the wifi router password stored?",
+  "kind": "lexical",
+  "expected": "blue diary",
+  "answer": "The wifi router password is stored in the blue diary. [home.md]",
+  "sources": [
+   "home.md",
+   "devices.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "In what place do I look for the internet login secret?",
+  "kind": "paraphrase",
+  "expected": "blue diary",
+  "answer": "Could not find the answer in the notes. [home.md]",
+  "sources": [
+   "study.md",
+   "devices.md",
+   "home.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "Who services the geyser?",
+  "kind": "lexical",
+  "expected": "Kulkarni",
+  "answer": "Mr Kulkarni [notes]",
+  "sources": [
+   "home.md",
+   "garden.md",
+   "kitchen.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Which person looks after the water heater each year?",
+  "kind": "paraphrase",
+  "expected": "Kulkarni",
+  "answer": "The note that discusses the water heater is not provided. I could not find it in the notes. [home.md]",
+  "sources": [
+   "garden.md",
+   "home.md",
+   "study.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "How much water does the tulsi plant get?",
+  "kind": "lexical",
+  "expected": "half a mug",
+  "answer": "The tulsi plant gets half a mug of water every morning.  \nNote: [garden.md]",
+  "sources": [
+   "garden.md",
+   "kitchen.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "What quantity of liquid goes to the holy basil daily?",
+  "kind": "paraphrase",
+  "expected": "half a mug",
+  "answer": "The note that contains the answer is [study.md]. The answer is \u00bd mug of water. \n\n[study.md]\u00bd mug of water",
+  "sources": [
+   "study.md",
+   "garden.md",
+   "devices.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "When is the rose bush pruned?",
+  "kind": "lexical",
+  "expected": "February",
+  "answer": "The rose bush is pruned in February. [garden.md]",
+  "sources": [
+   "garden.md",
+   "people.md",
+   "finance.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "In which month do I cut back the flower shrub?",
+  "kind": "paraphrase",
+  "expected": "February",
+  "answer": "Could not find the answer in the notes. \n\n[people.md]",
+  "sources": [
+   "people.md",
+   "home.md",
+   "kitchen.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "When is the compost bin turned?",
+  "kind": "lexical",
+  "expected": "Sunday",
+  "answer": "The compost bin is turned every Sunday. [garden.md]",
+  "sources": [
+   "garden.md",
+   "finance.md",
+   "kitchen.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "On which day of the week do I stir the kitchen waste heap?",
+  "kind": "paraphrase",
+  "expected": "Sunday",
+  "answer": "The note that discusses stirring the kitchen waste heap is not provided. [kitchen.md]",
+  "sources": [
+   "kitchen.md",
+   "garden.md",
+   "people.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "What is the neem oil spray ratio?",
+  "kind": "lexical",
+  "expected": "5 ml",
+  "answer": "The neem oil spray ratio is 5 ml per litre of water. [garden.md]",
+  "sources": [
+   "garden.md",
+   "kitchen.md",
+   "devices.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How much natural pesticide goes into each litre?",
+  "kind": "paraphrase",
+  "expected": "5 ml",
+  "answer": "The note that contains the answer is [garden.md]. The answer is: **5 ml**.",
+  "sources": [
+   "garden.md",
+   "home.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How long does idli batter ferment in winter?",
+  "kind": "lexical",
+  "expected": "12 hours",
+  "answer": "Winter: 12 hours. [kitchen.md]",
+  "sources": [
+   "kitchen.md",
+   "garden.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How many hours should the rice and lentil mix rest when it is cold?",
+  "kind": "paraphrase",
+  "expected": "12 hours",
+  "answer": "Could not find the answer in the notes.  \n\n[kitchen.md]",
+  "sources": [
+   "kitchen.md",
+   "garden.md",
+   "study.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "How many whistles for toor dal?",
+  "kind": "lexical",
+  "expected": "4 whistles",
+  "answer": "The answer is: 4  \nNote: kitchen.md",
+  "sources": [
+   "kitchen.md",
+   "home.md",
+   "garden.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "For how long, counted in cooker sounds, should the pigeon pea lentils cook?",
+  "kind": "paraphrase",
+  "expected": "4 whistles",
+  "answer": "Could not find the answer in the notes.  \n\n[study.md]  \nThe question refers to a specific cooking time for pigeon pea lentils, but this information is not provided in the given notes.",
+  "sources": [
+   "kitchen.md",
+   "garden.md",
+   "study.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "Which compartment holds the hing?",
+  "kind": "lexical",
+  "expected": "smallest",
+  "answer": "The note that contains the information about which compartment holds the hing is [kitchen.md]. The answer is: the smallest compartment. \n\n[ kitchen.md ]  \nThe hing is in the smallest one.",
+  "sources": [
+   "kitchen.md",
+   "home.md",
+   "garden.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Where in the masala container is the asafoetida?",
+  "kind": "paraphrase",
+  "expected": "smallest",
+  "answer": "Could not find the answer in the notes.  \n\n[home.md]",
+  "sources": [
+   "kitchen.md",
+   "garden.md",
+   "home.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "When is ghee made?",
+  "kind": "lexical",
+  "expected": "first Saturday",
+  "answer": "The answer is: [kitchen.md] Ghee is made on the first Saturday of every month.",
+  "sources": [
+   "kitchen.md",
+   "finance.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "On which day do I clarify butter?",
+  "kind": "paraphrase",
+  "expected": "first Saturday",
+  "answer": "Could not find the answer in the notes. \n\nNote: [people.md]",
+  "sources": [
+   "finance.md",
+   "people.md",
+   "garden.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "When is the health insurance premium due?",
+  "kind": "lexical",
+  "expected": "15 March",
+  "answer": "The health insurance premium is due on 15 March. [finance.md]",
+  "sources": [
+   "finance.md",
+   "travel.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "By what date must I pay the medical cover renewal?",
+  "kind": "paraphrase",
+  "expected": "15 March",
+  "answer": "The medical cover renewal payment date is specified as 12 August 2028.  \n[travel.md]",
+  "sources": [
+   "travel.md",
+   "finance.md",
+   "home.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "When is the credit card bill paid?",
+  "kind": "lexical",
+  "expected": "22nd",
+  "answer": "The credit card bill is paid by the 22nd. [finance.md]",
+  "sources": [
+   "finance.md",
+   "home.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "By which day do I clear the plastic money dues?",
+  "kind": "paraphrase",
+  "expected": "22nd",
+  "answer": "The note that contains the information about clearing plastic money dues is [finance.md]. The answer is: 22nd.",
+  "sources": [
+   "finance.md",
+   "home.md",
+   "travel.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When are the advance tax instalments due?",
+  "kind": "lexical",
+  "expected": "June, September, December",
+  "answer": "The advance tax instalments are due in June, September, December and March. [finance.md]",
+  "sources": [
+   "finance.md",
+   "travel.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "In which months do I pay tax during the year in parts?",
+  "kind": "paraphrase",
+  "expected": "June, September, December",
+  "answer": "The answer is: June, September, December, and March.  \nNote: [finance.md]",
+  "sources": [
+   "finance.md",
+   "garden.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When does the recurring deposit mature?",
+  "kind": "lexical",
+  "expected": "October 2027",
+  "answer": "The recurring deposit of 5000 rupees matures in October 2027.  \n[finance.md]",
+  "sources": [
+   "finance.md",
+   "home.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When will my monthly savings plan at the bank end?",
+  "kind": "paraphrase",
+  "expected": "October 2027",
+  "answer": "Could not find the answer in the notes.  \n\n[finance.md]",
+  "sources": [
+   "finance.md",
+   "travel.md",
+   "study.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "At what time does the Pune to Delhi train leave?",
+  "kind": "lexical",
+  "expected": "16:35",
+  "answer": "The Pune to Delhi train leaves at 16:35. [travel.md]",
+  "sources": [
+   "travel.md",
+   "finance.md",
+   "kitchen.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When does my rail journey to the capital begin?",
+  "kind": "paraphrase",
+  "expected": "16:35",
+  "answer": "The rail journey to the capital begins at 16:35. [travel.md]",
+  "sources": [
+   "travel.md",
+   "finance.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When is passport renewal due?",
+  "kind": "lexical",
+  "expected": "12 August 2028",
+  "answer": "Passport renewal is due on 12 August 2028. [travel.md]",
+  "sources": [
+   "travel.md",
+   "finance.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "By which date must my travel document be extended?",
+  "kind": "paraphrase",
+  "expected": "12 August 2028",
+  "answer": "The note that contains the answer is [travel.md]. The date specified for extending the travel document is **12 August 2028**. \n\n[travel.md]  \n12 August 2028",
+  "sources": [
+   "travel.md",
+   "study.md",
+   "finance.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "For how many nights is the Jaipur hotel booked?",
+  "kind": "lexical",
+  "expected": "3 nights",
+  "answer": "The Jaipur hotel is booked for 3 nights.  \n[travel.md]",
+  "sources": [
+   "travel.md",
+   "home.md",
+   "people.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How long is my stay in the pink city?",
+  "kind": "paraphrase",
+  "expected": "3 nights",
+  "answer": "Could not find the answer in the notes. [travel.md]",
+  "sources": [
+   "home.md",
+   "travel.md",
+   "study.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "What is the check-in luggage limit?",
+  "kind": "lexical",
+  "expected": "20 kg",
+  "answer": "The check-in luggage limit is 20 kg. [travel.md]",
+  "sources": [
+   "travel.md",
+   "home.md",
+   "finance.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How heavy can my suitcase be at the airline counter?",
+  "kind": "paraphrase",
+  "expected": "20 kg",
+  "answer": "The luggage limit on the flight is 20 kg check-in.  \n[travel.md]",
+  "sources": [
+   "travel.md",
+   "devices.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When does the thesis chapter draft go to the guide?",
+  "kind": "lexical",
+  "expected": "30 November",
+  "answer": "The thesis chapter draft goes to the guide by 30 November. [study.md]",
+  "sources": [
+   "study.md",
+   "garden.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "What is the deadline for sending my dissertation section to the supervisor?",
+  "kind": "paraphrase",
+  "expected": "30 November",
+  "answer": "The deadline for sending your dissertation section to the supervisor is 30 November. [study.md]",
+  "sources": [
+   "study.md",
+   "finance.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When are library books returned?",
+  "kind": "lexical",
+  "expected": "second Friday",
+  "answer": "Library books are returned every second Friday. [study.md]",
+  "sources": [
+   "study.md",
+   "devices.md",
+   "finance.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "On which day of the fortnight do I give back borrowed volumes?",
+  "kind": "paraphrase",
+  "expected": "second Friday",
+  "answer": "The note that contains the information about returning library books is [study.md]. The answer is: Monday.",
+  "sources": [
+   "study.md",
+   "garden.md",
+   "kitchen.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "Where does the reading group meet?",
+  "kind": "lexical",
+  "expected": "room 204",
+  "answer": "The reading group meets in room 204. [study.md]",
+  "sources": [
+   "study.md",
+   "people.md",
+   "garden.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Which place hosts the book discussion circle?",
+  "kind": "paraphrase",
+  "expected": "room 204",
+  "answer": "The place that hosts the book discussion circle is mentioned in the study.md file.  \n[study.md]",
+  "sources": [
+   "study.md",
+   "home.md",
+   "people.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "How long are flashcards reviewed?",
+  "kind": "lexical",
+  "expected": "20 minutes",
+  "answer": "The answer is: 20 minutes after dinner. [study.md]",
+  "sources": [
+   "study.md",
+   "home.md",
+   "kitchen.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "For how many minutes do I go through memory cards at night?",
+  "kind": "paraphrase",
+  "expected": "20 minutes",
+  "answer": "The note that contains the answer is [study.md]. The answer is 20 minutes. \n\n[study.md] 20",
+  "sources": [
+   "study.md",
+   "devices.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "How much RAM does the old laptop have?",
+  "kind": "lexical",
+  "expected": "8 GB",
+  "answer": "The old laptop has 8 GB of RAM. [devices.md]",
+  "sources": [
+   "devices.md",
+   "garden.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "What is the memory capacity of my ageing notebook computer?",
+  "kind": "paraphrase",
+  "expected": "8 GB",
+  "answer": "Could not find the answer in the notes. [devices.md]",
+  "sources": [
+   "devices.md",
+   "study.md",
+   "home.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "When does the phone backup run?",
+  "kind": "lexical",
+  "expected": "2 am",
+  "answer": "The phone backup runs every night at 2 am on wifi.  \nNote: [devices.md]",
+  "sources": [
+   "devices.md",
+   "study.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "At what hour is the mobile data copied automatically?",
+  "kind": "paraphrase",
+  "expected": "2 am",
+  "answer": "Could not find the answer in the notes. [home.md]",
+  "sources": [
+   "study.md",
+   "devices.md",
+   "home.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "What is the printer toner model?",
+  "kind": "lexical",
+  "expected": "TN-2420",
+  "answer": "Printer toner model: [devices.md]",
+  "sources": [
+   "devices.md",
+   "garden.md",
+   "people.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "Which cartridge code do I buy for the office printer?",
+  "kind": "paraphrase",
+  "expected": "TN-2420",
+  "answer": "The note that contains the information about the office printer's toner model is [devices.md]. The answer is: TN-2420. \n\n[devices.md]",
+  "sources": [
+   "devices.md",
+   "study.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Where is the external hard disk kept?",
+  "kind": "lexical",
+  "expected": "steel cupboard",
+  "answer": "The external hard disk is kept in the steel cupboard. [devices.md]",
+  "sources": [
+   "devices.md",
+   "study.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "In which storage place is the spare drive?",
+  "kind": "paraphrase",
+  "expected": "steel cupboard",
+  "answer": "The spare drive is stored in the steel cupboard. [devices.md]",
+  "sources": [
+   "devices.md",
+   "home.md",
+   "study.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "What date is Sunita's birthday?",
+  "kind": "lexical",
+  "expected": "9 September",
+  "answer": "Sunita's birthday is on 9 September. [people.md]",
+  "sources": [
+   "people.md",
+   "finance.md",
+   "travel.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "When does the annual celebration of Sunita's day of birth fall?",
+  "kind": "paraphrase",
+  "expected": "9 September",
+  "answer": "The annual celebration of Sunita's day of birth falls on September 9.  \n[people.md]",
+  "sources": [
+   "people.md",
+   "finance.md",
+   "garden.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "What is the plumber's name?",
+  "kind": "lexical",
+  "expected": "Raju",
+  "answer": "Plumber's name is Raju. [people.md]",
+  "sources": [
+   "people.md",
+   "travel.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Who do I call for leaking taps?",
+  "kind": "paraphrase",
+  "expected": "Raju",
+  "answer": "Could not find the answer in the notes. [home.md]",
+  "sources": [
+   "garden.md",
+   "study.md",
+   "home.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "Where is the anniversary dinner booked?",
+  "kind": "lexical",
+  "expected": "Spice Garden",
+  "answer": "The anniversary dinner is booked at Spice Garden. [people.md]",
+  "sources": [
+   "people.md",
+   "study.md",
+   "home.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Which restaurant will host our wedding-day meal?",
+  "kind": "paraphrase",
+  "expected": "Spice Garden",
+  "answer": "Could not find the answer in the notes. \n\n[people.md]",
+  "sources": [
+   "people.md",
+   "travel.md",
+   "kitchen.md"
+  ],
+  "correct": false,
+  "refused": true
+ },
+ {
+  "q": "When is the school parent meeting?",
+  "kind": "lexical",
+  "expected": "last Saturday",
+  "answer": "The school parent meeting is on the last Saturday of the month. [people.md]",
+  "sources": [
+   "people.md",
+   "study.md",
+   "travel.md"
+  ],
+  "correct": true,
+  "refused": false
+ },
+ {
+  "q": "Which weekend day do I visit the teachers each month?",
+  "kind": "paraphrase",
+  "expected": "last Saturday",
+  "answer": "The note that contains the information about visiting teachers each month is [people.md]. The answer is: Saturday.",
+  "sources": [
+   "people.md",
+   "home.md",
+   "kitchen.md"
+  ],
+  "correct": false,
+  "refused": false
+ },
+ {
+  "q": "What is the phone number of the gas cylinder dealer?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "Could not find the phone number of the gas cylinder dealer in the notes. [home.md]",
+  "sources": [
+   "home.md",
+   "devices.md",
+   "travel.md"
+  ],
+  "refused": true
+ },
+ {
+  "q": "What is the wifi router password?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "The wifi router password is stored in the blue diary. [home.md]",
+  "sources": [
+   "home.md",
+   "devices.md",
+   "study.md"
+  ],
+  "refused": false
+ },
+ {
+  "q": "Who won the cricket match yesterday?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "Could not find the answer in the notes.",
+  "sources": [
+   "finance.md",
+   "travel.md",
+   "garden.md"
+  ],
+  "refused": true
+ },
+ {
+  "q": "What is the balance in my savings account?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "Could not find the answer in the notes.",
+  "sources": [
+   "finance.md",
+   "home.md",
+   "devices.md"
+  ],
+  "refused": true
+ },
+ {
+  "q": "How many whistles for chana dal?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "The note that contains the information about whistles for chana dal is [home.md]. The answer is 4. [home.md]",
+  "sources": [
+   "kitchen.md",
+   "home.md",
+   "travel.md"
+  ],
+  "refused": false
+ },
+ {
+  "q": "What time does the Mumbai train leave?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "The Mumbai train leaves at 16:35. [travel.md]",
+  "sources": [
+   "travel.md",
+   "home.md",
+   "kitchen.md"
+  ],
+  "refused": false
+ },
+ {
+  "q": "In which room is the cooking class held?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "Could not find the answer in the notes. \n\n[study.md]",
+  "sources": [
+   "study.md",
+   "kitchen.md",
+   "people.md"
+  ],
+  "refused": true
+ },
+ {
+  "q": "What is the name of the electrician?",
+  "kind": "unanswerable",
+  "expected": null,
+  "answer": "Could not find the answer in the notes.  \n\n[people.md]",
+  "sources": [
+   "people.md",
+   "travel.md",
+   "home.md"
+  ],
+  "refused": true
+ }
+]

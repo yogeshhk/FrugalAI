@@ -129,6 +129,9 @@ Size: small is an evening, medium is a weekend, large is a few weekends.
 - llama-server has no `max_tokens` cap or host-name check. If you expose it beyond one machine, add them in a small proxy and say what you tested. The removed wrapper did this; it is in the Git history.
 
 ### LM Studio support (small, wait for upstream)
+- Checked 2026-11-30: the GGUF header declares `general.architecture = dhir` and `tokenizer.ggml.pre = dhir`, and none
+  of the LM Studio llama.cpp runtimes installed here (up to CUDA12 2.83.0 and AVX2/Vulkan 1.56.0) contains the `dhir`
+  architecture name, while the same binary does contain `qwen3`. A load error in LM Studio is therefore expected.
 - When the Dhir architecture reaches mainline llama.cpp and an LM Studio runtime, retry loading the GGUF there and compare one probe with llama-server. Do not relabel the GGUF to force a load: the tokenisation would change.
 
 ### More languages in the check (medium)

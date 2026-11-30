@@ -40,9 +40,10 @@ python src/docgen/baseline_benchmark.py --dataset src/data/datasets/eval/program
 
 ## LLM Provider Setup
 
-Groq is the recommended provider for development (fast, free tier available):
+The default provider is LM Studio on this machine (`lmstudio`, model `qwen/qwen3-1.7b`, no API key; FrugalAI is
+offline first). Start LM Studio's local server first. Cloud providers stay available as options:
 ```bash
-export GROQ_API_KEY=...       # recommended
+export GROQ_API_KEY=...       # default Groq model: openai/gpt-oss-20b (llama-3.1-8b-instant was retired)
 export OPENAI_API_KEY=...
 export ANTHROPIC_API_KEY=...
 export GEMINI_API_KEY=...

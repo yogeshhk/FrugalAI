@@ -40,7 +40,7 @@ class PodcastConfig:
     """Configuration for podcast script generation."""
     domain:          str           = "programming"
     target_language: str           = "hi"           # "hi" | "mr"
-    llm_provider:    str           = "gemini"
+    llm_provider:    str           = "lmstudio"
     llm_model:       Optional[str] = None
     num_turns:       int           = 10             # total dialogue turns (even number)
     temperature:     float         = 0.75           # higher = more creative/playful

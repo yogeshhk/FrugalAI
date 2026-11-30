@@ -14,14 +14,14 @@ class TranslationConfig:
     Configuration for the translation pipeline.
 
     llm_provider: LLM backend to use.
-        Options: "gemini" (default) | "groq" | "openai" | "anthropic" | "ollama" | "lmstudio"
+        Options: "lmstudio" (default, local) | "ollama" | "gemini" | "groq" | "openai" | "anthropic"
     llm_model: Model name. If None, uses the provider default.
     llm_api_key: API key. If None, read from environment variable
         (GEMINI_API_KEY, GROQ_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY).
     """
     domain:          str            = "programming"
     target_language: str            = "hi"           # "hi" = Hindi, "mr" = Marathi
-    llm_provider:    str            = "gemini"        # default provider
+    llm_provider:    str            = "lmstudio"      # default: local LM Studio server, no API key
     llm_model:       Optional[str]  = None            # None → provider default
     llm_api_key:     Optional[str]  = None            # None → read from env
     temperature:     float          = 0.3

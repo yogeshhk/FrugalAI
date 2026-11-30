@@ -75,6 +75,8 @@ Run the Flet page instead: `conda run -n genai python app_flet.py` from `code/wo
 tabs, built with Flet (a desktop window today, the start of an Android app). One-time note: Flet's desktop window
 program is already cached in `~/.flet`, so nothing is downloaded; the offline guard stays on.
 Flet live check with LM Studio, 2026-11-22: page built, status line showed both models ready, one Helpline case (wheat price) ran through the page in 6.0 s with 2 model calls, no traceback; FAQ tab not exercised.
+Flet click-through by the author, 2026-11-30, LM Studio serving Qwen3 1.7B and nomic-embed-text: both tabs, including
+"Already covered?", worked as expected; no traceback in the console.
 
 ### Layout and choices
 
@@ -151,8 +153,28 @@ The cause is visible in the drafts. When the nearest existing entry is shown as 
 copies that entry's subject instead of the notes: notes about QAOA depth produced an entry about quantum
 arithmetic, and notes about quantum annealers produced one about NP-complete problems. That also explains the
 invented numbers. A fixed example on an unrelated, non-quantum topic (the engine-size question in
-`faqintake/draft.py`) is written, switched on by default and covered by an offline test, but it has not been
-evaluated yet. The first-version results are kept locally in `results/drafts_leave_one_out.jsonl` for comparison; the draft texts imitate
+`faqintake/draft.py`) is written, switched on by default and covered by an offline test.
+
+### With the fixed, unrelated style example (2026-11-30)
+
+Same 12 entries, same leave-one-out method, main PC (i7-1255U laptop), Qwen3 1.7B and nomic-embed-text-v1.5 in LM
+Studio (context 16384); one run; `python -m faqintake eval --parts draft --n 12 --exemplar neutral`; scores in
+`results/drafts_summary_neutral.csv` (the drafts themselves stay local, as before):
+
+| | Workflow, nearest entry as example (2026-10-20) | Workflow, neutral example (2026-11-30) | One plain prompt (2026-11-30) |
+|---|---|---|---|
+| Passes the house lint | 0.50 | 1.00 | 0.50 |
+| Fallacy paragraph names the belief in quotes | 0.00 | 0.00 | 0.00 |
+| Drafts containing a number that is not in the notes | 0.67 | 0.08 | 0.00 |
+| Term recall against the real entry | 0.16 | 0.26 | 0.21 |
+| Embedding similarity to the real entry | 0.84 | 0.86 | 0.89 |
+| Model calls, tokens, seconds per draft | 2.2, 2321, 27 | 1.2, 1076, 53 | 1.0, 514, 26 |
+
+Swapping in the unrelated example fixed the copying: every workflow draft now passes the lint, invented numbers fell
+from two in three drafts to one in twelve, and term recall now beats the plain prompt. The plain prompt still writes
+drafts closer in wording to the real entries and invents no numbers. The seconds are not comparable with the
+October column: this run took about twice as long per draft for both systems, so read the time column only within
+one date. The first-version results are kept locally in `results/drafts_leave_one_out.jsonl` for comparison; the draft texts imitate
 the private entries, so the file is not published (the scores are in `results/drafts_summary.csv`).
 
 ## Limits
@@ -171,9 +193,20 @@ the private entries, so the file is not published (the scores are in `results/dr
 `python -m wfagent ask "What is the price of onion in Nashik?"` routes a farmer's message through a LangGraph graph
 (classify, extract, tool, compose, check, retry, fallback). The tools read small made-up tables
 (`wfagent/knowledge.py`), and a code check rejects any number the tool did not return. Ten offline tests pass, and
-one live run answered correctly (call counts, tokens and time pending: earlier run, no log of it was kept). The 31-case model
-evaluation (`eval/cases.json`, `python -m wfagent eval`, needs LM Studio) has not been run; `results/results_scripted_plumbing.csv` holds a scripted-model run
-that only checks the plumbing and is not a model result (a real run writes `results/results.csv`). Print the graph with `python -m wfagent graph`.
+one live run answered correctly (call counts, tokens and time pending: earlier run, no log of it was kept).
+`results/results_scripted_plumbing.csv` holds a scripted-model run that only checks the plumbing and is not a model
+result. Print the graph with `python -m wfagent graph`.
+
+The 31-case model evaluation (`eval/cases.json`, `python -m wfagent eval`), run on 2026-11-30 on the main PC
+(i7-1255U laptop) with Qwen3 1.7B in LM Studio (context 16384); one run; results in `results/results.csv`:
+
+| System | Success | Intent right | Invented numbers | Fallback | Model calls | Tokens | Seconds per task |
+|--------|---------|--------------|------------------|----------|-------------|--------|------------------|
+| Workflow (classify, tool, compose, code check) | 0.77 | 0.903 | 0.00 | 0.00 | 2.0 | 237 | 7.16 |
+| One plain prompt | 0.19 | n/a | 0.26 | 0.00 | 1.0 | 76 | 4.17 |
+
+The code check is what holds invented numbers at zero; the plain prompt invents a number in about a quarter of the
+cases. The cases were drafted by Claude and not reviewed by the author (see the caveat in the repo `CLAUDE.md`).
 
 ## Research and code-review agents (from the former AIOOLL repo)
 
@@ -195,8 +228,10 @@ python -m wfagent research "quantised language models"     # needs LM Studio; --
 python -m wfagent review path/to/file.py                   # the file is parsed, never run
 ```
 
-Not measured yet: no run against a real model has been recorded (pending). The offline tests
-(`tests/test_wfagent_agents.py`) use the fake chat kind.
+First live runs, 2026-11-30, same PC and model (Qwen3 1.7B in LM Studio), one run each: `research "quantised
+language models"` produced a three-point plan and a short report in 28.9 s with 3 model calls (its content is from
+the model's memory and was not fact-checked); `review wfagent/agents.py` returned "pass" with feedback in 6.4 s with
+1 model call. The offline tests (`tests/test_wfagent_agents.py`) use the fake chat kind.
 
 ## Notes
 - `eval/intake_cases.json` was written by Claude and not reviewed; gold labels are only covered or new. The topic-drift threshold was set on the 24 first-version drafts (in-sample).

@@ -1,5 +1,5 @@
 {
- "note": "theme and dup were recomputed on 2026-10-25 from the saved embedding cache (no model server) on the author's 36 private QCNP FAQ entries and eval/intake_cases.json; draft is from the 2026-10-20 run.",
+ "note": "theme and dup were recomputed on 2026-10-25 from the saved embedding cache (no model server) on the author's 36 private QCNP FAQ entries and eval/intake_cases.json; draft is from the 2026-10-20 run. draft_neutral is from the 2026-11-30 run (fixed unrelated style example).",
  "theme": {
   "n": 36,
   "accuracy": 0.444,
@@ -152,6 +152,36 @@
    "tokens": 487,
    "seconds": 10.8,
    "date": "2026-10-20"
+  }
+ ],
+ "draft_neutral": [
+  {
+   "system": "workflow",
+   "n": 12,
+   "lint_pass_rate": 1.0,
+   "fallacy_quote_rate": 0.0,
+   "novel_number_rate": 0.083,
+   "novel_url_rate": 0.0,
+   "term_recall": 0.256,
+   "similarity_to_real": 0.863,
+   "llm_calls": 1.17,
+   "tokens": 1076,
+   "seconds": 52.9,
+   "date": "2026-11-30"
+  },
+  {
+   "system": "single_prompt",
+   "n": 12,
+   "lint_pass_rate": 0.5,
+   "fallacy_quote_rate": 0.0,
+   "novel_number_rate": 0.0,
+   "novel_url_rate": 0.0,
+   "term_recall": 0.21,
+   "similarity_to_real": 0.892,
+   "llm_calls": 1.0,
+   "tokens": 514,
+   "seconds": 25.7,
+   "date": "2026-11-30"
   }
  ]
 }

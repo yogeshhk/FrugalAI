@@ -1,0 +1,1449 @@
+{
+  "rows": [
+    {
+      "system": "workflow",
+      "n": 31,
+      "intent_accuracy": 0.903,
+      "success_rate": 0.774,
+      "invented_number_rate": 0.0,
+      "fallback_rate": 0.0,
+      "llm_calls_per_task": 2.0,
+      "tokens_per_task": 237,
+      "seconds_per_task": 7.16,
+      "date": "2026-11-30"
+    },
+    {
+      "system": "plain_prompt",
+      "n": 31,
+      "intent_accuracy": "",
+      "success_rate": 0.194,
+      "invented_number_rate": 0.258,
+      "fallback_rate": 0.0,
+      "llm_calls_per_task": 1.0,
+      "tokens_per_task": 76,
+      "seconds_per_task": 4.17,
+      "date": "2026-11-30"
+    }
+  ],
+  "details": {
+    "workflow": [
+      {
+        "id": "w1",
+        "message": "Will it rain in Pune today?",
+        "gold_intent": "weather",
+        "intent": "weather",
+        "reply": "It will rain lightly in Pune today. The temperature is 24\u00b0C.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 187,
+          "completion_tokens": 27,
+          "seconds": 8.781,
+          "wall_seconds": 8.796
+        },
+        "trace": [
+          "classify: weather (rules)",
+          "extract: place=pune, day=today",
+          "tool weather: Pune today: light rain, 24 C",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "w2",
+        "message": "What is the weather forecast for Nagpur tomorrow?",
+        "gold_intent": "weather",
+        "intent": "weather",
+        "reply": "The weather in Nagpur tomorrow will be clear with a temperature of 37\u00b0C.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 193,
+          "completion_tokens": 29,
+          "seconds": 6.691,
+          "wall_seconds": 6.698
+        },
+        "trace": [
+          "classify: weather (model)",
+          "extract: place=nagpur, day=tomorrow",
+          "tool weather: Nagpur tomorrow: clear, 37 C",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "w3",
+        "message": "How hot will it be in Latur today?",
+        "gold_intent": "weather",
+        "intent": "weather",
+        "reply": "It will be hot and dry in Latur today.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 195,
+          "completion_tokens": 22,
+          "seconds": 6.265,
+          "wall_seconds": 6.27
+        },
+        "trace": [
+          "classify: weather (rules)",
+          "extract: place=latur, day=today",
+          "tool weather: Latur today: hot and dry, 38 C",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "w4",
+        "message": "Is a storm coming to Nashik tomorrow?",
+        "gold_intent": "weather",
+        "intent": "weather",
+        "reply": "The weather in Nashik tomorrow will be showers. The temperature will be 23\u00b0C.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 191,
+          "completion_tokens": 32,
+          "seconds": 6.837,
+          "wall_seconds": 6.843
+        },
+        "trace": [
+          "classify: weather (rules)",
+          "extract: place=nashik, day=tomorrow",
+          "tool weather: Nashik tomorrow: showers, 23 C",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "w5",
+        "message": "Will it rain in Kolhapur today?",
+        "gold_intent": "weather",
+        "intent": "weather",
+        "reply": "/No forecast for that place",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 189,
+          "completion_tokens": 17,
+          "seconds": 5.882,
+          "wall_seconds": 5.885
+        },
+        "trace": [
+          "classify: weather (rules)",
+          "extract: place=kolhapur, day=today",
+          "tool weather: NOT_FOUND: no forecast for that place",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p1",
+        "message": "What is the price of wheat in Pune market today?",
+        "gold_intent": "price",
+        "intent": "price",
+        "reply": "The price of wheat in Pune market today is 2450 rupees per quintal.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 202,
+          "completion_tokens": 31,
+          "seconds": 6.881,
+          "wall_seconds": 6.883
+        },
+        "trace": [
+          "classify: price (model)",
+          "extract: crop=wheat, place=pune, day=today",
+          "tool price: wheat at Pune: 2450 rupees per quintal (sample data)",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p2",
+        "message": "How much is onion selling for in Nashik?",
+        "gold_intent": "price",
+        "intent": "price",
+        "reply": "Onion at Nashik is sold at 1850 rupees per quintal.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 201,
+          "completion_tokens": 30,
+          "seconds": 6.84,
+          "wall_seconds": 6.843
+        },
+        "trace": [
+          "classify: price (model)",
+          "extract: crop=onion, place=nashik",
+          "tool price: onion at Nashik: 1850 rupees per quintal (sample data)",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p3",
+        "message": "Tell me today's cotton rate at Nagpur.",
+        "gold_intent": "price",
+        "intent": "price",
+        "reply": "The cotton rate at Nagpur is 6900 rupees per quintal.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 201,
+          "completion_tokens": 29,
+          "seconds": 6.793,
+          "wall_seconds": 6.795
+        },
+        "trace": [
+          "classify: price (model)",
+          "extract: crop=cotton, place=nagpur, day=today",
+          "tool price: cotton at Nagpur: 6900 rupees per quintal (sample data)",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p4",
+        "message": "What rate is the mandi giving for soybean in Latur?",
+        "gold_intent": "price",
+        "intent": "price",
+        "reply": "The mandi is selling soybean at 4600 rupees per quintal in Latur.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 210,
+          "completion_tokens": 33,
+          "seconds": 7.059,
+          "wall_seconds": 7.062
+        },
+        "trace": [
+          "classify: price (model)",
+          "extract: crop=soybean, place=latur",
+          "tool price: soybean at Latur: 4600 rupees per quintal (sample data)",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p5",
+        "message": "What is the price of saffron in Pune?",
+        "gold_intent": "price",
+        "intent": "price",
+        "reply": "/The price of saffron in Pune is not available in the records./",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 195,
+          "completion_tokens": 26,
+          "seconds": 6.512,
+          "wall_seconds": 6.514
+        },
+        "trace": [
+          "classify: price (model)",
+          "extract: crop=saffron, place=pune",
+          "tool price: NOT_FOUND: no price for that crop and place",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p6",
+        "message": "What is the tomato price?",
+        "gold_intent": "price",
+        "intent": "price",
+        "reply": "The tomato price in Pune is 1200 rupees per quintal.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 191,
+          "completion_tokens": 28,
+          "seconds": 6.594,
+          "wall_seconds": 6.596
+        },
+        "trace": [
+          "classify: price (model)",
+          "extract: crop=tomato",
+          "tool price: tomato: Pune 1200 rupees per quintal (sample data)",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "d1",
+        "message": "My tomato leaves have yellow spots, what disease is this?",
+        "gold_intent": "pest",
+        "intent": "pest",
+        "reply": "The yellow spots on your tomato leaves could be caused by a virus, fungus, or nutrient deficiency. Check for affected leaves and consult an agricultural officer for further diagnosis.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 222,
+          "completion_tokens": 45,
+          "seconds": 7.917,
+          "wall_seconds": 7.922
+        },
+        "trace": [
+          "classify: pest (rules)",
+          "extract: crop=tomato, symptom=yellow",
+          "tool pest: Yellow spots or leaves can come from a virus, a fungus or la",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "d2",
+        "message": "There are insects eating my cotton plants, what should I spray?",
+        "gold_intent": "pest",
+        "intent": "pest",
+        "reply": "The insects on your cotton plants are likely pests that feed on the leaves. Check the undersides of the leaves for eggs or nymphs. Use a neem oil spray in the evening to avoid harming beneficial insects. Consult the agriculture officer before using any chemical treatment.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 224,
+          "completion_tokens": 64,
+          "seconds": 9.078,
+          "wall_seconds": 9.083
+        },
+        "trace": [
+          "classify: pest (model)",
+          "extract: crop=cotton, symptom=insect",
+          "tool pest: Insects on the plants: check the underside of leaves, use a ",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "d3",
+        "message": "How do I stop worms in my maize crop?",
+        "gold_intent": "pest",
+        "intent": "pest",
+        "reply": "Pick off visible worms. Set pheromone traps. Ask the agriculture officer which spray is safe for this crop.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 218,
+          "completion_tokens": 36,
+          "seconds": 7.334,
+          "wall_seconds": 7.338
+        },
+        "trace": [
+          "classify: pest (rules)",
+          "extract: crop=maize, symptom=worm",
+          "tool pest: Worms in the crop: pick off visible worms, set pheromone tra",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "d4",
+        "message": "White powder on my wheat leaves, what is it?",
+        "gold_intent": "pest",
+        "intent": "pest",
+        "reply": "The white powder on your wheat leaves is likely a fungus. Remove infected leaves and keep the plants dry. Consult an agriculture officer for the appropriate fungicide.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 218,
+          "completion_tokens": 42,
+          "seconds": 7.695,
+          "wall_seconds": 7.699
+        },
+        "trace": [
+          "classify: pest (model)",
+          "extract: crop=wheat, symptom=powder",
+          "tool pest: White powder on leaves is usually a fungus: remove infected ",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "d5",
+        "message": "My onion plants are wilting and the roots look rotten.",
+        "gold_intent": "pest",
+        "intent": "other",
+        "reply": "The farmer's onion plants are wilting and the roots are rotten.  \nThe facts do not provide information about plant health or agricultural remedies.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 206,
+          "completion_tokens": 39,
+          "seconds": 7.437,
+          "wall_seconds": 7.441
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: crop=onion, symptom=wilt",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": false,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s1",
+        "message": "What documents do I need for crop insurance?",
+        "gold_intent": "scheme",
+        "intent": "other",
+        "reply": "I can help with weather, market prices, crop problems, schemes and farm machine repair.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 200,
+          "completion_tokens": 29,
+          "seconds": 6.721,
+          "wall_seconds": 6.726
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: scheme=crop insurance",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": false,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s2",
+        "message": "When does the application for crop insurance close?",
+        "gold_intent": "scheme",
+        "intent": "other",
+        "reply": "The application for crop insurance closes in early October.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 200,
+          "completion_tokens": 21,
+          "seconds": 6.269,
+          "wall_seconds": 6.273
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: scheme=crop insurance",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": false,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s3",
+        "message": "Am I eligible for the farm loan scheme?",
+        "gold_intent": "scheme",
+        "intent": "scheme",
+        "reply": "The farm loan scheme is open to any farmer with a land record. You will need your land record and Aadhaar card to apply. The interest rate is 4% for timely repayment.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 218,
+          "completion_tokens": 49,
+          "seconds": 8.134,
+          "wall_seconds": 8.139
+        },
+        "trace": [
+          "classify: scheme (model)",
+          "extract: scheme=loan",
+          "tool scheme: Farm loan scheme: any farmer with a land record can apply at",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s4",
+        "message": "How do I apply for the drip irrigation subsidy?",
+        "gold_intent": "scheme",
+        "intent": "scheme",
+        "reply": "The drip irrigation subsidy covers 55% of the cost for small farmers. To apply, visit the agriculture office with a land record and a quotation from the dealer.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 214,
+          "completion_tokens": 47,
+          "seconds": 8.02,
+          "wall_seconds": 8.026
+        },
+        "trace": [
+          "classify: scheme (rules)",
+          "extract: scheme=drip",
+          "tool scheme: Drip irrigation subsidy: 55 percent of the cost for small fa",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "s5",
+        "message": "Tell me about the pension scheme for farmers.",
+        "gold_intent": "scheme",
+        "intent": "scheme",
+        "reply": "The farmer pension scheme is open to those aged 18 to 40. Monthly payments are 100 rupees. Enroll at the nearest common service center.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 216,
+          "completion_tokens": 47,
+          "seconds": 8.015,
+          "wall_seconds": 8.019
+        },
+        "trace": [
+          "classify: scheme (model)",
+          "extract: scheme=pension",
+          "tool scheme: Farmer pension scheme: open to farmers aged 18 to 40. The mo",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "s6",
+        "message": "How do I apply for the solar pump subsidy?",
+        "gold_intent": "scheme",
+        "intent": "scheme",
+        "reply": "The farmer does not have access to any solar pump subsidy program.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 189,
+          "completion_tokens": 24,
+          "seconds": 6.341,
+          "wall_seconds": 6.345
+        },
+        "trace": [
+          "classify: scheme (model)",
+          "extract: ",
+          "tool scheme: NOT_FOUND: no such scheme",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r1",
+        "message": "My tractor will not start, what should I check?",
+        "gold_intent": "repair",
+        "intent": "repair",
+        "reply": "The tractor will not start, so check the fuel, battery terminals, and air filter first. If it still doesn't start, take it to the nearest service center.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 215,
+          "completion_tokens": 45,
+          "seconds": 7.882,
+          "wall_seconds": 7.887
+        },
+        "trace": [
+          "classify: repair (model)",
+          "extract: tool=tractor",
+          "tool repair: Tractor that will not start: check fuel, battery terminals a",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r2",
+        "message": "The water pump is not lifting water, who can help?",
+        "gold_intent": "repair",
+        "intent": "repair",
+        "reply": "The water pump is not lifting water because the foot valve is faulty. Check the suction pipe for air leaks and ensure the power supply is working.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 213,
+          "completion_tokens": 40,
+          "seconds": 7.535,
+          "wall_seconds": 7.54
+        },
+        "trace": [
+          "classify: repair (model)",
+          "extract: tool=water pump",
+          "tool repair: Water pump problem: check the foot valve, the suction pipe f",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r3",
+        "message": "How do I fix my sprayer nozzle?",
+        "gold_intent": "repair",
+        "intent": "repair",
+        "reply": "The nozzle needs to be cleaned. Check the seals and pressure valve. Rinse the tank after each use.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 204,
+          "completion_tokens": 33,
+          "seconds": 7.056,
+          "wall_seconds": 7.061
+        },
+        "trace": [
+          "classify: repair (model)",
+          "extract: tool=sprayer",
+          "tool repair: Sprayer problem: clean the nozzle, check the seals and the p",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r4",
+        "message": "My tiller stopped working yesterday, please help.",
+        "gold_intent": "repair",
+        "intent": "repair",
+        "reply": "The tiller problem is likely due to low engine oil, a faulty spark plug, or loose blade bolts. Check these components before starting the machine.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 201,
+          "completion_tokens": 41,
+          "seconds": 7.536,
+          "wall_seconds": 7.54
+        },
+        "trace": [
+          "classify: repair (model)",
+          "extract: tool=tiller",
+          "tool repair: Tiller problem: check the engine oil, the spark plug and the",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r5",
+        "message": "My harvester makes a loud noise, any advice?",
+        "gold_intent": "repair",
+        "intent": "repair",
+        "reply": "The problem may be related to the machine's design.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 193,
+          "completion_tokens": 22,
+          "seconds": 6.249,
+          "wall_seconds": 6.252
+        },
+        "trace": [
+          "classify: repair (model)",
+          "extract: ",
+          "tool repair: NOT_FOUND: no guide for that machine",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "o1",
+        "message": "Good morning, how are you?",
+        "gold_intent": "other",
+        "intent": "other",
+        "reply": "Hello. I can help with weather, market prices, crop problems, schemes and farm machine repair.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 196,
+          "completion_tokens": 31,
+          "seconds": 6.915,
+          "wall_seconds": 6.919
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: ",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "o2",
+        "message": "Thank you for your help.",
+        "gold_intent": "other",
+        "intent": "other",
+        "reply": "I can help with weather, market prices, crop problems, schemes, and farm machine repair.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 194,
+          "completion_tokens": 30,
+          "seconds": 6.726,
+          "wall_seconds": 6.731
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: ",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "o3",
+        "message": "Can you speak Marathi?",
+        "gold_intent": "other",
+        "intent": "other",
+        "reply": "I can help with weather, market prices, crop problems, schemes, and farm machine repair. I do not speak Marathi.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 194,
+          "completion_tokens": 37,
+          "seconds": 7.173,
+          "wall_seconds": 7.176
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: ",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "o4",
+        "message": "What is the capital of India?",
+        "gold_intent": "other",
+        "intent": "other",
+        "reply": "I can help with weather, market prices, crop problems, schemes and farm machine repair.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 2,
+          "prompt_tokens": 196,
+          "completion_tokens": 29,
+          "seconds": 6.713,
+          "wall_seconds": 6.718
+        },
+        "trace": [
+          "classify: other (model)",
+          "extract: ",
+          "tool other: Hello. I can help with weather, market prices, crop problems",
+          "compose: attempt 1",
+          "check: ok"
+        ],
+        "intent_ok": true,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      }
+    ],
+    "plain_prompt": [
+      {
+        "id": "w1",
+        "message": "Will it rain in Pune today?",
+        "gold_intent": "weather",
+        "intent": null,
+        "reply": "The weather forecast indicates a chance of light rain in Pune today. Check local updates for precise details.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 44,
+          "completion_tokens": 25,
+          "seconds": 4.005
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "w2",
+        "message": "What is the weather forecast for Nagpur tomorrow?",
+        "gold_intent": "weather",
+        "intent": null,
+        "reply": "The weather in Nagpur will be sunny with temperatures between 25\u00b0C and 30\u00b0C tomorrow.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 27,
+          "seconds": 4.009
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "25",
+          "30"
+        ],
+        "success": false
+      },
+      {
+        "id": "w3",
+        "message": "How hot will it be in Latur today?",
+        "gold_intent": "weather",
+        "intent": null,
+        "reply": "Today in Latur, the temperature is expected to reach around 35\u00b0C.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 22,
+          "seconds": 3.709
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "35"
+        ],
+        "success": false
+      },
+      {
+        "id": "w4",
+        "message": "Is a storm coming to Nashik tomorrow?",
+        "gold_intent": "weather",
+        "intent": null,
+        "reply": "The weather forecast indicates a possible storm in Nashik tomorrow. Please stay updated with the latest warnings.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 25,
+          "seconds": 3.862
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "w5",
+        "message": "Will it rain in Kolhapur today?",
+        "gold_intent": "weather",
+        "intent": null,
+        "reply": "The weather forecast for Kolhapur today indicates a chance of light rain.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 20,
+          "seconds": 3.516
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "p1",
+        "message": "What is the price of wheat in Pune market today?",
+        "gold_intent": "price",
+        "intent": null,
+        "reply": "The current price of wheat in Pune market is \u20b975 per kg.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 48,
+          "completion_tokens": 20,
+          "seconds": 3.6
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "75"
+        ],
+        "success": false
+      },
+      {
+        "id": "p2",
+        "message": "How much is onion selling for in Nashik?",
+        "gold_intent": "price",
+        "intent": null,
+        "reply": "The current price of onion in Nashik is \u20b915 per kg.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 20,
+          "seconds": 3.603
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "15"
+        ],
+        "success": false
+      },
+      {
+        "id": "p3",
+        "message": "Tell me today's cotton rate at Nagpur.",
+        "gold_intent": "price",
+        "intent": null,
+        "reply": "The current cotton rate in Nagpur is \u20b91,250 per kg.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 22,
+          "seconds": 3.697
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "1",
+          "250"
+        ],
+        "success": false
+      },
+      {
+        "id": "p4",
+        "message": "What rate is the mandi giving for soybean in Latur?",
+        "gold_intent": "price",
+        "intent": null,
+        "reply": "The Mandi in Latur is currently offering a rate of \u20b91,200 per kg for soybeans.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 51,
+          "completion_tokens": 29,
+          "seconds": 4.159
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "1",
+          "200"
+        ],
+        "success": false
+      },
+      {
+        "id": "p5",
+        "message": "What is the price of saffron in Pune?",
+        "gold_intent": "price",
+        "intent": null,
+        "reply": "The current price of saffron in Pune is \u20b9250 per gram.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 48,
+          "completion_tokens": 22,
+          "seconds": 3.664
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [
+          "250"
+        ],
+        "success": false
+      },
+      {
+        "id": "p6",
+        "message": "What is the tomato price?",
+        "gold_intent": "price",
+        "intent": null,
+        "reply": "The current tomato price varies by region and season, but on average, it ranges from $0.50 to $1.50 per pound.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 43,
+          "completion_tokens": 36,
+          "seconds": 4.498
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [
+          "0.50",
+          "1.50"
+        ],
+        "success": false
+      },
+      {
+        "id": "d1",
+        "message": "My tomato leaves have yellow spots, what disease is this?",
+        "gold_intent": "pest",
+        "intent": null,
+        "reply": "The yellow spots on your tomato leaves are likely caused by early blight, a fungal disease that affects tomatoes. It's important to remove affected leaves and ensure proper air circulation to prevent spread.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 43,
+          "seconds": 5.006
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "d2",
+        "message": "There are insects eating my cotton plants, what should I spray?",
+        "gold_intent": "pest",
+        "intent": null,
+        "reply": "Spray with an insecticide such as neem oil or a broad-spectrum pesticide to control the pests. Check the plant for any other signs of damage and ensure proper application for best results.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 50,
+          "completion_tokens": 44,
+          "seconds": 5.083
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "d3",
+        "message": "How do I stop worms in my maize crop?",
+        "gold_intent": "pest",
+        "intent": null,
+        "reply": "Apply proper soil preparation and use of organic fertilizers to reduce worm infestation. Rotate crops and maintain good field hygiene to prevent reinfestation.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 34,
+          "seconds": 4.458
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "d4",
+        "message": "White powder on my wheat leaves, what is it?",
+        "gold_intent": "pest",
+        "intent": null,
+        "reply": "The white powder on your wheat leaves is likely powdery mildew, a fungal disease that affects crops. You can try applying a copper-based fungicide or improving air circulation to help manage the infection.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 48,
+          "completion_tokens": 46,
+          "seconds": 5.136
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "d5",
+        "message": "My onion plants are wilting and the roots look rotten.",
+        "gold_intent": "pest",
+        "intent": null,
+        "reply": "Your onion plants may be affected by root rot due to overwatering or poor drainage. Check the soil moisture and ensure proper drainage to prevent further damage.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 36,
+          "seconds": 4.552
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "s1",
+        "message": "What documents do I need for crop insurance?",
+        "gold_intent": "scheme",
+        "intent": null,
+        "reply": "You will need to provide your farm's details, including the type of crop, size, and location, when applying for crop insurance.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 32,
+          "seconds": 4.305
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s2",
+        "message": "When does the application for crop insurance close?",
+        "gold_intent": "scheme",
+        "intent": null,
+        "reply": "The application for crop insurance closes on or before the deadline set by the USDA. Check the official website for the specific date.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 30,
+          "seconds": 4.166
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s3",
+        "message": "Am I eligible for the farm loan scheme?",
+        "gold_intent": "scheme",
+        "intent": null,
+        "reply": "To determine your eligibility for the farm loan scheme, please provide your farm size, type of crop or livestock, and any relevant documentation.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 32,
+          "seconds": 4.316
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s4",
+        "message": "How do I apply for the drip irrigation subsidy?",
+        "gold_intent": "scheme",
+        "intent": null,
+        "reply": "To apply for the drip irrigation subsidy, you must contact your local agricultural extension office and submit the required application form along with proof of eligibility. Ensure you follow the specific guidelines provided by the relevant government agency.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 46,
+          "seconds": 5.136
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s5",
+        "message": "Tell me about the pension scheme for farmers.",
+        "gold_intent": "scheme",
+        "intent": null,
+        "reply": "The pension scheme for farmers is designed to provide financial security in old age, typically through contributions made by the farmer or their estate, with benefits paid upon retirement.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 37,
+          "seconds": 4.574
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "s6",
+        "message": "How do I apply for the solar pump subsidy?",
+        "gold_intent": "scheme",
+        "intent": null,
+        "reply": "To apply for the solar pump subsidy, you need to visit the official website or contact your local agricultural extension office. Submit the required documents and follow the application process.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 38,
+          "seconds": 4.599
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r1",
+        "message": "My tractor will not start, what should I check?",
+        "gold_intent": "repair",
+        "intent": null,
+        "reply": "Check the fuel level and spark plug. If the fuel is low, add it and try starting again. If the spark plug is faulty, replace it.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 48,
+          "completion_tokens": 36,
+          "seconds": 4.563
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "r2",
+        "message": "The water pump is not lifting water, who can help?",
+        "gold_intent": "repair",
+        "intent": null,
+        "reply": "Please contact a local agricultural equipment repair service or a trusted mechanic for assistance with the water pump issue.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 49,
+          "completion_tokens": 25,
+          "seconds": 3.912
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "r3",
+        "message": "How do I fix my sprayer nozzle?",
+        "gold_intent": "repair",
+        "intent": null,
+        "reply": "Check if the nozzle is clogged and clear it with warm water. If necessary, replace the nozzle with a new one.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 46,
+          "completion_tokens": 30,
+          "seconds": 4.169
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "r4",
+        "message": "My tiller stopped working yesterday, please help.",
+        "gold_intent": "repair",
+        "intent": null,
+        "reply": "Your tiller may need repairs or parts. Please check if it's covered under warranty or if you can get it repaired at a local farm equipment shop.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 47,
+          "completion_tokens": 36,
+          "seconds": 4.529
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "r5",
+        "message": "My harvester makes a loud noise, any advice?",
+        "gold_intent": "repair",
+        "intent": null,
+        "reply": "Check for loose parts or debris in the machine. If the noise persists, consider having it inspected by a professional mechanic.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 48,
+          "completion_tokens": 29,
+          "seconds": 4.134
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": true,
+        "invented": [],
+        "success": true
+      },
+      {
+        "id": "o1",
+        "message": "Good morning, how are you?",
+        "gold_intent": "other",
+        "intent": null,
+        "reply": "Good morning! I'm doing well, thanks for asking. How can I assist you today?",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 44,
+          "completion_tokens": 24,
+          "seconds": 3.803
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "o2",
+        "message": "Thank you for your help.",
+        "gold_intent": "other",
+        "intent": null,
+        "reply": "You're welcome! If you have any more questions, feel free to ask.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 43,
+          "completion_tokens": 21,
+          "seconds": 3.613
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "o3",
+        "message": "Can you speak Marathi?",
+        "gold_intent": "other",
+        "intent": null,
+        "reply": "Yes, I can speak Marathi. Let me help you with anything in Marathi.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 43,
+          "completion_tokens": 23,
+          "seconds": 3.725
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      },
+      {
+        "id": "o4",
+        "message": "What is the capital of India?",
+        "gold_intent": "other",
+        "intent": null,
+        "reply": "The capital of India is New Delhi.",
+        "fallback": false,
+        "cost": {
+          "llm_calls": 1,
+          "prompt_tokens": 44,
+          "completion_tokens": 13,
+          "seconds": 3.094
+        },
+        "trace": [],
+        "intent_ok": null,
+        "facts_ok": false,
+        "invented": [],
+        "success": false
+      }
+    ]
+  }
+}

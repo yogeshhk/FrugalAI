@@ -25,13 +25,13 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 LANGUAGE_MAP = {"Hindi": "hi", "Marathi": "mr"}
 DOMAIN_ICONS = {"programming": "💻", "physics": "⚛️", "finance": "📈"}
-PROVIDERS = {
+PROVIDERS = {   # the first entry is the default choice: local, no API key
+    "lmstudio":  ("LM Studio",      "qwen/qwen3-1.7b",           "(none)"),
+    "ollama":    ("Ollama (local)", "llama3.1",                  "(none)"),
     "gemini":    ("Google Gemini",  "gemini-2.0-flash",          "GEMINI_API_KEY"),
-    "groq":      ("Groq",           "llama-3.1-8b-instant",      "GROQ_API_KEY"),
+    "groq":      ("Groq",           "openai/gpt-oss-20b",        "GROQ_API_KEY"),
     "openai":    ("OpenAI",         "gpt-4o-mini",               "OPENAI_API_KEY"),
     "anthropic": ("Anthropic",      "claude-3-5-haiku-20241022", "ANTHROPIC_API_KEY"),
-    "ollama":    ("Ollama (local)", "llama3.1",                  "(none)"),
-    "lmstudio":  ("LM Studio",      "local-model",               "(none)"),
 }
 
 BUNTY_COLOR = "#1565C0"   # deep blue
