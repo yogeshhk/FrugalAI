@@ -1,8 +1,8 @@
 # refs
 
 Reference material for this repo. Third-party papers and saved web pages are not kept here, because
-this repo is public and their licences are not ours. The author keeps local copies in Google Drive
-(`Teaching/DataScience/References/FrugalAI`). Look each one up by title on the publisher's site.
+this repo is public and their licences are not ours. The author keeps local copies in this folder,
+gitignored (`refs/*.pdf`). Look each one up by title on the publisher's site.
 
 Frugal AI Hub publications (the UNICC AI Hub co-authored the December 2025 report):
 
