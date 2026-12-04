@@ -8,7 +8,7 @@
 {\Huge What}
 
 \medskip
-{\small (What do we use instead, and where does it run?)}
+{\small (What do we use instead, and where can we run it?)}
 \end{center}
 \end{frame}
 
@@ -20,7 +20,7 @@
 {\Large How Small Models Work}
 
 \medskip
-{\small (Shrinking a model without throwing it away)}
+{\small (Making a model smaller and keeping most of the skill)}
 \end{center}
 \end{frame}
 
@@ -33,8 +33,7 @@
 	\item \textbf{Qwen3 1.7B}: Apache-2.0 licence (open source).
 	\item \textbf{Gemma 2 2B}: Google's own terms of use; about 2.6 billion parameters.
 	\end{itemize}
-\item Small does not mean toy: pick the job first, then the smallest model that does it well enough, and measure on your own task.
-\item Next: ways models are made small or cheap.
+\item Small models can do real work. Pick the job first, then the smallest model that does it well enough, and measure on your own task.
 \end{itemize}
 {\tiny (Ref: Hugging Face model cards for Qwen/Qwen3-1.7B and google/gemma-2-2b-it)}
 \end{frame}
@@ -59,7 +58,7 @@
 \adjustbox{max width=0.82\linewidth, max totalheight=0.45\textheight}{\includegraphics{frugal_size_vs_memory}}
 \end{center}
 \begin{itemize}
-\item The 1.71 GB file is about 6,700 times the 256 KB of RAM (working memory) on an Arduino Nano 33 BLE Sense. A language model does not fit there; small classifiers do.
+\item The 1.71 GB file is about 6,700 times the 256 KB of RAM (working memory) on an Arduino Nano 33 BLE Sense. A language model won't fit there. Small classifiers will.
 \item A Raspberry Pi 3 has 1 GB of RAM, so this file does not fit there either; a smaller model is needed. An 8 GB laptop is enough.
 \end{itemize}
 {\tiny (Ref: Nordic nRF52840; Raspberry Pi 3 Model B page, 1 GB to be checked on our board; FrugalAI old-laptop device notes; decimal units)}
@@ -80,7 +79,7 @@
 \begin{itemize}
 \item A small \textbf{student} model learns to imitate a large \textbf{teacher}, keeping most of the skill in far fewer parameters.
 \item Example: MoScNet reads Modi script (an old script for Marathi). Its authors report a student 163 times smaller than its teacher that outperforms it, on their data.
-\item The large model's work is reused, not repeated.
+\item You reuse the large model's work.
 \end{itemize}
 {\tiny (Ref: Kausadikar et al., arXiv 2503.13060)}
 \end{frame}
@@ -90,7 +89,7 @@
 \begin{itemize}
 \item The model keeps notes on every token it has read (the KV cache, short for keys and values) so it need not recompute them.
 \item A serving paper: this memory per request ``is huge and grows and shrinks dynamically''.
-\item So long prompts cost memory as well as time: a lean prompt is a frugal practice.
+\item So long prompts cost memory as well as time. Keep them lean.
 \end{itemize}
 {\tiny (Ref: Kwon et al., PagedAttention, arXiv 2309.06180)}
 \end{frame}
@@ -100,7 +99,7 @@
 \begin{itemize}
 \item A router picks a few expert blocks per token instead of the whole network.
 \item Mixtral: 8 experts per layer, 2 used per token; 47 billion parameters in total, 13 billion active per token.
-\item The catch: all the weights still sit in memory. It saves compute more than memory, so it is not automatically a fit for small devices.
+\item The catch: all the weights still sit in memory. You save compute more than memory, so check that it fits your device.
 \end{itemize}
 {\tiny (Ref: Jiang et al., Mixtral of Experts, arXiv 2401.04088)}
 \end{frame}
@@ -123,8 +122,8 @@
 \item Same idea as LoRA in the fine-tuning project: freeze the big part, train a small added part.
 % [commented 2026-11-16 at the author's request: V-JEPA 2 and LeJEPA are not widely known]
 % \item V-JEPA 2's paper evaluates this way, with a small attention-based probe on a frozen encoder; LeJEPA reports 79\% on ImageNet-1k with a frozen backbone and a linear probe (the authors' claim).
-\item Why it is frugal: only the small head needs your data and compute.
-\item The catch: the encoder still runs at prediction time, so it is not free on small hardware.
+\item Only the small head needs your data and compute.
+\item The catch: the encoder still runs at prediction time, so small hardware still pays for it.
 \end{itemize}
 % {\tiny (Ref: Assran et al., arXiv 2506.09985; Balestriero and LeCun, arXiv 2511.08544)}
 \end{frame}

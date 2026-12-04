@@ -7,7 +7,7 @@
 {\Huge How}
 
 \medskip
-{\small (How is it built, and what does it really do?)}
+{\small (How we built it, and what it does)}
 \end{center}
 \end{frame}
 
@@ -30,7 +30,7 @@
 \item Some answers sit in no window: ``mandatory'' or ``optional'' can live in a table's header rows, not in a column.
 \item Some answers are spread out: ``which courses mention a topic?'' needs a join over all courses; top-few retrieval cannot join.
 \item Bullet levels (topic, subtopic) often show only as indentation.
-\item Idea: recover the structure first, answer exact questions from it, keep the model for wording.
+\item So we recover the structure first, answer exact questions from it, and keep the model for wording.
 \end{itemize}
 {\tiny (Ref: FrugalAI code/quantum-wiki)}
 \end{frame}
@@ -70,7 +70,7 @@
 \item \textbf{Retrievers}: three, to compare:
 	\begin{itemize}
 	\item \textbf{Dense}: finds chunks whose embedding is close to the question's (similar meaning).
-	\item \textbf{BM25}: a keyword-scoring method, the successor of TF-IDF. A chunk scores higher when it has the question's words; rare words count more, repeats count less, long chunks are evened out. It matches words, not meaning, and uses no embeddings.
+	\item \textbf{BM25}: a keyword-scoring method, the successor of TF-IDF. A chunk scores higher when it has the question's words; rare words count more, repeats count less, long chunks are evened out. It only matches words and uses no embeddings.
 	\item \textbf{Hybrid}: merges the two rankings (reciprocal-rank fusion). Do not assume it wins.
 	\end{itemize}
 \item Documents and retrievers are LangChain objects; the cards and tools are plain Python.
@@ -84,7 +84,7 @@
 \item A rule-based router sends each question to a tool (course status, credits, ``which courses mention X'', references, topic tree). No rule fires: fall back to retrieval.
 \item Tools give an exact answer from the structure, with no model call. The model reads a course's text only for open topic questions.
 \item Check in plain code: every course code and name in an answer must occur in the evidence; else retry once, then refuse.
-\item Nothing found: say ``the syllabus does not say''. Never let the model fill the gap.
+\item Nothing found: say ``the syllabus does not say''. The model doesn't get to fill the gap.
 \item Evaluate with a gold question set (answers and pages), a separate set of reworded questions, and plain baselines on the same questions.
 \end{itemize}
 {\tiny (Ref: FrugalAI code/quantum-wiki)}

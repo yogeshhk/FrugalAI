@@ -19,7 +19,7 @@
 \item Field workers fill long forms on a phone, often in a second language, often standing up.
 \item Speaking is faster than typing in Devanagari (the script of Hindi and Marathi).
 \item A form filled from speech is a structured record that any database can take.
-\item Idea: use a small model only for the part that needs language, and plain code for everything that can be checked.
+\item So the small model gets only the language part. Plain code handles everything that can be checked.
 \end{itemize}
 {\tiny (Ref: FrugalAI code/voice-form)}
 \end{frame}
@@ -92,7 +92,7 @@ Dhir 2B & 0.97 & 0.97 & 24 \\
 \begin{itemize}
 \item 27 lines per language, one run each, on the text of the script (a perfect ear), not on real speech.
 \item Dhir is the most accurate in Marathi and about 2.4 times slower than Qwen3; Gemma is the slowest but invents the fewest values (about 1 in 27 lines, against 5 to 7 for Dhir and Qwen3).
-\item The engines differ (LM Studio, and llama-server for Dhir) and the PC was busy: compare the order, not the seconds.
+\item The engines differ (LM Studio, and llama-server for Dhir) and the PC was busy: trust the order more than the seconds.
 \item Nothing is measured on real speech yet, and the line sets were drafted by Claude.
 \end{itemize}
 {\tiny (Ref: our runs, 26 October and 19 November 2026; FrugalAI code/voice-form README)}
