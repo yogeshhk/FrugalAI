@@ -55,7 +55,7 @@ class FormSpec:
 
 def _check_name(kind: str, value) -> None:
     """Form ids and field names become SQL table and column names and a folder name, so they stay plain."""
-    if not isinstance(value, str) or not _NAME.match(value):
+    if not isinstance(value, str) or not _NAME.fullmatch(value):
         raise ValueError(f"{kind} {value!r} must be lower-case letters, digits and underscores, starting with a letter")
 
 

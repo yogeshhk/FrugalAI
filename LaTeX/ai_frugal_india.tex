@@ -7,10 +7,20 @@
 \begin{frame}[fragile]\frametitle{}
 \begin{center}
 {\Large Why It Matters for India}
-
-\medskip
-{\small (Languages, reach, data, and the cases that already work)}
 \end{center}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{India's Challenges Are Global}
+\begin{itemize}
+\item \textbf{Language}: most Indians do not speak English, while most AI is built and trained in English.
+\item \textbf{Devices and connection}: many users have a modest phone, a slow or patchy network, or a shared device.
+\item \textbf{Money}: a per-token bill, in dollars, is a heavy price for a village clinic or a small shop.
+\item \textbf{Trust and data}: health and financial records are sensitive, so sending them abroad is often not an option.
+\item These are not only Indian problems. Africa, Southeast Asia and other developing regions face the same mix.
+\item Our view: a solution that works under these limits can travel to those places, so the market is global.
+\end{itemize}
+{\tiny (The last two points are the author's argument, not a measured result.)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -36,11 +46,13 @@ Telugu & Urdu & & \\
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Languages Cost More Tokens}
+\begin{frame}[fragile]\frametitle{Indic Tokenisation Is the Key}
 \begin{itemize}
 \item Sarvam (an Indian AI company) found that Indian languages need more tokens than English for the same text.
 \item Its co-founder: ``The same question, when asked in English, costs one-fifth of what it costs in an Indian language.''
-\item More tokens means more money, more memory and more waiting.
+\item Tokenisers trained mostly on English text split Indian-language words into many small pieces, often single characters or bytes.
+\item Indian languages have their own structure: a root word plus endings and suffixes. A tokeniser built on that structure could use fewer tokens for the same text.
+\item Fewer tokens means less cost, less memory and less waiting, because cost follows tokens. This is an open research area, not a settled result.
 \item A model on your own computer removes the per-token bill.
 \end{itemize}
 {\tiny (Ref: Rest of World, Prabhu, Narayan, Sud, 7 April 2026. The one-fifth number is Sarvam's own.)}

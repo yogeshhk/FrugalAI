@@ -7,9 +7,6 @@
 \begin{frame}[fragile]\frametitle{}
 \begin{center}
 {\Huge Why}
-
-\medskip
-{\small (Why not just use the biggest model?)}
 \end{center}
 \end{frame}
 
@@ -17,14 +14,10 @@
 \begin{frame}[fragile]\frametitle{Invent, Industrialise, Democratise}
 \begin{itemize}
 \item \textbf{The US invents}: frontier models, and the money behind them.
-	\begin{itemize}
-	\item About 286 billion dollars of AI investment in 2025, 23 times China's private figure.
-	\item China's state funds are not in that private figure.
-	\end{itemize}
-\item \textbf{China industrialises}: AI built into what it makes (our reading).
-\item \textbf{India can democratise}: AI that serves health and financial services at population scale, in Indian languages, at low cost.
+\item \textbf{China industrialises}: robotics and high-skill automation, for example.
+\item \textbf{India can democratise}: a social focus, with AI that serves health and financial services at population scale, in Indian languages, at low cost.
 \end{itemize}
-{\tiny (Ref: Stanford HAI, AI Index 2026, Economy chapter. The line follows the saying ``America invents, China applies'': The Generalist, 26 June 2026; Asia Times, 17 July 2026.)}
+{\tiny (Ref: the line follows the saying ``America invents, China applies'': The Generalist, 26 June 2026; Asia Times, 17 July 2026.)}
 \end{frame}
 
 \section[Why]{Why Frugal AI?}
@@ -33,22 +26,19 @@
 \begin{frame}[fragile]\frametitle{}
 \begin{center}
 {\Large Why Frugal AI?}
-
-\medskip
-{\small (Use the least that does the job)}
 \end{center}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{The Default Answer: Bigger}
+\begin{frame}[fragile]\frametitle{The Default Answer: Bigger Model}
 \begin{itemize}
 \item Usual path: pick the biggest model, call it over the internet (an API), pay per token (a token is a word or part of a word).
-\item It works until the bill, the delay, the connection or the data rules get in the way.
+\item It works until the bill, the delay, the connection or the data rules get in the way. Or until access is withdrawn: in June 2026 a US government directive made Anthropic suspend Claude Fable 5 for all its customers.
 \item With frugal AI, you look for the smallest thing that does the job.
 \item You fit the AI to the work: right size, right place, right task.
 % [why-what-how 2026-11-29 | agenda reworded for the three sections]
 % \item This talk: why, how small models work, where they run, two projects, and the honest limits.
-\item The plan: Why (the cost of bigger), What (small models and where they run), How (two projects, a demo, the limits).
+\item The plan: Why (the cost of bigger), What (small models and where they run), How (the projects, a demo, the limits).
 \end{itemize}
 \end{frame}
 
@@ -59,14 +49,8 @@
 \end{center}
 \begin{itemize}
 \item Unit: 1 Wh (watt-hour) is the energy a 1 W device uses in one hour. A 10 W LED bulb uses 10 Wh per hour.
-\item \textbf{Google, measured}: a typical Gemini text prompt uses 0.24 Wh, like that bulb for about a minute and a half.
-	\begin{itemize}
-	\item It counts the whole service: servers, idle spare machines and data centre overhead.
-	\end{itemize}
-\item \textbf{Benchmark, estimated}: a long prompt on the hungriest of 30 commercial models may use over 29 Wh, like that bulb for about three hours.
-	\begin{itemize}
-	\item It is worked out from public data, not measured.
-	\end{itemize}
+\item \textbf{Google, measured}: a typical Gemini text prompt uses 0.24 Wh, like that bulb for about a minute and a half. It counts the whole service: servers, idle spare machines and data centre overhead.
+\item \textbf{Benchmark, estimated}: a long prompt on the hungriest of 30 commercial models may use over 29 Wh, like that bulb for about three hours. It is worked out from public data, not measured.
 \item Methods and prompts differ: a range, no ranking.
 \end{itemize}
 {\tiny (Ref: Elsworth et al., arXiv 2508.15734; Jegham et al., arXiv 2505.09598)}
@@ -87,7 +71,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{What Is Frugal AI?}
 \begin{itemize}
-\item The Frugal AI Hub defines it as ``maximizing environmental and societal impact with minimal resources''.
+\item The Frugal AI Hub describes it as maximising the positive environmental and societal impact of AI with minimal resources.
 \item Its example: a small language model on a Raspberry Pi (a credit-card-sized computer), giving offline healthcare in rural clinics.
 \item Its July 2026 report calls India's strength ``AI that works cheaply, offline and in-language at population scale''.
 \item In short: efficient, affordable, sustainable, accessible.
@@ -100,11 +84,6 @@
 \begin{itemize}
 \item \textbf{Smaller model}: pick the size the job needs, then shrink it (quantisation, distillation).
 \item \textbf{Closer hardware}: use the laptop, board or phone you own, offline if possible.
-\item \textbf{Fewer tokens}: short prompts, a step limit, no re-sending of the whole chat.
-\item One study: multi-purpose models cost orders of magnitude more per 1,000 predictions than task-specific ones, on its tasks.
-	\begin{itemize}
-	\item That's their result on their tasks. Check yours.
-	\end{itemize}
+\item \textbf{Free tokens}: a model on your own machine has no per-token bill. Short prompts and a step limit still help.
 \end{itemize}
-{\tiny (Ref: Luccioni, Jernite, Strubell, Power Hungry Processing, FAccT 2024)}
 \end{frame}

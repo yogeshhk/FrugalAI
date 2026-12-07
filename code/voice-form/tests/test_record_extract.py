@@ -41,11 +41,12 @@ def test_all_forms_load():
 
 
 def test_form_ids_and_field_names_must_be_plain():
-    for bad_id in ("../x", "Bad Id", "", None, 'a"b'):
+    for bad_id in ("../x", "Bad Id", "", None, 'a"b', "ok\n"):
         with pytest.raises(ValueError):
             parse_form({"id": bad_id, "fields": []})
-    with pytest.raises(ValueError):
-        parse_form({"id": "ok", "fields": [{"name": 'na"me', "type": "text"}]})
+    for bad_name in ('na"me', "name\n"):
+        with pytest.raises(ValueError):
+            parse_form({"id": "ok", "fields": [{"name": bad_name, "type": "text"}]})
     assert parse_form({"id": "ok_1", "fields": [{"name": "village", "type": "text"}]}).id == "ok_1"
 
 

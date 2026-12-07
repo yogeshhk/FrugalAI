@@ -8,6 +8,9 @@ low-tier journals, shopping links or AI-generated summaries.
 Publisher: Frugal AI Hub. URL: https://frugalai.org/glossary/. Read 2026-10-19.
 Used for: the definition of Frugal AI and the Raspberry Pi healthcare example. Publisher is an organisation
 site with no named authors on the page.
+The Hub's own sentence read "maximizing environmental and societal impact with minimal resources" (the deck's wording
+until 2026-12-07). The deck now paraphrases it as the "positive" impact, at the author's request, and says "describes";
+if the exact words are wanted again, re-check the page (to verify).
 
 <a id="s2"></a>
 ## S2. Rest of World: "Frugal AI helps countries priced out of Big Tech"
@@ -541,6 +544,12 @@ the embedding-model trial in `TODO.md`. Apache-2.0; 146M parameters (150M in the
 (Marathi and Hindi included), romanized Indic, Arabic, Indonesian and Malay. Loads with sentence-transformers and
 `trust_remote_code=True`; `encode_query` and `encode_document` add the query and document prompts; float32 advised on
 CPU. MTEB scores on the card were run by the developer (self-reported); no GGUF or ONNX file stated.
+
+## S68. Anthropic: Statement on the directive to suspend Fable 5 access
+Publisher: Anthropic. URL: https://www.anthropic.com/news/fable-mythos-access. Used for: a US government export-control
+directive in June 2026 made Anthropic suspend Fable 5 for all customers (found 2026-12-07 by web search; the search
+summary gave 12 June as the start and early July as the restoration, from secondary reports, to verify before quoting
+dates). The reason the government gave is not repeated on the slide.
 
 ## Background reading, not yet used for claims
 - EY India, "The AIdea of India 2026: Small Language Models in India":
