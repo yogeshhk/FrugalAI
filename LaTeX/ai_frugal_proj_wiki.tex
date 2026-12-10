@@ -11,23 +11,25 @@
 \section[PDF Wiki]{Project: A Wiki Over a PDF}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{}
-\begin{center}
-{\Large Project: A Wiki Over a PDF}
-\end{center}
-\end{frame}
+% [upgrade-deck: commented out 2026-12-07 | Task 2 | second divider straight after "How"]
+% \begin{frame}[fragile]\frametitle{}
+% \begin{center}
+% {\Large Project: A Wiki Over a PDF}
+% \end{center}
+% \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Why Plain Retrieval Is Not Enough}
-\begin{itemize}
-\item Usual recipe (RAG, retrieval-augmented generation): cut the text into fixed windows, embed them, fetch the top few, let the model answer.
-\item Some answers sit in no window: ``mandatory'' or ``optional'' can live in a table's header rows, not in a column.
-\item Some answers are spread out: ``which courses mention a topic?'' needs a join over all courses; top-few retrieval cannot join.
-\item Bullet levels (topic, subtopic) often show only as indentation.
-\item So we recover the structure first, answer exact questions from it, and keep the model for wording.
-\end{itemize}
-{\tiny (Ref: FrugalAI code/quantum-wiki)}
-\end{frame}
+% [commented 2026-12-07 at the author's request]
+% \begin{frame}[fragile]\frametitle{Why Plain Retrieval Is Not Enough}
+% \begin{itemize}
+% \item Usual recipe (RAG, retrieval-augmented generation): cut the text into fixed windows, embed them, fetch the top few, let the model answer.
+% \item Some answers sit in no window: ``mandatory'' or ``optional'' can live in a table's header rows, not in a column.
+% \item Some answers are spread out: ``which courses mention a topic?'' needs a join over all courses; top-few retrieval cannot join.
+% \item Bullet levels (topic, subtopic) often show only as indentation.
+% \item So the app recovers the structure first, answers exact questions from it, and keeps the model for wording.
+% \end{itemize}
+% {\tiny (Ref: FrugalAI code/quantum-wiki)}
+% \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Procedure: Parse, Structure, Route}
@@ -50,7 +52,7 @@
 \end{center}
 \begin{itemize}
 \item Parse once with Docling and keep the lossless document: text, tables with their spans, and the position of every list item. Cache it, do not re-parse per question.
-\item Read the table's spanning rows (cells that repeat across columns) as group headers. Read list levels from indentation, not from the bullet glyph.
+\item Read the table's spanning rows (cells that repeat across columns) as group headers. Read list levels from indentation.
 \item Build one ``card'' per course: status, credits, topic tree, outcomes, references, page numbers.
 \end{itemize}
 {\tiny (Ref: Docling; FrugalAI code/quantum-wiki)}
@@ -64,7 +66,9 @@
 \item \textbf{Retrievers}: three, to compare:
 	\begin{itemize}
 	\item \textbf{Dense}: finds chunks whose embedding is close to the question's (similar meaning).
-	\item \textbf{BM25}: a keyword-scoring method, the successor of TF-IDF. A chunk scores higher when it has the question's words; rare words count more, repeats count less, long chunks are evened out. It only matches words and uses no embeddings.
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | long sub-bullet shortened]
+%	\item \textbf{BM25}: a keyword-scoring method, the successor of TF-IDF. A chunk scores higher when it has the question's words; rare words count more, repeats count less, long chunks are evened out. It only matches words and uses no embeddings.
+	\item \textbf{BM25}: keyword scoring, successor of TF-IDF, no embeddings. Rare words count more, repeats less; long chunks are evened out.
 	\item \textbf{Hybrid}: merges the two rankings (reciprocal-rank fusion). Do not assume it wins.
 	\end{itemize}
 \item Documents and retrievers are LangChain objects; the cards and tools are plain Python.

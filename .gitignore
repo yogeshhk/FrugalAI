@@ -53,6 +53,10 @@ code/workflow-agent/results/drafts_leave_one_out*.jsonl
 # never in this public repo. See refs/README.md.
 refs/*.pdf
 
+# Event-only deck drivers: they add an organiser's cover and sponsor slides (third-party logos, read from a local
+# folder outside the repo), so they stay local
+LaTeX/Main_Seminar_AI_Frugal_*Con*_Presentation.tex
+
 # Local scratch
 scratch/
 *.log

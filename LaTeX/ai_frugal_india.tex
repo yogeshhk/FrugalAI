@@ -1,5 +1,5 @@
 % Frugal AI seminar, part 2: why it matters for India. Figures come from the sources in the Ref lines;
-% opinions are labelled as such. CheatSheet-safe: no floats, wide tables wrapped in adjustbox.
+% CheatSheet-safe: no floats, wide tables wrapped in adjustbox.
 
 \section[India]{Why It Matters for India}
 
@@ -17,10 +17,9 @@
 \item \textbf{Devices and connection}: many users have a modest phone, a slow or patchy network, or a shared device.
 \item \textbf{Money}: a per-token bill, in dollars, is a heavy price for a village clinic or a small shop.
 \item \textbf{Trust and data}: health and financial records are sensitive, so sending them abroad is often not an option.
-\item These are not only Indian problems. Africa, Southeast Asia and other developing regions face the same mix.
-\item Our view: a solution that works under these limits can travel to those places, so the market is global.
+\item Africa, Southeast Asia and other developing regions face the same mix.
+\item A solution that works under these limits can travel to those places, so the market is global.
 \end{itemize}
-{\tiny (The last two points are the author's argument, not a measured result.)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -52,16 +51,17 @@ Telugu & Urdu & & \\
 \item Its co-founder: ``The same question, when asked in English, costs one-fifth of what it costs in an Indian language.''
 \item Tokenisers trained mostly on English text split Indian-language words into many small pieces, often single characters or bytes.
 \item Indian languages have their own structure: a root word plus endings and suffixes. A tokeniser built on that structure could use fewer tokens for the same text.
-\item Fewer tokens means less cost, less memory and less waiting, because cost follows tokens. This is an open research area, not a settled result.
-\item A model on your own computer removes the per-token bill.
+\item Fewer tokens means less cost, less memory and less waiting, because cost follows tokens. It's still an open research question.
+% [upgrade-deck: commented out 2026-12-07 | Task 2 | same point as Three Levers]
+% \item A model on your own computer removes the per-token bill.
 \end{itemize}
-{\tiny (Ref: Rest of World, Prabhu, Narayan, Sud, 7 April 2026. The one-fifth number is Sarvam's own.)}
+{\tiny (Ref: Rest of World, Prabhu, Narayan, Sud, 7 April 2026)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Reach: Phones, Voice, Low Bandwidth}
 \begin{itemize}
-\item Sarvam describes its aim as bringing generative AI to 800 million Indians with smartphones (the authors' figure).
+\item Sarvam describes its aim as bringing generative AI to 800 million Indians with smartphones.
 \item Its work includes voice-enabled healthcare agents that run over WhatsApp and low-bandwidth connections.
 \item AI4Bharat, launched at IIT Madras, builds lightweight systems that run on low-end phones and low-bandwidth networks.
 \item Where the connection is slow or absent, a model on the device still works.
@@ -84,9 +84,15 @@ Telugu & Urdu & & \\
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Case: A Helper for Health Workers}
 \begin{itemize}
-\item An ASHA is, in the National Health Mission's words, ``a trained female community health activist'' chosen from the village, an ``interface between the community and the public health system'' and ``the first port of call for any health related demands''.
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | long bullet split]
+% \item An ASHA is, in the National Health Mission's words, ``a trained female community health activist'' chosen from the village, an ``interface between the community and the public health system'' and ``the first port of call for any health related demands''.
+\item An ASHA is ``a trained female community health activist'' chosen from the village (National Health Mission).
+	\begin{itemize}
+	\item The ``interface between the community and the public health system''.
+	\item ``The first port of call for any health related demands''.
+	\end{itemize}
 \item They counsel, help people reach services, and refer: a job of knowing the guidance and saying it clearly.
-\item A frugal helper would sit on the worker's own phone, work offline, speak her language, look things up in reviewed guidance and refer. It's there to support her. It doesn't diagnose.
+\item A Frugal AI app would be on the worker's own phone, work offline, speak her language, look things up in reviewed guidance and refer. It supports her and never diagnoses.
 % \item Status in the FrugalAI repository: set aside for now. The safety rules are written; nothing is built or tested for this case.
 \end{itemize}
 {\tiny (Ref: National Health Mission, ASHA page)}
@@ -97,7 +103,7 @@ Telugu & Urdu & & \\
 \begin{itemize}
 \item Modi is a historical script used for Marathi records. MoScNet reads handwritten Modi and writes Devanagari directly.
 \item Its authors built a dataset of 2,043 Modi images with Devanagari transliterations.
-\item By distillation, a student model about 163 times smaller (in parameters) than its teacher outperforms it, on their dataset. This is the authors' claim.
+\item By distillation, a student model about 163 times smaller (in parameters) than its teacher outperforms it on their dataset.
 \item So old land and administrative records can be read on an ordinary computer, offline.
 \end{itemize}
 {\tiny (Ref: Kausadikar et al., Historic Scripts to Modern Vision, arXiv 2503.13060)}
@@ -110,13 +116,15 @@ Telugu & Urdu & & \\
 % \item Sarvam's 30-billion and 105-billion parameter models compete on Indian-language tasks rather than on the frontier's absolute scale (Hub report). Krutrim covers 22 Indian languages (Rest of World).
 % \item The Union minister for electronics and IT said in January 2026 that India is building 12 models of 50 to 120 billion parameters. That is his statement.
 % \item These are not small models. They are sovereign models, and small models complement them: the Principal Scientific Adviser's white paper calls small language models ``complementary components within a broader AI ecosystem'' (as reported by Storyboard18).
-\item \textbf{Sarvam}: 30-billion and 105-billion parameter models that compete on Indian-language tasks, not on the frontier's absolute scale (Hub report).
+\item \textbf{Sarvam}: 30-billion and 105-billion parameter models built to compete on Indian-language tasks (Hub report).
 \item \textbf{Krutrim}: covers 22 Indian languages (Rest of World).
-\item \textbf{Government}: the Union minister for electronics and IT said in January 2026 that India is building 12 models of 50 to 120 billion parameters (his statement).
+\item \textbf{Government}: the Union minister for electronics and IT said in January 2026 that India is building 12 models of 50 to 120 billion parameters.
 \item \textbf{Dhir} (ZenteiQ, open, Apache 2.0): small models for English plus ten Indian languages.
 	\begin{itemize}
-	\item \textbf{Dhir 2B}: 2 billion parameters, 1.3 GB at 4 bits. We ran it on a laptop CPU, about 21 tokens per second.
-	\item \textbf{Dhir 5B-A1.7B}: a larger sibling listed on the same model card (the name suggests 1.7 billion active parameters). Not run by us.
+% [upgrade-deck: rewritten 2026-12-07 | Task 2 | speed is on the Quantisation slide]
+%	\item \textbf{Dhir 2B}: 2 billion parameters, 1.3 GB at 4 bits. About 21 tokens per second on a laptop CPU.
+	\item \textbf{Dhir 2B}: 2 billion parameters, 1.3 GB at 4 bits; runs on a laptop CPU.
+	\item \textbf{Dhir 5B-A1.7B}: a larger sibling listed on the same model card (the name suggests 1.7 billion active parameters).
 	\end{itemize}
 % [commented 2026-11-16 at the author's request]
 % \item These are sovereign models, not small ones. Small models complement them:
@@ -124,5 +132,5 @@ Telugu & Urdu & & \\
 %	\item The Principal Scientific Adviser's white paper calls small language models ``complementary components within a broader AI ecosystem'' (as reported by Storyboard18).
 %	\end{itemize}
 \end{itemize}
-{\tiny (Ref: Frugal AI Hub 2026; Rest of World 2026; All India Radio, 21 January 2026; ZenteiQ model card, Dhir-2B-GGUF; our run, 14 November 2026, Intel i7-1255U)}
+{\tiny (Ref: Frugal AI Hub 2026; Rest of World 2026; All India Radio, 21 January 2026; ZenteiQ model card, Dhir-2B-GGUF; FrugalAI run, 14 November 2026, Intel i7-1255U)}
 \end{frame}

@@ -1,5 +1,4 @@
-% Frugal AI seminar, part 3: why India does not need to race for the frontier. The "panel view" items are
-% opinions from an unnamed-speaker discussion and are labelled as such. Figures are from the Ref lines.
+% Frugal AI seminar, part 3: why India does not need to race for the frontier. Figures are from the Ref lines.
 
 \section[Frontier]{Not Racing for the Frontier}
 
@@ -13,40 +12,42 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{The Frontier Race Is Expensive}
 \begin{itemize}
-\item The Frugal AI Hub's report argues frontier capability earns its cost ``in a narrow band'' of genuinely hard problems: advanced scientific research, long-horizon multi-step reasoning, and the cyber edge.
+\item The Frugal AI Hub's report argues frontier capability earns its cost ``in a narrow band'' of genuinely hard problems: advanced scientific research and long-horizon multi-step reasoning.
 \item For the great majority of public-service and productivity problems it is ``not required, and is frequently the wrong tool''.
 \item Owning the whole stack (compute, frontier models, data) is, it says, prohibitively expensive and, for nearly every country outside the US and China, unnecessary.
-\item A panel view (opinion): being a second or third mover is acceptable, and even though the price per token is falling, the total bill is still large for many enterprises.
+\item Even in the US, big companies such as Apple, Amazon and IBM do not seem to have big frontier models of their own. They are not after it, for a reason.
+\item Being a second or third mover is acceptable, and even though the price per token is falling, the total bill is still large for many enterprises.
 \end{itemize}
-{\tiny (Ref: Frugal AI Hub, Minds, Models \& Markets, July 2026. The Hub's authors argue for frugal AI: read it as advocacy.)}
+{\tiny (Ref: Frugal AI Hub, Minds, Models \& Markets, July 2026)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [why-what-how 2026-11-29 | author's argument: group talent, not individual talent]
 \begin{frame}[fragile]\frametitle{Talent Leaves, Teams Do Not Form}
 \begin{itemize}
-\item India has the second-largest pool of top AI authors and inventors after the US: 50,460 in 2025.
-\item It also recorded the largest net outflow of AI talent of any country the report tracked.
-	\begin{itemize}
-	\item Both figures: AI Index 2026, as reported by ThePrint.
-	\end{itemize}
+\item India has the second-largest pool of AI authors and inventors after the US: 50,460 in 2025.
+\item It also recorded the largest net outflow of AI talent of any country the report tracked (both figures: AI Index 2026, as reported by ThePrint).
 \item The AI Index's own chart of net flows, 2010 to 2025: India's ``sharply negative flow rebounds near the end''.
-\item Our reading: India has the individuals. It's short of teams that stay together long enough to build frontier models.
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | long bullets shortened]
+% \item The lack of talent in a group setting, not money, is the major reason India is not producing AI innovations: teams that stay together long enough to build frontier models are rare.
+% \item DeepSeek shows what such a team can do: architectural innovations, not just a bigger budget. India has not been able to do that yet.
+\item \textbf{The money is there. The gap is talent in a group setting}: teams that stay together long enough to build frontier models are rare.
+\item \textbf{DeepSeek}: one team, real architectural innovations (latent attention, mixture-of-experts load balancing without an extra loss, multi-token prediction). India hasn't done that yet.
 \end{itemize}
-{\tiny (Ref: Stanford HAI, AI Index 2026, Research and Development chapter; ThePrint, V. Tulsian, 20 October 2026)}
+{\tiny (Ref: Stanford HAI, AI Index 2026, Research and Development chapter; ThePrint, V. Tulsian, 20 October 2026; DeepSeek-AI, DeepSeek-V3 Technical Report, arXiv:2412.19437, 2024)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % [why-what-how 2026-11-29 | author's argument: money and infrastructure dependence]
 \begin{frame}[fragile]\frametitle{Compute: A Sovereign Base, Spent at the Top}
 \begin{itemize}
-\item The IndiaAI Mission (outlay Rs 10,372 crore, approved March 2024) subsidises GPU time; most users get 40 per cent of the cost paid.
+\item The IndiaAI Mission (outlay Rs 10,372 crore, approved March 2024) subsidises GPU time.
 \item By October 2026, Rs 1,275 crore of compute subsidy was committed:
 	\begin{itemize}
 	\item Rs 1,058 crore (83 per cent) to 16 approvals for foundation-model builders.
 	\item Rs 10 crore (0.8 per cent) to researchers, students and fellows.
 	\end{itemize}
-\item Our reading: India is building a sovereign base, but frontier training stays expensive; most users still need models that run on hardware they own.
+\item India is building a sovereign base; most users still need models that run on hardware they own.
 \end{itemize}
 {\tiny (Ref: ThePrint, V. Tulsian, 20 October 2026, its analysis of the 304 approvals on the IndiaAI Compute Portal)}
 \end{frame}
@@ -54,8 +55,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{A Labour-Rich Country}
 \begin{itemize}
-\item The Economic Survey 2023-24 estimates India needs about 7.85 million non-farm jobs a year until 2030. It is an official estimate, and others dispute its assumptions.
-\item A panel view (opinion): not being at the frontier concentrates effort where India has strengths, in labour-intensive skills and services, and in AI that helps people rather than replaces them.
+\item The Economic Survey 2023-24 estimates India needs about 7.85 million non-farm jobs a year until 2030.
+\item Not being at the frontier concentrates effort where India has strengths, in labour-intensive skills and services, and in AI that helps people do their work.
 \item Small models fit that picture: cheap to deploy, close to the user, in the user's language.
 \end{itemize}
 {\tiny (Ref: Down To Earth, 22 July 2024, on the Economic Survey 2023-24)}
@@ -64,16 +65,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Frontier-Minus-N: A Decision Rule}
 \begin{itemize}
-\item The Hub's report coins the term: a model ``deliberately built several generations behind the absolute frontier'', trading raw capability for lower cost, auditability, task fit and deployability under real connectivity and budget limits.
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | long bullet split]
+% \item For India it is better to have a model ``deliberately built several generations behind the absolute frontier'', trading raw capability for lower cost, auditability, task fit and deployability under real connectivity and budget limits.
+\item For India it is better to have a model ``deliberately built several generations behind the absolute frontier''.
+\item It trades raw capability for lower cost, auditability, task fit, and deployability under real connectivity and budget limits.
 % [upgrade-deck: rewritten 2026-11-08 | Task 5c | multi-sentence bullets]
 % \item Its warning: it is only useful as a decision rule, not as an excuse after the fact. The questions are the task, its stakes, the available data, cost tolerance, auditability, connectivity, and how fast the capability changes.
 % \item The minister says AI's future will be shaped by ``smaller, efficient models'' and that nearly 95 per cent of AI work is done by small models. That is his statement, not a measurement; this talk does not rely on the figure.
-\item Its warning: decide with it up front. Don't use it as an excuse later.
 % [commented 2026-11-16 at the author's request]
 % 	\begin{itemize}
 % 	\item Questions to ask: the task, its stakes, the available data, cost tolerance, auditability, connectivity, how fast the capability changes.
 % 	\end{itemize}
-\item The minister: AI's future will be shaped by ``smaller, efficient models''; nearly 95 per cent of AI work is done by small models (his statement, not a measurement).
+\item The minister: AI's future will be shaped by ``smaller, efficient models''; nearly 95 per cent of AI work is done by small models.
 % 	\begin{itemize}
 % 	\item His statement, not a measurement; this talk does not rely on the figure.
 % 	\end{itemize}
@@ -89,7 +92,7 @@
 \item It targets communities with ``a significant shortage of eye specialists''.
 \item It's an imaging model with the same frugal idea: fitted to one job, working where the patient is.
 \end{itemize}
-{\tiny (Ref: Google blog, 17 October 2024. The operator's own account.)}
+{\tiny (Ref: Google blog, 17 October 2024)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -99,7 +102,7 @@
 \item \textbf{Bigger has a bill}: per-token charges, energy, a connection, and data leaving the device.
 \item \textbf{India's need is different}: many languages, more tokens per Indian-language question, phones and low bandwidth.
 \item \textbf{The frontier race is expensive}: frontier capability earns its cost on a narrow band of hard problems.
-\item \textbf{Talent and compute}: talent leaves, and most compute subsidy goes to a few model builders.
+\item \textbf{Talent in teams}: the money is there, but talent leaves and teams don't form; most compute subsidy goes to a few model builders.
 \item \textbf{So}: Frontier-Minus-N, a model fitted to the job.
 \item Next: what that model is, and where it runs.
 \end{itemize}

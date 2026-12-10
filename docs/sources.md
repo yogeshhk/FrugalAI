@@ -551,6 +551,22 @@ directive in June 2026 made Anthropic suspend Fable 5 for all customers (found 2
 summary gave 12 June as the start and early July as the restoration, from secondary reports, to verify before quoting
 dates). The reason the government gave is not repeated on the slide.
 
+<a id="s69"></a>
+## S69. Hinton, Vinyals and Dean: Distilling the Knowledge in a Neural Network
+Geoffrey Hinton, Oriol Vinyals, Jeff Dean. arXiv 1503.02531, submitted 9 March 2015. URL:
+https://arxiv.org/abs/1503.02531. Read 2026-12-07. Used for: the Ref line of the deck's distillation slide (a small
+student model trained to imitate a large teacher). The abstract: "compress the knowledge in an ensemble into a single
+model which is much easier to deploy".
+
+<a id="s70"></a>
+## S70. DeepSeek-V3 Technical Report
+DeepSeek-AI and others, "DeepSeek-V3 Technical Report", arXiv:2412.19437, submitted 27 December 2024. URL:
+https://arxiv.org/abs/2412.19437. Read 2026-12-08 (abstract). Used for: the deck's Talent slide, DeepSeek's
+architectural innovations. The abstract says the model adopts Multi-head Latent Attention and DeepSeekMoE (validated
+in DeepSeek-V2), pioneers an auxiliary-loss-free strategy for load balancing and sets a multi-token prediction
+training objective; 671B total parameters, 37B active per token, 2.788M H800 GPU hours for the full training. The
+slide's "India hasn't done that yet" is the author's view.
+
 ## Background reading, not yet used for claims
 - EY India, "The AIdea of India 2026: Small Language Models in India":
   https://www.ey.com/en_in/insights/ai/agentic-ai-india/small-language-models

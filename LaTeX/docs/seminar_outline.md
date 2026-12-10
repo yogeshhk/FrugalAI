@@ -11,6 +11,18 @@ section carries its intro slide and the last part its summary slide. Plan: `why-
   summary).
 - Close: `ai_frugal_join`.
 
+Changes of 2026-12-07 (review, de-duplication and plain-language pass):
+- Slides speak impersonally: no "our reading", "panel view (opinion)", "author's argument" or "authors' claim" labels,
+  no "we ran it"; FrugalAI runs are named "FrugalAI run" in the Ref lines.
+- The Why section now argues that India's gap is talent in a group setting, not money (Talent slide, DeepSeek
+  example); the frontier slide adds that Apple, Amazon and IBM do not seem to build big frontier models. Both are
+  open in `TODO.md` for sources.
+- Commented out (restorable): "Why Plain Retrieval Is Not Enough", "Design Rules and Safety", and the second
+  divider after "What" and after "How". The section intro and summary slides are unchanged otherwise.
+- Repeated points now live in one place: licences on "Free Is Not Always Open", Dhir's speed on the Quantisation
+  slide, the Pi 3 fit in the Raspberry Pi table, the safety rules on "Health and Safety".
+- The distillation slide cites Hinton, Vinyals and Dean (S69) in place of MoScNet, which stays on the India case slide.
+
 The draft below is the original pre-writing outline, kept for its source notes; its slide numbers and part
 names are out of date.
 

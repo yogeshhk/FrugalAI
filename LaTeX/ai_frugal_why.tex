@@ -33,7 +33,10 @@
 \begin{frame}[fragile]\frametitle{The Default Answer: Bigger Model}
 \begin{itemize}
 \item Usual path: pick the biggest model, call it over the internet (an API), pay per token (a token is a word or part of a word).
-\item It works until the bill, the delay, the connection or the data rules get in the way. Or until access is withdrawn: in June 2026 a US government directive made Anthropic suspend Claude Fable 5 for all its customers.
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | two sentences split]
+% \item It works until the bill, the delay, the connection or the data rules get in the way. Or until access is withdrawn: in June 2026 a US government directive made Anthropic suspend Claude Fable 5 for all its customers.
+\item It works until the bill, the delay, the connection or the data rules get in the way.
+\item Or until access is withdrawn: in June 2026 a US government directive made Anthropic suspend Claude Fable 5 for all its customers.
 \item With frugal AI, you look for the smallest thing that does the job.
 \item You fit the AI to the work: right size, right place, right task.
 % [why-what-how 2026-11-29 | agenda reworded for the three sections]
@@ -45,12 +48,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{What One Prompt Costs}
 \begin{center}
-\adjustbox{max width=0.8\linewidth, max totalheight=0.40\textheight}{\includegraphics{frugal_energy_per_prompt}}
+\adjustbox{max width=0.8\linewidth, max totalheight=0.36\textheight}{\includegraphics{frugal_energy_per_prompt}}
 \end{center}
 \begin{itemize}
 \item Unit: 1 Wh (watt-hour) is the energy a 1 W device uses in one hour. A 10 W LED bulb uses 10 Wh per hour.
-\item \textbf{Google, measured}: a typical Gemini text prompt uses 0.24 Wh, like that bulb for about a minute and a half. It counts the whole service: servers, idle spare machines and data centre overhead.
-\item \textbf{Benchmark, estimated}: a long prompt on the hungriest of 30 commercial models may use over 29 Wh, like that bulb for about three hours. It is worked out from public data, not measured.
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | two sentences per bullet]
+% \item \textbf{Google, measured}: a typical Gemini text prompt uses 0.24 Wh, like that bulb for about a minute and a half. It counts the whole service: servers, idle spare machines and data centre overhead.
+% \item \textbf{Benchmark, estimated}: a long prompt on the hungriest of 30 commercial models may use over 29 Wh, like that bulb for about three hours. It is worked out from public data, not measured.
+\item \textbf{Google, measured}: a typical Gemini text prompt uses 0.24 Wh, that bulb for about a minute and a half (whole service: servers, idle spares, data centre overhead).
+\item \textbf{Benchmark, estimated from public data}: a long prompt on the hungriest of 30 commercial models may use over 29 Wh, that bulb for about three hours.
 \item Methods and prompts differ: a range, no ranking.
 \end{itemize}
 {\tiny (Ref: Elsworth et al., arXiv 2508.15734; Jegham et al., arXiv 2505.09598)}
@@ -62,7 +68,7 @@
 \item The IEA (International Energy Agency) reports that data centres used about 415 TWh in 2024, around 1.5\% of world electricity.
 \item TWh (terawatt-hour) is a billion kWh, the units on a household bill.
 \item It projects about 945 TWh by 2030, more than double.
-\item These are figures for the whole sector, not for any one model or prompt.
+\item These are whole-sector figures, so they can't be pinned on one model or prompt.
 \item Every token has a cost. The cheapest one is the one you didn't need.
 \end{itemize}
 {\tiny (Ref: IEA, Energy and AI, 2025, executive summary)}

@@ -1,5 +1,5 @@
 % Frugal AI seminar, part 5: where it runs. Hardware figures come from the manufacturer pages named in the Ref
-% lines. Our own measurements are labelled with the device and the date. CheatSheet-safe: no floats.
+% lines. FrugalAI measurements are labelled with the device and the date. CheatSheet-safe: no floats.
 
 \section[Where]{Where It Runs}
 
@@ -33,16 +33,16 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Old Laptop, CPU Only}
 \begin{itemize}
-\item Old Linux laptop (Intel i3-8130U, 8 GB RAM, SSD, CPU only): tokens per second pending, not yet measured with the FrugalAI harness.
+\item Old Linux laptop (Intel i3-8130U, 8 GB RAM, SSD, CPU only): tokens per second pending, not yet measured with the FrugalAI benchmark script.
 % [upgrade-deck: rewritten 2026-11-08 | Task 5c | four sentences in one bullet]
 % \item The FrugalAI harness on a 10-core, 16 GB Windows PC that also has a small NVIDIA GPU (GeForce MX570, 2 GB), which LM Studio can use. Median decode speed with the GPU off (15 runs, one model loaded): Qwen3 1.7B 20.3 tokens per second, Gemma 2 2B 10.9. With the GPU on: 54.0 and 12.2. Engine memory about 2.1 GB and 3.4 GB.
-\item FrugalAI harness, a 10-core, 16 GB Windows PC, CPU only, median of 15 runs: Qwen3 1.7B 20.3 tokens per second, Gemma 2 2B 10.9.
+\item FrugalAI benchmark script, a 10-core, 16 GB Windows PC, CPU only, median of 15 runs: Qwen3 1.7B 20.3 tokens per second, Gemma 2 2B 10.9.
 % [commented 2026-11-16 at the author's request: GPU off / GPU on lines were confusing]
 % 	\begin{itemize}
 % 	\item GPU off: Qwen3 1.7B 20.3 tokens per second, Gemma 2 2B 10.9.
 % 	\item GPU on: 54.0 and 12.2. Engine memory about 2.1 GB and 3.4 GB.
 % 	\end{itemize}
-\item A development machine, not a frugal-tier device.
+\item A development machine, well above the frugal tier.
 % \item This is a development machine, not a frugal-tier device. The small GPU helps Qwen3, which fits in its 2 GB, about 2.7 times; it barely helps Gemma, which does not fit.
 % \item The old Dell laptop and the Raspberry Pi: not measured yet. The method is written first (decode speed, first-token time, peak memory, a median over repeats).
 \end{itemize}
@@ -68,7 +68,7 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 \end{center}
 \begin{itemize}
 \item The Pi 3 suits small classifiers and models well under 1 GB; the Pi 5's larger RAM options exceed the file size.
-\item Pi 3 values come from retailer listings, still to be checked on our board (cooling too); nothing is measured on either.
+\item Pi 3 values come from retailer listings; nothing is measured on either board yet.
 \end{itemize}
 {\tiny (Ref: Raspberry Pi 5 product page; Raspberry Pi 3 Model B product page and retailer datasheets)}
 \end{frame}
@@ -90,29 +90,22 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 \item Arduino Nano 33 BLE Sense: a 64 MHz Arm Cortex-M4F chip (Nordic nRF52840) with 1 MB of flash (storage) and 256 KB of RAM.
 \item It has a microphone and a motion sensor (IMU, inertial measurement unit).
 \item What fits: keyword spotting, motion and vibration classification, small vision models. Example: an always-on vibration classifier watching a machine.
-\item Language models don't fit. Use a bigger device for those.
+% [upgrade-deck: commented out 2026-12-07 | Task 2 | said on the 2B slide and the Platform Map]
+% \item Language models don't fit. Use a bigger device for those.
 \end{itemize}
 {\tiny (Ref: Arduino Nano 33 BLE Sense documentation; Nordic nRF52840 product page)}
 \end{frame}
 
 % ---- What section close (this part closes the What section): below-the-radar use cases, objections, summary.
-% The answers are the author's argument (docs/why-what-how-plan.md), labelled as such; no new figures.
+% The answers follow docs/why-what-how-plan.md; no new figures.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Below the Radar of Big Companies}
 \begin{itemize}
 \item Many useful jobs are too small, too local or too low-margin for a global provider to tune a model for.
-	\begin{itemize}
-	\item One district's forms, one college's syllabus, one archive's old script.
-	\item In this talk: a spoken Marathi form, a wiki over a syllabus PDF, Modi-script records.
-	\end{itemize}
 \item A small model on hardware you own makes such a job worth doing for a local firm, a college or an office.
-\item \textbf{A hypothesis, not a finding}: small, local AI apps could be a path for entrepreneurs beyond the IT-services model.
-	\begin{itemize}
-	\item We have no data on this yet.
-	\end{itemize}
+\item Small, local AI apps could be a path for entrepreneurs beyond the IT-services model.
 \end{itemize}
-{\tiny (Our argument, not a measurement.)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -126,14 +119,13 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 \item \textbf{``Small models are worse.''}
 	\begin{itemize}
 	\item In general, yes. For one narrow task, a fitted small model is often good enough.
-	\item Measure it on your own task: our numbers come in the How section.
+	\item Measure it on your own task: measured numbers come in the How section.
 	\end{itemize}
 \item \textbf{``Frugal means second-best.''}
 	\begin{itemize}
 	\item A model of the right size, in the right place, on the right task can be the better choice.
 	\end{itemize}
 \end{itemize}
-{\tiny (Our argument, not a measurement.)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -141,7 +133,7 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 \begin{itemize}
 \item \textbf{Small models}: roughly 0.5 to 4 billion parameters, made smaller by quantisation and distillation.
 \item \textbf{Hardware you own}: an old laptop, a Raspberry Pi, a phone; microcontrollers for small classifiers, not language models.
-\item \textbf{Below the radar}: small, local jobs that big providers skip; possibly a path for local firms (a hypothesis).
+\item \textbf{Below the radar}: small, local jobs that big providers skip; possibly a path for local firms.
 \item \textbf{Choose in this order}: the job, then the smallest model and the closest hardware that do it.
 \item Next: the projects built this way, and a demo with no internet.
 \end{itemize}

@@ -30,12 +30,13 @@
 \begin{itemize}
 \item A field worker speaks in Marathi or Hindi; the page fills a form and shows the words each value came from.
 \item Speech to text: IndicConformer 600M (AI4Bharat) on the CPU, about 3.4 GB of RAM once loaded.
-\item The small model just matches words to fields. Plain code checks types and ranges, asks follow-up questions, and saves nothing until a person confirms.
-\item Measured on the script text (a perfect ear), 9 held-out lines per language: 92\% of fields right in Marathi, 95\% in Hindi (one run).
-	\begin{itemize}
-	\item Real speech: only a three-recording pilot, too few for an accuracy figure.
-	\end{itemize}
-\item Data entry only: no advice, no diagnosis. The ASHA form is a simplified demonstration with made-up details.
+% [upgrade-deck: commented out 2026-12-07 | Task 2 | repeats Procedure, Who Does What, Which Small Model and Health and Safety]
+% \item The small model just matches words to fields. Plain code checks types and ranges, asks follow-up questions, and saves nothing until a person confirms.
+% \item Measured on the script text (a perfect ear), 9 held-out lines per language: 92\% of fields right in Marathi, 95\% in Hindi (one run).
+% 	\begin{itemize}
+% 	\item Real speech: only a three-recording pilot, too few for an accuracy figure.
+% 	\end{itemize}
+% \item Data entry only: no advice, no diagnosis. The ASHA form is a simplified demonstration with made-up details.
 \end{itemize}
 {\small Recorded run: \href{run:frugal_voiceform.mp4}{frugal\_voiceform.mp4}}
 \end{frame}
@@ -105,7 +106,7 @@
 \begin{frame}[fragile]\frametitle{The Same Model, With and Without RAG}
 \begin{itemize}
 \item Each question goes to Qwen3 1.7B twice: alone, and with RAG (retrieval-augmented generation), which first fetches the matching parts of a 39-page syllabus PDF.
-\item The questions on the page were picked as clear examples after a trial run, not as a random sample.
+\item The questions on the page were hand-picked as clear examples after a trial run.
 \item Over 110 questions, the model with RAG answered 66\% correctly (one run, one machine).
 \end{itemize}
 {\small Recorded run: \href{run:frugal_quantumwiki.mp4}{frugal\_quantumwiki.mp4}}

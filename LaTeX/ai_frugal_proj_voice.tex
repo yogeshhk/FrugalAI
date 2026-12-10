@@ -88,21 +88,25 @@ Dhir 2B & 0.97 & 0.97 & 24 \\
 \end{center}
 \begin{itemize}
 \item 27 lines per language, one run each, on the text of the script (a perfect ear), not on real speech.
-\item Dhir is the most accurate in Marathi and about 2.4 times slower than Qwen3; Gemma is the slowest but invents the fewest values (about 1 in 27 lines, against 5 to 7 for Dhir and Qwen3).
+% [upgrade-deck: rewritten 2026-12-07 | Task 5c | long bullet split]
+% \item Dhir is the most accurate in Marathi and about 2.4 times slower than Qwen3; Gemma is the slowest but invents the fewest values (about 1 in 27 lines, against 5 to 7 for Dhir and Qwen3).
+\item \textbf{Dhir}: most accurate in Marathi, about 2.4 times slower than Qwen3.
+\item \textbf{Gemma}: slowest, but invents the fewest values (about 1 in 27 lines; 5 to 7 for Dhir and Qwen3).
 \item The engines differ (LM Studio, and llama-server for Dhir) and the PC was busy: trust the order more than the seconds.
 \item Nothing is measured on real speech yet, and the line sets were drafted by Claude.
 \end{itemize}
-{\tiny (Ref: our runs, 26 October and 19 November 2026; FrugalAI code/voice-form README)}
+{\tiny (Ref: FrugalAI runs, 26 October and 19 November 2026; FrugalAI code/voice-form README)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Design Rules and Safety}
-\begin{itemize}
-\item Offline at run time, after a one-time model download: any attempt by the app to reach another machine is blocked and counted.
-\item Every value shows the words it came from, so a person can catch a misheard number.
-\item Nothing is saved until a person confirms and every required field is valid.
-\item Data entry only: no advice, no diagnosis, no dosing.
-\item The forms are simplified demonstrations with made-up data, not official forms.
-\end{itemize}
-{\tiny (Ref: FrugalAI code/voice-form; docs/safety.md)}
-\end{frame}
+% [upgrade-deck: commented out 2026-12-07 | Task 2 | every point is on The Setup, Procedure, Who Does What or Health and Safety]
+% \begin{frame}[fragile]\frametitle{Design Rules and Safety}
+% \begin{itemize}
+% \item Offline at run time, after a one-time model download: any attempt by the app to reach another machine is blocked and counted.
+% \item Every value shows the words it came from, so a person can catch a misheard number.
+% \item Nothing is saved until a person confirms and every required field is valid.
+% \item Data entry only: no advice, no diagnosis, no dosing.
+% \item The forms are simplified demonstrations with made-up data, not official forms.
+% \end{itemize}
+% {\tiny (Ref: FrugalAI code/voice-form; docs/safety.md)}
+% \end{frame}
