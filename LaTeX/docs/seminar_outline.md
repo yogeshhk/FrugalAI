@@ -7,8 +7,9 @@ section carries its intro slide and the last part its summary slide. Plan: `why-
   slides, section summary).
 - What: `ai_frugal_models` (section intro), `ai_frugal_platforms` (below-the-radar and objections slides, section
   summary).
-- How: `ai_frugal_proj_wiki` (section intro), `ai_frugal_proj_voice`, `ai_frugal_demo`, `ai_frugal_limits` (section
-  summary).
+- How: `ai_frugal_demo` (section intro and the setup shared by both demos), `ai_frugal_proj_voice`,
+  `ai_frugal_proj_wiki` (Quantum Wiki), `ai_frugal_limits` (section summary). Each project file is self-contained: why,
+  process, then its demo.
 - Close: `ai_frugal_join`.
 
 Changes of 2026-12-07 (review, de-duplication and plain-language pass):

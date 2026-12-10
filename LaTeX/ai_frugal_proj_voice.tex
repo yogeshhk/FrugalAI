@@ -1,5 +1,5 @@
-% Frugal AI seminar, project 2: speech to a checked form (FrugalAI/code/voice-form). Procedure and theory, plus one
-% frame of model-comparison results (script text only). CheatSheet-safe: no floats, the table is wrapped in adjustbox.
+% Frugal AI seminar, project: speech to a checked form (FrugalAI/code/voice-form). Why, process, models, demo.
+% CheatSheet-safe: no floats, diagrams and tables are wrapped in adjustbox.
 
 \section[Voice Form]{Project: Speak a Form}
 
@@ -22,51 +22,47 @@
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Procedure: Listen, Pick Fields, Check, Confirm}
+\begin{frame}[fragile]\frametitle{From Voice to a Saved Record}
 \begin{center}
-\adjustbox{max width=0.97\linewidth, max totalheight=0.26\textheight}{%
-\begin{tikzpicture}
-\tikzstyle{b}=[draw, rounded corners, align=center, minimum height=0.9cm, minimum width=2.2cm, font=\scriptsize]
-\node[b, fill=blue!10] (s) at (0,0) {speech\\Marathi or Hindi};
-\node[b, fill=blue!10] (t) at (3.1,0) {speech to text\\on the CPU};
-\node[b, fill=yellow!20] (m) at (6.2,0) {small model\\words to fields};
-\node[b, fill=green!15] (c) at (9.3,0) {code checks\\types, ranges, quotes};
-\node[b, fill=green!15] (p) at (12.4,0) {a person\\confirms, then save};
-\draw[->, thick] (s) -- (t);
-\draw[->, thick] (t) -- (m);
-\draw[->, thick] (m) -- (c);
-\draw[->, thick] (c) -- (p);
+\adjustbox{max width=\linewidth, max totalheight=0.76\textheight}{%
+\begin{tikzpicture}[
+  b/.style={draw, rounded corners, align=center, minimum height=1.15cm, minimum width=2.6cm, font=\scriptsize},
+  m/.style={b, very thick}, >=stealth]
+\node[b, fill=blue!10] (a) at (0,0) {\textbf{Record}\\microphone or\\audio file};
+\node[m, fill=yellow!20] (s) at (3.4,0) {\textbf{Speech to text}\\IndicConformer,\\on the CPU};
+\node[b, fill=green!15] (n) at (6.8,0) {\textbf{Tidy the text}\\number words\\to digits};
+\node[m, fill=yellow!20] (l) at (10.2,0) {\textbf{Small model}\\words to fields,\\with quotes};
+\node[b, fill=green!15] (c) at (10.2,-3.1) {\textbf{Checks}\\type, range,\\was it said?};
+\node[b] (d) at (6.8,-3.1) {\textbf{Is a field}\\\textbf{missing?}};
+\node[b, fill=blue!10] (p) at (3.4,-3.1) {\textbf{A person}\\reads and\\confirms};
+\node[b, fill=green!15] (v) at (0,-3.1) {\textbf{Save}\\files on\\the laptop};
+\node[b, fill=blue!10] (q) at (3.4,-1.55) {\textbf{Ask} for the\\missing value};
+\draw[->, thick] (a) -- (s);
+\draw[->, thick] (s) -- node[above, font=\tiny]{text} (n);
+\draw[->, thick] (n) -- (l);
+\draw[->, thick] (l) -- node[left, font=\tiny]{value + words} (c);
+\draw[->, thick] (c) -- (d);
+\draw[->, thick] (d) -- node[above, font=\tiny]{no} (p);
+\draw[->, thick] (p) -- (v);
+\draw[->, thick, dashed] (d) |- node[near start, right, font=\tiny]{yes} (q);
+\draw[->, thick, dashed] (q) -| (a);
 \end{tikzpicture}}
+
+{\scriptsize Thick border: a model. Thin border: plain code or a person. Dashed: the follow-up loop.}
 \end{center}
-\begin{itemize}
-\item Speech to text: a speech model (IndicConformer from AI4Bharat, Whisper or Vosk) turns the audio into words.
-\item The small model decides which words belong to which field, and must quote the words each value came from.
-\item Plain code does the rest; the person has the last word.
-\end{itemize}
 {\tiny (Ref: FrugalAI code/voice-form)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Implementation: Who Does What}
-\begin{center}
-\scriptsize
-\adjustbox{max width=\linewidth}{%
-\begin{tabular}{p{0.46\linewidth}p{0.50\linewidth}}
-\hline
-Step & Done by \\
-\hline
-Speech to text & a speech model, swappable \\
-Number words, dates, phone, blood pressure, options & plain code, tested \\
-Which words are which field & the small model, quoting its evidence \\
-Types, ranges, ``was this really said?'' & plain code \\
-Follow-up questions for missing fields & plain code \\
-Saving & plain code; refused until a person confirms \\
-\hline
-\end{tabular}}
-\end{center}
+\begin{frame}[fragile]\frametitle{What Happens at Each Step}
 \begin{itemize}
-\item A form is one YAML file (a plain text settings file): fields, types, ranges, labels in English, Marathi and Hindi.
-\item A new form needs no new code.
+\item \textbf{Record}: the field worker speaks in Marathi or Hindi.
+\item \textbf{Speech to text}: IndicConformer 600M (AI4Bharat) writes the words, in about 3.4 GB of RAM.
+\item \textbf{Small model}: gets the text and the list of fields; returns each value with the words it came from.
+\item \textbf{Checks}: code tests type and range, and drops a value that was never said. Phone numbers and blood pressure are read by code.
+\item \textbf{Follow-up}: the next recording is merged into the same record.
+\item \textbf{Save}: refused until every required field is valid and a person confirms.
+\item The form is one YAML file (plain text settings): a new form needs no new code.
 \end{itemize}
 {\tiny (Ref: FrugalAI code/voice-form)}
 \end{frame}
@@ -99,6 +95,110 @@ Dhir 2B & 0.97 & 0.97 & 24 \\
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Pictures toggle [2026-11-22]: the Flet frames are live; the Streamlit frames (same steps, same text) are commented
+% beside them. To show Streamlit, uncomment its frame and comment the Flet one.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{Marathi Speech In, a Checked Form Out}
+\begin{center}
+\adjustbox{max width=0.97\linewidth, max totalheight=0.70\textheight}{\includegraphics[width=0.97\linewidth, height=0.70\textheight, keepaspectratio]{frugal_voice_flet_filled_crop}}
+
+{\scriptsize The speaker read a blood pressure of 120/80; the page heard 120/82 and shows the words it used, so a person can catch it.}
+\end{center}
+\end{frame}
+
+% Streamlit picture of the same step (the backup):
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}[fragile]\frametitle{Marathi Speech In, a Checked Form Out}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.76\textheight}{\includegraphics{frugal_voice_filled}}
+%
+% {\scriptsize The speaker read a blood pressure of 120/80; the page heard 120/82 and shows the words it used, so a person can catch it.}
+% \end{center}
+% \end{frame}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}[fragile]\frametitle{A Follow-Up Fills the Missing Number}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_voice_followup}}
+% \end{center}
+% \end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{Saved Only After a Person Confirms}
+\begin{center}
+\adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics[width=0.97\linewidth, height=0.70\textheight, keepaspectratio]{frugal_voice_flet_saved_crop}}
+\end{center}
+\end{frame}
+
+% Streamlit picture of the same step (the backup):
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}[fragile]\frametitle{Saved Only After a Person Confirms}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_voice_saved}}
+% \end{center}
+% \end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% [commented 2026-12-10 | replaced by From Voice to a Saved Record]
+% \begin{frame}[fragile]\frametitle{Procedure: Listen, Pick Fields, Check, Confirm}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.26\textheight}{%
+% \begin{tikzpicture}
+% \tikzstyle{b}=[draw, rounded corners, align=center, minimum height=0.9cm, minimum width=2.2cm, font=\scriptsize]
+% \node[b, fill=blue!10] (s) at (0,0) {speech\\Marathi or Hindi};
+% \node[b, fill=blue!10] (t) at (3.1,0) {speech to text\\on the CPU};
+% \node[b, fill=yellow!20] (m) at (6.2,0) {small model\\words to fields};
+% \node[b, fill=green!15] (c) at (9.3,0) {code checks\\types, ranges, quotes};
+% \node[b, fill=green!15] (p) at (12.4,0) {a person\\confirms, then save};
+% \draw[->, thick] (s) -- (t);
+% \draw[->, thick] (t) -- (m);
+% \draw[->, thick] (m) -- (c);
+% \draw[->, thick] (c) -- (p);
+% \end{tikzpicture}}
+% \end{center}
+% \begin{itemize}
+% \item Speech to text: a speech model (IndicConformer from AI4Bharat, Whisper or Vosk) turns the audio into words.
+% \item The small model decides which words belong to which field, and must quote the words each value came from.
+% \item Plain code does the rest; the person has the last word.
+% \end{itemize}
+% {\tiny (Ref: FrugalAI code/voice-form)}
+% \end{frame}
+
+% [commented 2026-12-10 | replaced by What Happens at Each Step]
+% \begin{frame}[fragile]\frametitle{Implementation: Who Does What}
+% \begin{center}
+% \scriptsize
+% \adjustbox{max width=\linewidth}{%
+% \begin{tabular}{p{0.46\linewidth}p{0.50\linewidth}}
+% \hline
+% Step & Done by \\
+% \hline
+% Speech to text & a speech model, swappable \\
+% Number words, dates, phone, blood pressure, options & plain code, tested \\
+% Which words are which field & the small model, quoting its evidence \\
+% Types, ranges, ``was this really said?'' & plain code \\
+% Follow-up questions for missing fields & plain code \\
+% Saving & plain code; refused until a person confirms \\
+% \hline
+% \end{tabular}}
+% \end{center}
+% \begin{itemize}
+% \item A form is one YAML file (a plain text settings file): fields, types, ranges, labels in English, Marathi and Hindi.
+% \item A new form needs no new code.
+% \end{itemize}
+% {\tiny (Ref: FrugalAI code/voice-form)}
+% \end{frame}
+
+% [commented 2026-12-10 | author: the choice of user interface is not relevant]
+% \begin{frame}[fragile]\frametitle{One Core, Two Pages}
+% \begin{itemize}
+% \item All the work sits in one Python class, \texttt{VoiceForm}: fill, follow up, check, save. The pages only draw.
+% \item Two pages call it: a Flet window and a Streamlit web page that looks much the same. Flet can also build an Android app.
+% \item One file, \texttt{config.yaml}, picks the engines: the speech model, and the small model either in LM Studio or loaded from a GGUF file inside the program, with no server.
+% \item Not yet shown: the app on a phone. Speech to text there needs a model that runs without PyTorch.
+% \end{itemize}
+% \end{frame}
+
 % [upgrade-deck: commented out 2026-12-07 | Task 2 | every point is on The Setup, Procedure, Who Does What or Health and Safety]
 % \begin{frame}[fragile]\frametitle{Design Rules and Safety}
 % \begin{itemize}

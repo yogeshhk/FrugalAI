@@ -1,35 +1,26 @@
-% Frugal AI seminar, project 1: a wiki over a PDF (FrugalAI/code/quantum-wiki). Procedure and theory only, no results.
-% CheatSheet-safe: no floats. It opens the How section, so the section intro comes first.
+% Frugal AI seminar, project: Quantum Wiki, RAG over a syllabus (FrugalAI/code/quantum-wiki). Why, process, demo.
+% CheatSheet-safe: no floats.
+
+\section[Quantum Wiki]{Project: Quantum Wiki}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{}
 \begin{center}
-{\Huge How}
+{\Large Project: Quantum Wiki}
 \end{center}
 \end{frame}
 
-\section[PDF Wiki]{Project: A Wiki Over a PDF}
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% [upgrade-deck: commented out 2026-12-07 | Task 2 | second divider straight after "How"]
-% \begin{frame}[fragile]\frametitle{}
-% \begin{center}
-% {\Large Project: A Wiki Over a PDF}
-% \end{center}
-% \end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% [commented 2026-12-07 at the author's request]
-% \begin{frame}[fragile]\frametitle{Why Plain Retrieval Is Not Enough}
-% \begin{itemize}
-% \item Usual recipe (RAG, retrieval-augmented generation): cut the text into fixed windows, embed them, fetch the top few, let the model answer.
-% \item Some answers sit in no window: ``mandatory'' or ``optional'' can live in a table's header rows, not in a column.
-% \item Some answers are spread out: ``which courses mention a topic?'' needs a join over all courses; top-few retrieval cannot join.
-% \item Bullet levels (topic, subtopic) often show only as indentation.
-% \item So the app recovers the structure first, answers exact questions from it, and keeps the model for wording.
-% \end{itemize}
-% {\tiny (Ref: FrugalAI code/quantum-wiki)}
-% \end{frame}
+\begin{frame}[fragile]\frametitle{Why a Quantum Wiki?}
+\begin{itemize}
+\item The document: a 39-page AICTE model syllabus for a Minor degree in Quantum Technologies.
+\item The questions: which courses are mandatory? How many credits? Which courses mention a topic?
+\item A small model alone does not know this document, and may make up an answer.
+\item RAG (retrieval-augmented generation): first fetch the matching parts of the PDF, then let the model answer from them.
+\item Fetching text pieces is not enough here: some answers sit in table header rows, others are spread over several courses.
+\end{itemize}
+{\tiny (Ref: FrugalAI code/quantum-wiki)}
+\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Procedure: Parse, Structure, Route}
@@ -87,3 +78,105 @@
 \end{itemize}
 {\tiny (Ref: FrugalAI code/quantum-wiki)}
 \end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{The Same Model, With and Without RAG}
+\begin{itemize}
+\item Each question goes to Qwen3 1.7B twice: alone, and with RAG (retrieval-augmented generation), which first fetches the matching parts of a 39-page syllabus PDF.
+\item The questions on the page were hand-picked as clear examples after a trial run.
+\item Over 110 questions, the model with RAG answered 66\% correctly (one run, one machine).
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{A Made-Up Pass Mark, and ``Does Not Say''}
+\begin{center}
+\adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics[width=0.97\linewidth, height=0.70\textheight, keepaspectratio]{frugal_rag_flet_passmark_crop}}
+\end{center}
+\end{frame}
+
+% Streamlit picture of the same step (the backup):
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}[fragile]\frametitle{An Invented Answer Against an Honest One}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_rag_passmark}}
+% \end{center}
+% \end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{A Title the Model Made Up}
+\begin{center}
+\adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics[width=0.97\linewidth, height=0.70\textheight, keepaspectratio]{frugal_rag_flet_title_crop}}
+\end{center}
+\end{frame}
+
+% Streamlit picture of the same step (the backup):
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}[fragile]\frametitle{A Title the Model Made Up}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_rag_title}}
+% \end{center}
+% \end{frame}
+
+% [commented 2026-11-16 at the author's request: the workflow, notes-wiki and fine-tune demos are not in this talk]
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}[fragile]\frametitle{A Small Model Inside a Workflow}
+% \begin{itemize}
+% \item Helpline: plain code fills the slots, looks the facts up and checks the reply. The model only picks the intent and phrases the answer. A reply with a number the tool did not return is refused. Sample data only; no accuracy figure with a real model yet.
+% \item Concept intake on the author's own quantum FAQ notes: is this concept already covered, and where else does it appear? Plain code does the counting, the searching and the deciding.
+% \item Intake, measured on 32 test questions from the notes: the right entry came first for all 20 reworded ones, and covered against new was right 91\% of the time (one run).
+% \end{itemize}
+% {\small Recorded runs: \href{run:frugal_workflowagent.mp4}{frugal\_workflowagent.mp4}, \href{run:frugal_workflowagentfaq.mp4}{frugal\_workflowagentfaq.mp4}}
+%
+% {\tiny (Ref: FrugalAI code/workflow-agent; the intake numbers come from private notes and cannot be reproduced from the repository alone)}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{A Wrong Number in the Question Is Not Repeated}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_flow_trap}}
+% \end{center}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{The Intake Workflow, Drawn from the Code}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.70\textheight}{\includegraphics{frugal_faq_graph}}
+%
+% {\tiny Grey boxes are plain code; the orange box is the small model. Drawn from the compiled LangGraph.}
+% \end{center}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{The Path of a New Concept}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.69\textheight}{\includegraphics{frugal_faq_path}}
+%
+% {\scriptsize One real run: three drafts, each failing the house-rules check (answer too short). Nothing is written to the notes.}
+% \end{center}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{Already in the FAQ}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_flow_faq_covered}}
+% \end{center}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{A New Concept, Already in the Book}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.80\textheight}{\includegraphics{frugal_flow_faq_new}}
+% \end{center}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{Ask Your Own Notes, Then Add One}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.74\textheight}{\includegraphics{frugal_wiki_newnote}}
+%
+% {\scriptsize A note added on the page is searchable in seconds; nothing is retrained. Made-up notes. Recorded run: \href{run:frugal_wikirag.mp4}{frugal\_wikirag.mp4}}
+% \end{center}
+% \end{frame}
+%
+% \begin{frame}[fragile]\frametitle{A Tiny Model, Trained on This Laptop}
+% \begin{center}
+% \adjustbox{max width=0.97\linewidth, max totalheight=0.74\textheight}{\includegraphics{frugal_tune_weather}}
+%
+% {\scriptsize SmolLM2 135M, LoRA trained on the CPU. Synthetic messages. Recorded run: \href{run:frugal_finetuneslm.mp4}{frugal\_finetuneslm.mp4}}
+% \end{center}
+% \end{frame}
