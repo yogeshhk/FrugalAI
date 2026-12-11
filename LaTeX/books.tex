@@ -1,0 +1,24 @@
+% My books: covers and the two listing QR codes. Presentation drivers only. The pictures are gitignored (publisher
+% artwork), so the slide is skipped where they are missing.
+\IfFileExists{./images/QR_Sakal.png}{%
+\begin{frame}\frametitle{My Books}
+\begin{columns}[c]
+\begin{column}{0.66\linewidth}
+\begin{center}
+\includegraphics[height=0.37\textheight]{Cover_GameTheory_Apress}\hspace{4mm}
+\includegraphics[height=0.37\textheight]{Cover_AI_Sakal}\\[3mm]
+\includegraphics[height=0.37\textheight]{Cover_MentalModels_Sakal.jpg}\hspace{4mm}
+\includegraphics[height=0.37\textheight]{Cover_GameTheory_Sakal}
+\end{center}
+\end{column}
+\begin{column}{0.30\linewidth}
+\begin{center}
+\includegraphics[width=0.72\linewidth]{QR_Amazon_India}\\
+{\scriptsize Amazon India}\\[4mm]
+\includegraphics[width=0.72\linewidth]{QR_Sakal}\\
+{\scriptsize Sakal Publications}
+\end{center}
+\end{column}
+\end{columns}
+\end{frame}%
+}{}

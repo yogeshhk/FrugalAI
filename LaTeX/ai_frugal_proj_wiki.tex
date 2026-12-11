@@ -25,26 +25,44 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Procedure: Parse, Structure, Route}
 \begin{center}
-\adjustbox{max width=0.97\linewidth, max totalheight=0.26\textheight}{%
-\begin{tikzpicture}
-\tikzstyle{b}=[draw, rounded corners, align=center, minimum height=0.9cm, minimum width=2.1cm, font=\scriptsize]
-\node[b, fill=blue!10] (p) at (0,0) {PDF\\chosen pages};
-\node[b, fill=blue!10] (d) at (2.9,0) {Docling\\table and lists};
-\node[b, fill=green!15] (c) at (5.8,0) {cards\\one per course};
-\node[b, fill=green!15] (r) at (8.7,0) {router\\plain rules};
-\node[b, fill=green!15] (t) at (11.9,0.75) {tools\\exact answer};
-\node[b, fill=yellow!20] (m) at (11.9,-0.75) {small model\\only for wording};
-\draw[->, thick] (p) -- (d);
-\draw[->, thick] (d) -- (c);
-\draw[->, thick] (c) -- (r);
-\draw[->, thick] (r) -- (t);
-\draw[->, thick] (r) -- (m);
+\adjustbox{max width=\linewidth, max totalheight=0.60\textheight}{%
+\begin{tikzpicture}[>=stealth, font=\scriptsize,
+  b/.style={draw, rounded corners, align=center, minimum height=0.9cm, minimum width=2.4cm}, m/.style={b, very thick, fill=yellow!20}]
+\node[anchor=west, font=\scriptsize\bfseries] at (-1.2,4.9) {Once, to build the index};
+\node[b, fill=blue!10] (pdf) at (0,4) {PDF\\chosen pages};
+\node[b, fill=blue!10] (doc) at (3,4) {Docling\\tables, lists};
+\node[b, fill=green!15] (card) at (6,4) {Course cards\\and chunks};
+\node[m] (emb) at (9.4,4) {Embedding model\\nomic-embed-text};
+\node[b, fill=green!15] (idx) at (6,2.3) {Search index\\vectors, BM25 counts};
+\draw[->, thick] (pdf) -- (doc);
+\draw[->, thick] (doc) -- (card);
+\draw[->, thick] (card) -- (emb);
+\draw[->, thick] (card) -- node[left]{words} (idx);
+\draw[->, thick] (emb) |- node[near end, above]{vectors} (idx);
+\node[anchor=west, font=\scriptsize\bfseries] at (-1.2,1.5) {For each question};
+\node[b, fill=blue!10] (q) at (0,0.5) {Question};
+\node[b, fill=green!15] (r) at (3,0.5) {Router\\plain rules};
+\node[b, fill=green!15] (ret) at (6,0.5) {Retriever: dense,\\BM25 or hybrid};
+\node[m] (llm) at (9.4,0.5) {Qwen3 1.7B\\reads and answers};
+\node[b, fill=green!15] (chk) at (12.4,0.5) {Check in code\\or refuse};
+\node[b, fill=green!15] (t) at (3,-1.3) {Tools on the cards\\no model};
+\node[b] (ans) at (12.4,-1.3) {Answer\\with pages};
+\draw[->, thick] (q) -- (r);
+\draw[->, thick] (r) -- node[above, yshift=4.5mm]{no rule} (ret);
+\draw[->, thick] (r) -- node[left]{rule fits} (t);
+\draw[->, thick, dashed] (idx) -- (ret);
+\draw[->, thick] (ret) -- (llm);
+\draw[->, thick] (t.north east) -- node[below right, pos=0.35]{course text} (llm.south west);
+\draw[->, thick] (t) -- node[below]{exact answer} (ans);
+\draw[->, thick] (llm) -- (chk);
+\draw[->, thick] (chk) -- (ans);
 \end{tikzpicture}}
+
+{\scriptsize Thick border: a model. Dashed: the index being searched.}
 \end{center}
-\begin{itemize}
-\item Parse once with Docling and keep the lossless document: text, tables with their spans, and the position of every list item. Cache it, do not re-parse per question.
-\item Read the table's spanning rows (cells that repeat across columns) as group headers. Read list levels from indentation.
-\item Build one ``card'' per course: status, credits, topic tree, outcomes, references, page numbers.
+\begin{itemize}\footnotesize
+\item Parse once with Docling and cache it: tables with their spans (header rows become groups), list levels from indentation.
+\item One ``card'' per course: status, credits, topic tree, outcomes, references, page numbers.
 \end{itemize}
 {\tiny (Ref: Docling; FrugalAI code/quantum-wiki)}
 \end{frame}
@@ -65,6 +83,42 @@
 \item Documents and retrievers are LangChain objects; the cards and tools are plain Python.
 \end{itemize}
 {\tiny (Ref: LangChain 1.x; LM Studio local server; FrugalAI code/quantum-wiki)}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{Keyword Search: From TF-IDF to BM25}
+\begin{columns}[T]
+\begin{column}{0.52\linewidth}
+\footnotesize
+\begin{itemize}
+\item \textbf{TF-IDF}: score = how often the word is in the chunk (TF) times how rare it is across chunks (IDF).
+\item With raw counts, ten mentions score ten times one mention, and long chunks win just by being long.
+\item \textbf{BM25} keeps the IDF idea and fixes both:
+	\begin{itemize}
+	\item repeats saturate (setting $k_1$);
+	\item length is judged against the average chunk (setting $b$).
+	\end{itemize}
+\item No embeddings, no model: fast, cheap, and good at exact codes and names. It misses reworded questions.
+\end{itemize}
+\end{column}
+\begin{column}{0.46\linewidth}
+\begin{center}
+\adjustbox{max width=\linewidth, max totalheight=0.58\textheight}{%
+\begin{tikzpicture}[>=stealth, font=\footnotesize]
+\draw[->] (0,0) -- (5.6,0);
+\node at (2.8,-0.9) {times the word appears};
+\draw[->] (0,0) -- (0,5.2) node[right] {score from TF};
+\draw[thick, dashed] (0.5,0.5) -- (5,5) node[right] {TF};
+\draw[very thick] (0.5,0.5) -- (1,0.69) -- (1.5,0.79) -- (2,0.85) -- (2.5,0.89) -- (3,0.92) -- (3.5,0.94) -- (4,0.96) -- (4.5,0.97) -- (5,0.98) node[right] {BM25};
+\foreach \x in {1,5,10} {\draw (0.5*\x,0.07) -- (0.5*\x,-0.07) node[below] {\x};}
+\foreach \y in {1,5,10} {\draw (0.07,0.5*\y) -- (-0.07,0.5*\y) node[left] {\y};}
+\end{tikzpicture}}
+
+{\scriptsize With $k_1 = 1.2$, BM25 stays below 2.2.}
+\end{center}
+\end{column}
+\end{columns}
+{\tiny (Ref: Robertson and Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond, 2009)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

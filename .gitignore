@@ -57,6 +57,11 @@ refs/*.pdf
 # folder outside the repo), so they stay local
 LaTeX/Main_Seminar_AI_Frugal_*Con*_Presentation.tex
 
+# Book covers (publisher artwork) and listing QR codes used by LaTeX/books.tex: local only
+LaTeX/images/Cover_*
+LaTeX/images/QR_Amazon_India.png
+LaTeX/images/QR_Sakal.png
+
 # Local scratch
 scratch/
 *.log

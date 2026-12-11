@@ -73,39 +73,136 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Distillation: Teacher and Student}
 \begin{center}
-\adjustbox{max width=0.85\linewidth, max totalheight=0.26\textheight}{%
-\begin{tikzpicture}
-\tikzstyle{b}=[draw, rounded corners, align=center, minimum height=1.1cm, minimum width=2.8cm, font=\footnotesize]
-\node[b, fill=blue!10] (t) at (0,0) {\textbf{Teacher}\\large model};
-\node[b, fill=orange!15] (s) at (6.2,0) {\textbf{Student}\\small model};
-\draw[->, thick] (t) -- node[above, font=\scriptsize] {its answers guide} (s);
-\node[font=\scriptsize] at (3.1,-0.9) {the student learns to imitate the teacher};
+\adjustbox{max width=0.95\linewidth, max totalheight=0.40\textheight}{%
+\begin{tikzpicture}[>=stealth, b/.style={draw, rounded corners, align=center, minimum height=0.9cm, minimum width=2.7cm, font=\footnotesize}]
+\node[b] (x) at (0,0) {input\\(a training example)};
+\node[b, fill=blue!10] (t) at (4,1.2) {\textbf{Teacher}\\large, frozen};
+\node[b, fill=orange!15] (s) at (4,-1.2) {\textbf{Student}\\small, being trained};
+\node[b] (pt) at (8.4,1.2) {cat 0.80, tiger 0.18\\car 0.02};
+\node[b] (ps) at (8.4,-1.2) {cat 0.55, tiger 0.15\\car 0.30};
+\node[b, fill=green!15] (l) at (12.4,0) {\textbf{Loss}\\how far apart?};
+\draw[->, thick] (x) |- (t);
+\draw[->, thick] (x) |- (s);
+\draw[->, thick] (t) -- (pt);
+\draw[->, thick] (s) -- (ps);
+\draw[->, thick] (pt) -| (l);
+\draw[->, thick] (ps) -| (l);
+\draw[->, thick, dashed] (l) -- node[above, font=\scriptsize, pos=0.6]{update the student only} (4,0) -- (s);
 \end{tikzpicture}}
 \end{center}
 \begin{itemize}
-\item A small \textbf{student} model learns to imitate a large \textbf{teacher}, keeping most of the skill in far fewer parameters.
-\item You reuse the large model's work.
+\item The teacher's probabilities say more than the right answer alone: here, a cat is far closer to a tiger than to a car.
+\item The student is trained to match them, often together with the true labels; a ``temperature'' setting softens the probabilities.
+\item Result: much of the large model's skill in far fewer weights. The numbers shown are illustrative.
 \end{itemize}
 {\tiny (Ref: Hinton, Vinyals and Dean, Distilling the Knowledge in a Neural Network, arXiv 1503.02531)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Memory: The KV Cache}
+\begin{frame}[fragile]\frametitle{LoRA: Train Two Thin Matrices}
+\begin{center}
+\adjustbox{max width=0.95\linewidth, max totalheight=0.30\textheight}{%
+\begin{tikzpicture}[font=\footnotesize, every node/.style={align=center}]
+\node[draw, thick, fill=blue!10, minimum width=2.8cm, minimum height=2.8cm] (w) at (0,0) {$W$\\$m \times n$\\frozen};
+\node at (2.1,0) {\Large $+$};
+\node[draw, very thick, dashed, fill=orange!18, minimum width=0.9cm, minimum height=2.8cm] (b) at (3.4,0) {$B$};
+\node at (4.4,0) {\Large $\times$};
+\node[draw, very thick, dashed, fill=orange!18, minimum width=2.8cm, minimum height=0.9cm] (a) at (6.4,0) {$A$};
+\node at (0,-1.8) {base model weights};
+\node at (3.4,-1.8) {$m \times r$\\trained};
+\node at (6.4,-1.8) {$r \times n$\\trained};
+\end{tikzpicture}}
+\end{center}
 \begin{itemize}
-\item The model keeps notes on every token it has read (the KV cache, short for keys and values) so it need not recompute them.
-\item A serving paper: this memory per request ``is huge and grows and shrinks dynamically''.
-\item So long prompts cost memory as well as time. Keep them lean.
+\item Fine-tuning the full matrix means updating $m \times n$ weights. LoRA (low-rank adaptation) freezes $W$ and learns only $B A$, with a small rank $r$: $r\,(m+n)$ weights.
+\item Example, $m = n = 4096$ and $r = 8$: 16,777,216 weights against 65,536, which is 256 times fewer.
+\item The adapter is a small file: one base model can serve several tasks by swapping adapters.
+\item Its authors report fine-tuning GPT-3 with up to 10,000 times fewer trainable parameters.
 \end{itemize}
+{\tiny (Ref: Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, arXiv 2106.09685)}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{Memory: The KV Cache}
+\begin{columns}[T]
+\begin{column}{0.54\linewidth}
+\footnotesize
+\textbf{How a decoder writes}
+\begin{itemize}
+\item It predicts one token, appends it, and repeats.
+\item In each layer, the newest token's query is compared with the keys of all earlier tokens, and their values are mixed.
+\end{itemize}
+\textbf{What the cache saves}
+\begin{itemize}
+\item Keys and values of earlier tokens never change, so they are stored, not recomputed.
+\item Writing 1,000 tokens: 1,000 token passes with the cache, 500,500 without it. Less time, less energy, less cost.
+\item The price is memory, growing with every token, for every request. Keep prompts lean.
+\end{itemize}
+\end{column}
+\begin{column}{0.44\linewidth}
+\begin{center}
+\adjustbox{max width=\linewidth, max totalheight=0.62\textheight}{%
+\begin{tikzpicture}[>=stealth, font=\footnotesize, b/.style={draw, rounded corners, align=center, minimum width=2.8cm, minimum height=0.8cm}]
+\node[b] (in) at (0,0) {newest token only};
+\node[b, fill=blue!10, minimum height=1.1cm] (att) at (0,1.7) {\textbf{Self-attention}\\its query};
+\node[b, fill=blue!10] (ff) at (0,3.4) {Feed-forward};
+\node[b] (out) at (0,4.9) {next token};
+\node[draw, very thick, fill=orange!18, align=center, minimum width=2.2cm, minimum height=2cm] (kv) at (3.6,1.7) {\textbf{KV cache}\\keys and values\\of all earlier\\tokens};
+\draw[->, thick] (in) -- (att);
+\draw[->, thick] (att) -- (ff);
+\draw[->, thick] (ff) -- (out);
+\draw[->, thick] ([yshift=3mm]kv.west) -- node[above, font=\scriptsize]{read} ([yshift=3mm]att.east);
+\draw[->, thick, dashed] ([yshift=-3mm]att.east) -- node[below, font=\scriptsize]{add} ([yshift=-3mm]kv.west);
+\draw[->, thick, dashed] (out.west) -- ++(-0.5,0) |- (in.west);
+\end{tikzpicture}}
+
+{\scriptsize Each decoder layer has its own cache.}
+\end{center}
+\end{column}
+\end{columns}
 {\tiny (Ref: Kwon et al., PagedAttention, arXiv 2309.06180)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Mixture of Experts}
+\begin{columns}[T]
+\begin{column}{0.50\linewidth}
+\footnotesize
 \begin{itemize}
-\item A router picks a few expert blocks per token instead of the whole network.
-\item Mixtral: 8 experts per layer, 2 used per token; 47 billion parameters in total, 13 billion active per token.
-\item The catch: all the weights still sit in memory. You save compute more than memory, so check that it fits your device.
+\item A dense model runs every weight for every token.
+\item Here a small router picks a few expert blocks per token; the rest stay idle.
+\item Mixtral: 8 experts per layer, 2 used per token. 47 billion parameters in total, 13 billion active.
+\item So each token costs about what a 13 billion model would, less than a third of the total.
+\item The catch: all the weights still sit in memory. You save compute, not memory, so check that it fits your device.
 \end{itemize}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{center}
+\adjustbox{max width=\linewidth, max totalheight=0.62\textheight}{%
+\begin{tikzpicture}[>=stealth, font=\footnotesize, b/.style={draw, rounded corners, align=center, minimum width=2.4cm, minimum height=0.7cm},
+  e/.style={draw, minimum width=0.7cm, minimum height=1cm}, on/.style={e, very thick, fill=orange!25}]
+\node[b] (in) at (2.8,3.4) {token};
+\node[b, fill=blue!10] (r) at (2.8,2.2) {\textbf{Router}};
+\node[e] (e1) at (0,0) {1};
+\node[on] (e2) at (0.8,0) {2};
+\node[e] (e3) at (1.6,0) {3};
+\node[e] (e4) at (2.4,0) {4};
+\node[e] (e5) at (3.2,0) {5};
+\node[on] (e6) at (4.0,0) {6};
+\node[e] (e7) at (4.8,0) {7};
+\node[e] (e8) at (5.6,0) {8};
+\node[b, fill=green!15] (s) at (2.8,-1.9) {weighted sum};
+\draw[->, thick] (in) -- (r);
+\draw[->, very thick] (r) -- (e2);
+\draw[->, very thick] (r) -- (e6);
+\draw[->, very thick] (e2) -- (s);
+\draw[->, very thick] (e6) -- (s);
+\end{tikzpicture}}
+
+{\scriptsize Thick border: the experts chosen for this token.}
+\end{center}
+\end{column}
+\end{columns}
 {\tiny (Ref: Jiang et al., Mixtral of Experts, arXiv 2401.04088)}
 \end{frame}
 
@@ -124,7 +221,7 @@
 \end{center}
 \begin{itemize}
 \item Train a large encoder once, keep it frozen, and train only a small head on top for your task.
-\item Same idea as LoRA in the fine-tuning project: freeze the big part, train a small added part.
+\item Same idea as LoRA: freeze the big part, train a small added part.
 % [commented 2026-11-16 at the author's request: V-JEPA 2 and LeJEPA are not widely known]
 % \item V-JEPA 2's paper evaluates this way, with a small attention-based probe on a frozen encoder; LeJEPA reports 79\% on ImageNet-1k with a frozen backbone and a linear probe (the authors' claim).
 \item Only the small head needs your data and compute.

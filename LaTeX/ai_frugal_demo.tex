@@ -13,6 +13,31 @@
 \section[Setup]{Live Demos: No Internet}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[fragile]\frametitle{What Do You Want to Build?}
+\begin{center}
+\footnotesize
+\adjustbox{max width=\linewidth}{%
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}}
+\hline
+You want & A frugal approach & Where to see it \\
+\hline
+Answers from your documents (RAG) & parse well; search by keywords (BM25) or embeddings; a small model answers & Quantum Wiki \\
+Forms filled by voice & speech to text; a small model picks the fields; code checks them & Speak a Form \\
+An agent that does a task & code fixes the steps; the model chooses and words; check every tool call & repository \\
+Text from scans and photos (OCR) & a local OCR or document model, then plain code & planned in the repository \\
+A model that follows your style or labels & fine-tune a small model with LoRA & repository \\
+Sensing: sound, motion, images & a tiny classifier, no language model & TinyML slide \\
+\hline
+\end{tabular}}
+\end{center}
+\begin{itemize}
+\item Try in this order: plain code, then a small model, then retrieval, then fine-tuning.
+\item Next: the setup, then two of these built end to end.
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{The Setup}
 \begin{itemize}
 \item Laptop: Intel Core i7-1255U, 16 GB RAM, a GeForce MX570 with only 2 GB. Each page shows this in its side panel.

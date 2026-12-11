@@ -12,38 +12,29 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Where Small Models Fall Short}
-\begin{itemize}
-\item Each limit below comes with a workaround from measured runs (small samples; test your model).
-\end{itemize}
 \begin{center}
-\scriptsize
+\footnotesize
 \adjustbox{max width=\linewidth}{%
-\begin{tabular}{p{0.34\linewidth}p{0.60\linewidth}}
+\begin{tabular}{p{0.46\linewidth}p{0.48\linewidth}}
 \hline
 Limit & What to do \\
 \hline
-Gemma 2 2B never called a tool (0 of 5 tries) & Use Qwen3 1.7B (5 of 5) or Dhir 2B, or let the model write an ``Action:'' line as plain text and let code run the tool \\
-Said 10.2 is higher than 11.4 (5 of 5, earlier run on stub data) & Code compares the numbers; the model only words the result \\
-Wrong on a two-city comparison as a free agent (5 of 5) & A fixed workflow: code sets the steps (right 5 of 5) \\
-Qwen3 1.7B spent 126 of 128 tokens on hidden thinking & Switch thinking off or give it a bigger budget \\
-Evidence is thin: one machine, small samples, nothing on real Hindi or Marathi speech & Repeat on your own device; report the median and the range \\
+They know little about your data, and may make up an answer & Retrieve the facts, show the source, allow ``does not say'' \\
+Weak at multi-step reasoning and arithmetic & Let code calculate and fix the steps; the model words the result \\
+Long inputs are slow and fill memory & Send only the parts needed \\
+Instructions and output formats are not always followed & Check the output in code; retry or refuse \\
+Tool calls are unreliable: Gemma 2 2B never called one (0 of 5 tries) & Pick a model that does (Qwen3 1.7B: 5 of 5), or parse an ``Action:'' line in code \\
+Quality in Indian languages is uneven & Measure on your own lines; try an Indic model \\
 \hline
 \end{tabular}}
 \end{center}
-{\tiny (Ref: FrugalAI runs, 19 October 2026; Dhir 2B tool call check, 14 November 2026; FrugalAI docs/limits.md; model cards on Hugging Face)}
+\begin{itemize}
+\item Reasoning is fragile in language models generally: one irrelevant clause in a maths question cut accuracy by up to 65\% in one study.
+\item Our own evidence is thin: one machine, small samples. Test your model on your task.
+\end{itemize}
+{\tiny (Ref: Mirzadeh et al., GSM-Symbolic, arXiv 2410.05229; FrugalAI runs, 19 October 2026; FrugalAI docs/limits.md)}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{Health and Safety}
-\begin{itemize}
-\item Health-related helpers are \textbf{decision support only}: no diagnosis, no dosing.
-\item If the input suggests an emergency, the reply is to refer, using wording from official guidance and a clinical reviewer, not from the model.
-\item Answer only from supplied, reviewed guidance, show the source, and say ``I do not know'' when it is not covered.
-\item Measure Marathi and Hindi quality on an evaluation set before use; keep patient data on the device.
-\item Check the legal position for clinical decision-support software before any pilot. Not yet checked here.
-\end{itemize}
-{\tiny (Ref: FrugalAI docs/safety.md)}
-\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Free Is Not Always Open}

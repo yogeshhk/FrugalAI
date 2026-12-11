@@ -75,25 +75,48 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Phones}
+\begin{center}
+\adjustbox{max width=0.9\linewidth, max totalheight=0.22\textheight}{%
+\begin{tikzpicture}[>=stealth, font=\footnotesize, b/.style={draw, rounded corners, align=center, minimum width=3cm, minimum height=1cm}]
+\node[b, fill=blue!10] (m) at (0,0) {\textbf{Model file}\\quantised};
+\node[b, fill=green!15] (r) at (4,0) {\textbf{Runtime}\\runs it on CPU or GPU};
+\node[b, fill=orange!15] (a) at (8,0) {\textbf{Your app}\\camera, mic, forms};
+\draw[->, thick] (m) -- (r);
+\draw[->, thick] (r) -- (a);
+\node[draw, dashed, rounded corners, fit=(m)(r)(a), inner sep=8pt, label=below:{all on the phone, no cloud call}] {};
+\end{tikzpicture}}
+\end{center}
 \begin{itemize}
-\item On-device means no cloud call: the data stays on the phone and it works without a connection.
-\item Curated lists such as awesome-mobile-llm collect mobile-first models, deployment tools, benchmarks and optimisations.
-% [commented 2026-11-16: status and roadmap lines are dynamic]
-% \item In FrugalAI a phone track is on the roadmap: one recipe measured on a real Android phone. Not started yet.
-% \item If you have run something on a phone, it belongs in the awesome list.
+\item The data stays on the phone, and the app works without a connection.
+\item \textbf{llama.cpp}: runs models in its GGUF format, with a build guide for Android.
+\item \textbf{LiteRT-LM} (Google): runs language models on Android, iOS, the web and desktop.
+\item Check before you promise: does the file fit in free RAM, how fast is it, how warm does the phone get?
+\item The awesome-mobile-llm list collects mobile-first models, deployment tools and benchmarks.
 \end{itemize}
+{\tiny (Ref: github.com/ggml-org/llama.cpp; Google AI Edge, LiteRT-LM; github.com/stevelaskaridis/awesome-mobile-llm)}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{Microcontrollers: TinyML}
 \begin{itemize}
-\item Arduino Nano 33 BLE Sense: a 64 MHz Arm Cortex-M4F chip (Nordic nRF52840) with 1 MB of flash (storage) and 256 KB of RAM.
-\item It has a microphone and a motion sensor (IMU, inertial measurement unit).
-\item What fits: keyword spotting, motion and vibration classification, small vision models. Example: an always-on vibration classifier watching a machine.
-% [upgrade-deck: commented out 2026-12-07 | Task 2 | said on the 2B slide and the Platform Map]
-% \item Language models don't fit. Use a bigger device for those.
+\item Arduino Nano 33 BLE Sense: 64 MHz Arm Cortex-M4F, 1 MB of flash, 256 KB of RAM, a microphone and a motion sensor.
+\item LiteRT for Microcontrollers: its core runtime fits in 16 KB on a Cortex-M3. Train on a computer, convert the model, flash it; training on the device is not supported.
 \end{itemize}
-{\tiny (Ref: Arduino Nano 33 BLE Sense documentation; Nordic nRF52840 product page)}
+\begin{center}
+\footnotesize
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.36\linewidth}p{0.30\linewidth}p{0.24\linewidth}}
+\hline
+What fits (MLPerf Tiny tasks) & Reference model & Example use \\
+\hline
+Keyword spotting & DS-CNN & wake word \\
+Visual wake words (person or not) & MobileNet & presence sensor \\
+Small image classification & ResNet & sorting parts \\
+Anomaly detection in machine sound & autoencoder & watching a motor \\
+\hline
+\end{tabular}}
+\end{center}
+{\tiny (Ref: Arduino and Nordic nRF52840 documentation; Google AI Edge, LiteRT for Microcontrollers; github.com/mlcommons/tiny)}
 \end{frame}
 
 % ---- What section close (this part closes the What section): below-the-radar use cases, objections, summary.
@@ -103,30 +126,27 @@ Cooling & passive; may slow down when hot & active cooling recommended \\
 \begin{frame}[fragile]\frametitle{Below the Radar of Big Companies}
 \begin{itemize}
 \item Many useful jobs are too small, too local or too low-margin for a global provider to tune a model for.
+\end{itemize}
+\begin{center}
+\footnotesize
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.38\linewidth}p{0.26\linewidth}p{0.28\linewidth}}
+\hline
+Job & Why it is skipped & Small, local answer \\
+\hline
+A health worker fills a form by speaking Marathi & one language, one form & speech to text, small model, code checks \\
+Questions on a college syllabus & one document, few users & retrieval over that document \\
+Reading old Modi-script records & niche script & a distilled model \\
+Spotting an odd sound in a workshop machine & one machine, one site & TinyML classifier \\
+\hline
+\end{tabular}}
+\end{center}
+\begin{itemize}
 \item A small model on hardware you own makes such a job worth doing for a local firm, a college or an office.
 \item Small, local AI apps could be a path for entrepreneurs beyond the IT-services model.
 \end{itemize}
 \end{frame}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}[fragile]\frametitle{But Is Bigger Not Better?}
-\begin{itemize}
-\item \textbf{``Big providers already speak Indian languages.''}
-	\begin{itemize}
-	\item Through their cloud: a per-token price, a connection, data leaving the device.
-	\item They tune for the tasks that pay; the long tail is left over.
-	\end{itemize}
-\item \textbf{``Small models are worse.''}
-	\begin{itemize}
-	\item In general, yes. For one narrow task, a fitted small model is often good enough.
-	\item Measure it on your own task: measured numbers come in the How section.
-	\end{itemize}
-\item \textbf{``Frugal means second-best.''}
-	\begin{itemize}
-	\item A model of the right size, in the right place, on the right task can be the better choice.
-	\end{itemize}
-\end{itemize}
-\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}[fragile]\frametitle{What: In Short}

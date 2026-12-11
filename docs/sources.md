@@ -567,6 +567,39 @@ in DeepSeek-V2), pioneers an auxiliary-loss-free strategy for load balancing and
 training objective; 671B total parameters, 37B active per token, 2.788M H800 GPU hours for the full training. The
 slide's "India hasn't done that yet" is the author's view.
 
+<a id="s71"></a>
+## S71. LoRA: Low-Rank Adaptation of Large Language Models
+Edward Hu and others. arXiv 2106.09685. URL: https://arxiv.org/abs/2106.09685. Read 2026-12-11 (abstract).
+Used for: the deck's LoRA slide: pre-trained weights frozen, trainable low-rank matrices added, "up to 10,000 times"
+fewer trainable parameters against full fine-tuning of GPT-3. The matrix example on the slide is arithmetic.
+
+<a id="s72"></a>
+## S72. Mirzadeh et al.: GSM-Symbolic
+arXiv 2410.05229. URL: https://arxiv.org/abs/2410.05229. Read 2026-12-11 (abstract). Used for: the limits slide:
+adding one seemingly relevant clause to a maths question cut performance by "up to 65%".
+
+<a id="s73"></a>
+## S73. Robertson and Zaragoza: The Probabilistic Relevance Framework: BM25 and Beyond
+Foundations and Trends in Information Retrieval, 2009. DOI 10.1561/1500000019. Author copy:
+https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf. Read 2026-12-11 (saturation and length
+normalisation sections). Used for: the TF-IDF to BM25 slide.
+
+<a id="s74"></a>
+## S74. Google AI Edge: LiteRT for Microcontrollers, and LiteRT-LM
+URLs: https://developers.google.com/edge/litert/microcontrollers/overview and
+https://developers.google.com/edge/mediapipe/solutions/genai/llm_inference. Read 2026-12-11. Used for: the core
+runtime fitting in 16 KB on a Cortex-M3, no on-device training, and LiteRT-LM platforms (Android, iOS, web, desktop).
+
+<a id="s75"></a>
+## S75. llama.cpp, and awesome-mobile-llm
+URLs: https://github.com/ggml-org/llama.cpp and https://github.com/stevelaskaridis/awesome-mobile-llm. Read
+2026-12-11 (README files). Used for: the phones slide: GGUF format, an Android build guide, a curated list.
+
+<a id="s76"></a>
+## S76. MLPerf Tiny benchmark
+MLCommons. URL: https://github.com/mlcommons/tiny/tree/master/benchmark. Read 2026-12-11. Used for: the task and
+reference-model table on the microcontroller slide. The example uses in the last column are illustrations.
+
 ## Background reading, not yet used for claims
 - EY India, "The AIdea of India 2026: Small Language Models in India":
   https://www.ey.com/en_in/insights/ai/agentic-ai-india/small-language-models
