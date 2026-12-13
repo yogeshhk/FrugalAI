@@ -29,6 +29,8 @@ def stack(name, boxes, gap=16, pad=12):
     print("%s_crop.png %d x %d" % (name, out.width, out.height))
 
 
+# the input page (a Streamlit shot): form, language and microphone, without the side panel
+stack("frugal_voice_start", [(380, 70, 1420, 580)])
 # header, then the rows from age to weight (the name row's evidence is the whole sentence, too wide to read)
 stack("frugal_voice_flet_filled", [(40, 165, 740, 200), (40, 296, 740, 756)])
 # the filled rows, then the buttons and the "saved" line
