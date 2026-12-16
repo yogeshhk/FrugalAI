@@ -62,6 +62,9 @@ LaTeX/images/Cover_*
 LaTeX/images/QR_Amazon_India.png
 LaTeX/images/QR_Sakal.png
 
+# The seminar deck and the book (Notes, manuscript, LaTeX): private, local only (author, 2026-12-16)
+LaTeX/
+
 # Local scratch
 scratch/
 *.log

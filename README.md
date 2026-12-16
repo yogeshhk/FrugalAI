@@ -103,7 +103,6 @@ next. Open actions are in [TODO.md](TODO.md).
   [code/wiki-rag/](code/wiki-rag/) and the leaderboard in
   [code/common/frugalai_common/leaderboard.py](code/common/frugalai_common/leaderboard.py). Its classical ML, CPU deep
   learning and classical vision projects are in the `Code/` folder of Teaching Data Science.
-- The seminar deck "Frugal AI: Small Is Beautiful" is in [LaTeX/](LaTeX/) (build with `LaTeX/make_frugal.bat`).
 - [Teaching Data Science](https://github.com/yogeshhk/TeachingDataScience): the sister repo of AI and ML course material.
 
 ## Licence
