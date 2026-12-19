@@ -40,7 +40,10 @@ LABELS = {
 RANK = {"normalise": 1, "regex_check": 2, "semantic_check": 2, "theme_check": 2, "decide": 3,
         "covered": 4, "partial": 4, "draft_flow": 4, "plan": 5, "render": 6}
 SLOT = {"regex_check": -3.75, "semantic_check": 0.0, "theme_check": 3.75, "covered": -3.75, "partial": 0.0, "draft_flow": 3.75}
-CODE_FILL, MODEL_FILL, HIT_FILL = "#eceff4", "#ffd9a8", "#bfdcff"
+# Greys only, so the pictures read on a black-and-white printer: a model box is light grey, plain code is white, and the
+# boxes a real run went through have a thick dark border (the rest is faded).
+CODE_FILL, MODEL_FILL, HIT_FILL = "#ffffff", "#d9d9d9", "#ffffff"
+DARK, FADED = "#1a1a1a", "#bdbdbd"
 CHOICE = {("decide", "covered"): "covered", ("decide", "partial"): "partly", ("decide", "draft_flow"): "new"}
 
 
@@ -85,12 +88,12 @@ def draw(edges, png: Path, visited=None, draft_label=None, decision_note=""):
         w, h = 3.5, 0.36 * (text.count("\n") + 1) + 0.3
         box[n] = (x, y, w, h)
         ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.16",
-                                    fc=fill, ec="#2b2b2b" if on else "#c9ced6", lw=1.8, zorder=2))
-        ax.text(x, y, text, ha="center", va="center", fontsize=15, color="#1a1a1a" if on else "#b4bac4", zorder=3, linespacing=1.25)
+                                    fc=fill, ec=DARK if on else FADED, lw=3.4 if (on and visited is not None) else 1.8, zorder=2))
+        ax.text(x, y, text, ha="center", va="center", fontsize=15, color=DARK if on else "#a8a8a8", zorder=3, linespacing=1.25)
     for s, t in edges:
         (xs, ys, ws, hs), (xt, yt, wt, ht) = box[s], box[t]
         on = visited is None or (s in visited and t in visited)
-        color = "#2b2b2b" if visited is None else ("#1f4e9c" if on else "#d2d6dd")
+        color = DARK if visited is None else (DARK if on else "#d0d0d0")
         ax.add_patch(FancyArrowPatch((xs, ys - hs / 2), (xt, yt + ht / 2), arrowstyle="-|>", mutation_scale=22,
                                      lw=3.2 if (visited is not None and on) else 1.8, color=color, shrinkA=1, shrinkB=1, zorder=1))
         if (s, t) in CHOICE:
