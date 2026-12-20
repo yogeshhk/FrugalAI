@@ -218,6 +218,8 @@ The Dhir rows above are our own runs on the same lines, tune and held-out, one r
   confirm screen is not optional.
 - The Marathi and Hindi number tables were written from general knowledge; every miss on real speech becomes a test.
 - Health: data entry only, see `docs/safety.md`. Recordings of a real patient must never enter this repo.
+- Known crash, not reproduced: one of two scripted Flet runs died inside llama.cpp (`GGML_ASSERT(i1 >= 0 && i1 < ne1)`) on the first fill with the in-process GGUF route, and it was not seen again in four runs. `LlamaCppChat.chat` now takes a lock (overlapping calls are one possible cause, not confirmed). If it returns, try `n_ctx` 8192.
+- If the Vosk model is ever re-downloaded, the first `python -m voiceform download --only vosk-small-hi` stops and prints the zip's SHA-256; check it, then paste it over `TO_PIN` in `voiceform/config.py`.
 
 ## Tests
 `python -m pytest code/voice-form -q` from the repo root (offline; ffmpeg is needed for the audio round-trip test).
@@ -248,6 +250,10 @@ Size: small is an evening, medium is a weekend, large is a few weekends.
 
 ### Run on a Raspberry Pi or a phone (large)
 - Which speech model and which language model fit in 1 GB or 2 GB RAM? Log load time, time per utterance and peak memory with a device label.
+- Android proof of concept, typed text only (rules route, no speech, no model): use a separate conda env for flet-cli (it upgrades pillow and packaging). The first `flet build apk` downloads Flutter, JDK 17 and the Android SDK itself (size and admin rights unchecked). Adapt first: a packaging file with light dependencies only (the core imports only yaml and numpy at top level), copy `code/common` in (the `-e ../common` path cannot be followed), and make `machine.py` fail quietly without `nvidia-smi`. Speech on a phone needs a model without torch; whether onnxruntime runs on Android is unconfirmed.
+
+### Revisit the model choices once real speech exists (medium)
+- The page uses Dhir 2B for Marathi and Qwen3 1.7B for Hindi ("Dhir 2B as an alternative" above). After the real-recording results, check Gemma 2 2B too: it invents the fewest values but is slow.
 
 ### Shrink the language model step (medium)
 - Compare the `rules`, `direct` and `translate` routes with a smaller model, or with no model for the numeric fields. Report accuracy and calls.

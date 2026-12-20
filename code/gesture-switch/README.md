@@ -40,7 +40,6 @@ Not checked yet: any real hand in front of the webcam, accuracy, speed on the la
 | `gesture_switch/zoo.py` | Loads the OpenCV Zoo ONNX models from `FRUGALAI_HAND_MODELS` and turns the landmarks into a gesture label |
 | `tests/` | Offline tests, no camera or model needed |
 | `PI_RECIPE.md` | Step-by-step recipe for anyone with a Raspberry Pi to deploy, measure and send results back (untested on a Pi) |
-| `TODO.md` | Open actions |
 
 ## Run it
 From `code/gesture-switch/`:

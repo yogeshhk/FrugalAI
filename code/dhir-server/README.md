@@ -23,7 +23,6 @@ On the author's laptop only `Dhir-2B-Q8_0.gguf` is kept (closest to the bf16 ori
 | `rag_check.py` | the 72-question wiki-rag answer check for any OpenAI-style server, writes `results/rag_<tag>/` |
 | `results/` | the answer-check outputs (Dhir bf16, Q4_K_M, Q8_0 and Qwen3 1.7B) |
 | `environment.yml`, `requirements.txt` | what `rag_check.py` needs |
-| `TODO.md` | the open actions |
 
 ## Build llama-server (once)
 Clone the `dhir-support` branch of `https://github.com/zenteiq-research/llama.cpp` (or download it as a zip) and build the two targets the card names. On Windows this was done from a "x64 Native Tools" prompt of Visual Studio (MSVC 19.50), with the CMake that ships with Visual Studio and Ninja:
@@ -97,6 +96,7 @@ On this laptop, Q8_0: it stays closest to the original model (the card puts it a
 - The GGUF route depends on ZenteiQ's llama.cpp branch until support is merged upstream; rebuild it when the branch changes.
 - JSON mode is a prompt instruction, not a guarantee. llama-server can enforce a JSON schema with a grammar, but under that grammar Dhir padded valid JSON with tabs and spaces until it ran out of tokens (2026-11-14), so the grammar is not used. Always parse and check the reply.
 - llama-server does not cap `max_tokens` and does not check host names; it listens on 127.0.0.1 only because of `--host`. Keep that flag.
+- ZenteiQ's technical report was not available when this was written. When it is published, add it to `../../docs/sources.md` before quoting any of its numbers.
 
 ## Set up and extend
 Environment: `environment.yml` here (conda, `frugalai-dhir-server`; without conda, `requirements.txt`). It is only for `rag_check.py`; the model runs in llama-server. Ideas for forks: see "Ideas to extend" below.

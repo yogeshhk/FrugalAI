@@ -6,6 +6,15 @@ Working AI applications and the evidence behind them. Each one runs on a plain l
 run time. The aim is real problems of rural India and of people with the least access, and to make it cheap for students
 and small startups to build many more. Every number in this repo has a device, a version and a date, or says "pending".
 
+## The book
+
+*Frugal AI: Small Is Beautiful. Artificial Intelligence for the Rest of Us.* is a Kindle ebook (ebook only, no paperback)
+that tells the story behind this repo: what is the smallest thing that does the job, on the machine you already have.
+The code and measurements here are the open companion to it.
+
+- Amazon.com (global): <https://www.amazon.com/dp/B0HWZPH9N1>
+- Amazon.in (India): <https://www.amazon.in/dp/B0HWZPH9N1>
+
 ## Try it in two minutes
 
 No GPU, no model and no internet needed. You need Python 3.10 or newer and git.

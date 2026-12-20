@@ -1,7 +1,0 @@
-# TODO (dhir-server)
-
-Optional; nothing here is needed for the Dec 12 talk. Open actions only. The GGUF route works (README, "Run it").
-
-- [ ] LM Studio: it still cannot load the Dhir GGUF (architecture `dhir` and its tokenizer mode exist only in ZenteiQ's `dhir-support` llama.cpp branch). Watch for the upstream llama.cpp merge and a later LM Studio runtime, then retry loading the GGUF there and compare one probe run with llama-server. Do not relabel the GGUF to force a load: the tokenisation would change.
-- [ ] Thread settings: the model card suggests `-t` = performance cores and `-tb` = all cores. The i7-1255U has 2 performance and 8 efficiency cores; all runs so far used `-t 8`. Try other `-t` values with the benchmark runner before changing the advice.
-- [ ] Read ZenteiQ's technical report when it is published and add it to `docs/sources.md` before quoting any of its numbers.

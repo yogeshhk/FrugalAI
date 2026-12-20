@@ -7,7 +7,7 @@ reference only.
 
 **Status, end of 2026-11-22:** tasks 1 to 11 and 13 done for voice-form, then the same shape applied to wiki-rag,
 quantum-wiki, workflow-agent and finetune-slm. Whole suite: 419 passed, 16 skipped. Task 12 (Android) and the open
-actions are in the root `TODO.md`. The rest of this file is the analysis as written before the work.
+ideas are in the "Ideas to extend" list of the project `README.md`. The rest of this file is the analysis as written before the work.
 
 ## Goal (from the author)
 - One core class holds the functionality; the UI is separate and talks to it only through that class's methods.
