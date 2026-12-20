@@ -19,6 +19,9 @@ Parent rules in the `GitHub/CLAUDE.md` above this repo and the user's global ins
   per-token charges, hardware stated) and keep the exact two-line shape. Run `python _scripts/check_awesome.py` after any edit.
   Never list something you have not read; set `Verified` to the date you checked it. Maintainer notes: `docs/maintaining-awesome.md`.
 - TODO files are terse: open actions only, no dated logs, no done lists. Results live in each project's README.
+- Diagrams (deck, cheat sheet, EPUB, book): grey only, no hatch or dotted fill patterns, ever. Carry meaning with labels,
+  plain grey fills, a thick border or a dashed border. After drawing, look at every diagram for text that overflows or
+  overlaps a box, an arrow or another label, and fix it. The deck and book copies of a shared image must be the same file.
 - Keep this repo public-safe: no names, emails or machine paths of the author in tracked files.
 
 ## Layout
