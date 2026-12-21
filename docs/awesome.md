@@ -29,7 +29,7 @@ Want your own effort here? See [How to add an entry](#how-to-add-an-entry).
 
 An ordinary PC with 8 to 16 GB of RAM and no discrete GPU. Integrated graphics are fine.
 
-- [FrugalAI offline wiki Q&A](code/wiki-rag/) - Ask questions of a folder of markdown notes: BM25 retrieval in pure Python, optional embeddings, and a small local model that answers only from the retrieved notes.
+- [FrugalAI offline wiki Q&A](../code/wiki-rag/) - Ask questions of a folder of markdown notes: BM25 retrieval in pure Python, optional embeddings, and a small local model that answers only from the retrieved notes.
   Hardware: a 10-core, 16 GB Windows PC with GPU offload turned off in LM Studio; the old Dell and a Raspberry Pi are not measured yet. Model: Qwen3 1.7B Q4_K_M (Apache-2.0) and Gemma 2 2B Q5_K_M (Gemma terms of use), served by LM Studio (free); the Ollama path is untested. Licence: MIT. Measured: yes, CPU-only decode medians (n=15, one model loaded at a time) of 20.3 tokens/s for Qwen3 1.7B (thinking mode on) and 10.9 for Gemma 2 2B, from the shared benchmark command, not from this recipe itself. Verified: 2026-11-11.
 
 ## Raspberry Pi and other single-board computers
@@ -79,7 +79,7 @@ Inference engines, quantisation tools, converters and harnesses that work on the
 ## Applications by sector
 
 Health, agriculture, education, language preservation and others. Health entries must state that they are
-decision support and not a diagnosis tool (see [docs/safety.md](docs/safety.md)).
+decision support and not a diagnosis tool (see [docs/safety.md](safety.md)).
 
 No entries yet. Be the first: see [How to add an entry](#how-to-add-an-entry).
 

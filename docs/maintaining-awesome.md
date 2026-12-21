@@ -1,6 +1,6 @@
-# Maintaining AWESOME.md
+# Maintaining the awesome list
 
-For the maintainer. Contributors read the criteria in [AWESOME.md](../AWESOME.md).
+For the maintainer. Contributors read the criteria in [awesome.md](awesome.md).
 
 ## When an entry arrives
 1. Read the link. Does it run? Open the repository, look for a licence file and a way to run it.

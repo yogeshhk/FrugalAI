@@ -5,13 +5,13 @@ Thanks for helping. You do not need a GPU or a cloud account: everything here ru
 **First, run something.** The README section "Try it in two minutes" clones the repo and runs a search with no model; "Run a
 full demo" starts a web page. If a step does not work as written, that is a useful contribution (see "Fix or add documentation" below). Not sure
 where to start? Open an issue and say what you have (a laptop, a Raspberry Pi, a phone) and what you want to build;
-[IDEAS.md](IDEAS.md) has a list.
+[docs/ideas.md](docs/ideas.md) has a list.
 
 Four ways to contribute, easiest first.
 
 ## Add your effort to the awesome list
 Run something frugal on an old laptop, a Raspberry Pi, a phone, a microcontroller or in a browser? Add it
-to [AWESOME.md](AWESOME.md) with the "Add an entry" issue form, or in a pull request. The criteria: free to use
+to [docs/awesome.md](docs/awesome.md) with the "Add an entry" issue form, or in a pull request. The criteria: free to use
 and open to all, downloadable model weights, no per-token charges, and a statement of what it was run on. Check your edit with
 `python _scripts/check_awesome.py`.
 
@@ -30,7 +30,7 @@ For a new measurement of an existing model on your device, use the "New measurem
 
 Shared code (a new model backend, a metric) goes in `code/common/` with an offline test; a repo tool goes in `_scripts/`; an
 evaluation set stays inside the project that uses it. A new project also needs a row in the project tables of the README.
-Before a pull request run `python -m pytest code -q`, `python _scripts/check_links.py` and, if you touched `AWESOME.md`,
+Before a pull request run `python -m pytest code -q`, `python _scripts/check_links.py` and, if you touched `docs/awesome.md`,
 `python _scripts/check_awesome.py`.
 
 Looking for something to build? Every project README in `code/` ends with "Ideas to extend", each with what it needs and how to tell it worked, and an `environment.yml` (conda) and `requirements.txt` (pip) so you can set up your own environment. If you have a Raspberry Pi and a USB webcam, `code/gesture-switch/PI_RECIPE.md` is a step-by-step deployment recipe whose results you can send back.
@@ -40,11 +40,11 @@ Every factual claim needs a source in `docs/sources.md`, or a "to verify" tag. P
 (papers, official documentation, the project's own repository) over blogs and summaries.
 
 ## For interns and student contributors
-Start from an idea in [IDEAS.md](IDEAS.md). Each is sized for one student, one laptop
+Start from an idea in [docs/ideas.md](docs/ideas.md). Each is sized for one student, one laptop
 and no cloud.
 
 - **Claim it:** open an issue named after the project, so two students do not build the same thing.
-- **Set up:** from the repo root, run `conda env create -f environment.yml`, then `conda activate frugalai` and
+- **Set up:** from the repo root, run `conda env create -f code/environment.yml`, then `conda activate frugalai` and
   `python -m pytest code -q` before you change anything. One project alone? Its own `environment.yml` in `code/<project>/`
   is smaller.
 - **Build:** copy `code/_template/` to `code/<short-name>/`. Work on your own branch and open a pull request.

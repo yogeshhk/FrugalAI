@@ -1,4 +1,4 @@
-"""Check AWESOME.md: entry format, required fields, duplicates, ASCII-only text.
+"""Check docs/awesome.md: entry format, required fields, duplicates, ASCII-only text.
 
 Usage (from the repo root):
     python _scripts/check_awesome.py                  # format checks only, offline
@@ -117,8 +117,8 @@ def check_links(entries, base_dir, timeout=10):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Check AWESOME.md")
-    ap.add_argument("--file", default=str(Path(__file__).resolve().parents[1] / "AWESOME.md"))   # repo root
+    ap = argparse.ArgumentParser(description="Check docs/awesome.md")
+    ap.add_argument("--file", default=str(Path(__file__).resolve().parents[1] / "docs" / "awesome.md"))   # repo root/docs
     ap.add_argument("--links", action="store_true", help="also check that every URL resolves")
     ap.add_argument("--stale-days", type=int, default=None, help="list entries verified longer ago than this")
     args = ap.parse_args(argv)

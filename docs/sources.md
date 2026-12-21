@@ -339,7 +339,7 @@ https://developer.arm.com/ai/models/hugging-face/Arm/ernie-4-5-0-3b-pt-q4-k-m-ll
 Read 2026-10-26. Used for: the Raspberry Pi 5 (4-core, 8 GB) CPU test, file size 229.5 MB, Apache-2.0 for the
 original and Arm builds, and Arm's reported 43.32 tokens/s against a 14.09 baseline and 515 MB peak memory. Vendor
 figures, not re-measured; Arm calls it a reference implementation. The page does not state offline use. Not listed
-in AWESOME.md: the Arm site returns HTTP 403 to the link checker, so the entry could not pass `--links`; candidate
+in awesome.md: the Arm site returns HTTP 403 to the link checker, so the entry could not pass `--links`; candidate
 for the Raspberry Pi section if a checkable mirror is found.
 
 <a id="s45"></a>
@@ -485,7 +485,7 @@ instruction model), its licence section reads "Sarvam non-commercial license", a
 parameters in the text and 3B in the file widget. Its GGUF files are community quantisations (bartowski lists 18, from
 IQ3_M at 1.17 GB to f16 at 5.05 GB, Q4_K_M at 1.55 GB) and the quantiser page states no licence of its own.
 `sarvam-translate` is built on Gemma3-4B-IT, translates English to and from Indian languages only, and shows the licence
-tag gpl-3.0. None of this makes a Sarvam small model fit the `AWESOME.md` criteria (free to use and open to all,
+tag gpl-3.0. None of this makes a Sarvam small model fit the `awesome.md` criteria (free to use and open to all,
 downloadable weights): no Edge weights exist, and `sarvam-1` is non-commercial. Nothing was run, so no speed or
 quality figure is taken from these pages.
 

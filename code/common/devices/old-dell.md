@@ -29,7 +29,7 @@ dropping its unsourced speed-up percentages. Measure each change yourself.
 
 ## Run the benchmark
 ```bash
-conda env create -f environment.yml && conda activate frugalai    # on a fresh machine, from the repo root; installs frugalai_common
+conda env create -f code/environment.yml && conda activate frugalai    # on a fresh machine, from the repo root; installs frugalai_common
 # on the author's laptop: conda activate genai, then set PYTHONPATH=code/common (the package is not installed there)
 python -m frugalai_common.bench --backend ollama --model qwen3:1.7b --device old-dell --quantisation Q4_K_M
 ```

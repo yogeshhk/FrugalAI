@@ -12,21 +12,22 @@ Parent rules in the `GitHub/CLAUDE.md` above this repo and the user's global ins
   low-tier journals, shopping links or AI-generated summaries as sources.
 - Health content: decision support only, never diagnosis. Follow `docs/safety.md`.
 - No em dashes in files. ASCII-safe console output.
-- Python via conda: the author's env is `genai` (the one every measurement and test used); `environment.yml` (name
+- Python via conda: the author's env is `genai` (the one every measurement and test used); `code/environment.yml` (name
   `frugalai`) is for a fresh machine only. No pip or venv for the project env.
 - Offline first. No feature may need a cloud call at runtime.
-- `AWESOME.md` entries must meet its criteria (free to use and open to all, downloadable model weights, no
+- `docs/awesome.md` entries must meet its criteria (free to use and open to all, downloadable model weights, no
   per-token charges, hardware stated) and keep the exact two-line shape. Run `python _scripts/check_awesome.py` after any edit.
   Never list something you have not read; set `Verified` to the date you checked it. Maintainer notes: `docs/maintaining-awesome.md`.
 - TODO files are terse: open actions only, no dated logs, no done lists. Results live in each project's README.
 - Diagrams (deck, cheat sheet, EPUB, book): grey only, no hatch or dotted fill patterns, ever. Carry meaning with labels,
   plain grey fills, a thick border or a dashed border. After drawing, look at every diagram for text that overflows or
   overlaps a box, an arrow or another label, and fix it. The deck and book copies of a shared image must be the same file.
-- Keep this repo public-safe: no names, emails or machine paths of the author in tracked files.
+- Keep this repo public-safe: no names, emails or machine paths of the author in tracked files, except the author's name in `admin/` (promotion kit).
 
 ## Layout
-- Top level: `README.md`, `CONTRIBUTING.md`, `LICENSE`, `IDEAS.md` (the one project-ideas list), `AWESOME.md`, `TODO.md`, this file.
-- `docs/`: concepts, landscape, limits, sources, safety, token frugality, the Pi kit, fine-tuning on CPU.
+- Top level: `README.md`, `CONTRIBUTING.md`, `LICENSE`, `CITATION.cff`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `.github/`, this file. There is no `TODO.md` while nothing is open; add one only for an open action.
+- `docs/`: concepts, landscape, limits, sources, safety, token frugality, the Pi kit, fine-tuning on CPU, `ideas.md` (the one project-ideas list) and `awesome.md` (the awesome list).
+- `admin/`: the public promotion kit for the book and the talk (cover, QR codes, blurb, post drafts, talk PDF). Public information only: no book chapter text (the book is in KDP Select). The author's name may appear here and nowhere else (author, 2026-12-21).
 - `code/`: everything that runs. Each project is a self-contained folder (code, data, tests, README, and a TODO only while an action is open): `wiki-rag`, `quantum-wiki`, `finetune-slm`, `workflow-agent`, `voice-form`, `gesture-switch` (camera and Pi 3, stub), `doc-ai` (local OCR and document understanding, requirements only), `dhir-server` (Dhir 2B with ZenteiQ's llama-server, which LM Studio cannot load: recipe and answer check, no server code) and `inglish` (ex-Inglish, translation and podcast generation; it stays here for its social and Indian-language angle, author, 2026-11-30). Copy `code/_template/` for a new one.
 - `code/common/`: `frugalai_common/` (chat kinds in `chat.py`, embedding kinds in `embedder.py`, LangChain embedding cache in `embed.py`, offline guard in `netguard.py`, machine panel in `machine.py`, benchmark runner, demo helpers), `benchmarks/` (method and results), `devices/` (per-device setup). A project's own `llm.py` and `embed.py` only bind these to its URL and model ids.
 - `_scripts/`: repo tools (AWESOME and link checkers, demo recorder `record_demo.py`).

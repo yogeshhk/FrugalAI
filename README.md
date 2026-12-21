@@ -6,6 +6,34 @@ Working AI applications and the evidence behind them. Each one runs on a plain l
 run time. The aim is real problems of rural India and of people with the least access, and to make it cheap for students
 and small startups to build many more. Every number in this repo has a device, a version and a date, or says "pending".
 
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)
+![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-blue)
+![Runs offline](https://img.shields.io/badge/runs-offline-brightgreen)
+![Hardware: CPU only](https://img.shields.io/badge/hardware-CPU%20only-lightgrey)
+![Book: Kindle ebook](https://img.shields.io/badge/book-Kindle%20ebook-orange)
+
+[The book](#the-book) | [Try it in two minutes](#try-it-in-two-minutes) | [Projects](#run-a-full-demo) | [What runs where](#what-runs-where) | [Reading list](docs/awesome.md) | [Project ideas](docs/ideas.md) | [Share it](admin/README.md)
+
+## See it run
+
+Each demo runs on a laptop CPU with no internet.
+
+| Ask your own notes (wiki-rag) | Ask a syllabus PDF, with page numbers (quantum-wiki) |
+|---|---|
+| ![Offline wiki question answering with the passages it used](code/wiki-rag/media/frugal_wikirag.gif)<br>*Image file: code/wiki-rag/media/frugal_wikirag.gif* | ![Answers with page numbers over a syllabus PDF](code/quantum-wiki/media/frugal_quantumwiki.gif)<br>*Image file: code/quantum-wiki/media/frugal_quantumwiki.gif* |
+| **Speak a form in Marathi or Hindi (voice-form)** | **Fine-tune a small model on a CPU (finetune-slm)** |
+| ![Marathi speech in, a checked form out](code/voice-form/media/frugal_voiceform.gif)<br>*Image file: code/voice-form/media/frugal_voiceform.gif* | ![LoRA fine-tuning of a small model on a laptop CPU](code/finetune-slm/media/frugal_finetuneslm.gif)<br>*Image file: code/finetune-slm/media/frugal_finetuneslm.gif* |
+
+## Who is this for
+
+- **Students:** learn how small models, retrieval and fine-tuning work, on the laptop you already own.
+- **Small startups and workshops:** copy a project, change the data, and ship something that needs no cloud bill.
+- **NGOs and field teams in India:** voice in Marathi or Hindi, offline, with the person confirming every value.
+- **Teachers:** every project has tests, a status line and a measured result, so it works as a lab exercise.
+
+Start in three steps: run the two-minute example below, open a project README, then pick an idea from
+[docs/ideas.md](docs/ideas.md) and send a pull request ([CONTRIBUTING.md](CONTRIBUTING.md)).
+
 ## The book
 
 *Frugal AI: Small Is Beautiful. Artificial Intelligence for the Rest of Us.* is a Kindle ebook (ebook only, no paperback)
@@ -14,6 +42,9 @@ The code and measurements here are the open companion to it.
 
 - Amazon.com (global): <https://www.amazon.com/dp/B0HWZPH9N1>
 - Amazon.in (India): <https://www.amazon.in/dp/B0HWZPH9N1>
+
+To share the book or the talk, the cover, QR codes, blurb and post drafts are in [admin/](admin/README.md). The reading
+list of frugal AI efforts is [docs/awesome.md](docs/awesome.md), and project ideas are in [docs/ideas.md](docs/ideas.md).
 
 ## Try it in two minutes
 
@@ -39,9 +70,9 @@ your own machine. The pages need a local model server:
 
 1. Install [LM Studio](https://lmstudio.ai) (or [Ollama](https://ollama.com)), load **Qwen3 1.7B** (Q4_K_M) and, for the
    retrieval projects, **nomic-embed-text-v1.5**, and start its local server on port 1234.
-2. Create the environment once. With conda: `conda env create -f environment.yml` then `conda activate frugalai`. This file is not yet built from scratch (the measurements ran in a Python 3.10 environment), so
+2. Create the environment once. With conda: `conda env create -f code/environment.yml` (from the repo root) then `conda activate frugalai`. This file is not yet built from scratch (the measurements ran in a Python 3.10 environment), so
    tell us if a version fails. It is large (PyTorch, Docling, speech models); a project's own
-   `environment.yml` or `requirements.txt` installs only what that project needs.
+   `environment.yml` or `requirements.txt` (in its own folder) installs only what that project needs.
 3. From the project folder, run `streamlit run app.py`.
 
 | Project | What it does | Models | Status |
@@ -102,8 +133,8 @@ Fine-tuning on a CPU: [docs/finetuning-on-cpu.md](docs/finetuning-on-cpu.md).
 ## Contribute
 
 Students, startups and practitioners are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to add a project, a measurement,
-an entry to [AWESOME.md](AWESOME.md) (a list of frugal AI efforts by platform) or a fix, and [IDEAS.md](IDEAS.md) lists what to build
-next. Open actions are in [TODO.md](TODO.md).
+an entry to [docs/awesome.md](docs/awesome.md) (a list of frugal AI efforts by platform) or a fix, and [docs/ideas.md](docs/ideas.md) lists what to build
+next. Please read the [code of conduct](CODE_OF_CONDUCT.md); to report a security problem see [SECURITY.md](SECURITY.md).
 
 ## Related work
 

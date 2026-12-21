@@ -47,7 +47,7 @@ Each is a profile in `config.yaml`; the same core runs them all.
   `docs/safety.md`), policy schedules.
 - Government and office: application forms, certificates, land records (7/12 extracts), notices in Marathi or Hindi.
 - Archives: Modi script documents. Modi is one profile, not the project. Background: `docs/landscape.md` (Modi
-  script transliteration) and the Modi idea in `IDEAS.md`. The MODI-HChar dataset is research use only, no
+  script transliteration) and the Modi idea in `docs/ideas.md`. The MODI-HChar dataset is research use only, no
   redistribution, so it never enters this repo.
 - Generic: any page to Markdown plus tables, no fields.
 

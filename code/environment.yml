@@ -1,6 +1,6 @@
 # One environment for the whole repo. Create it from the repo root (the editable install below is a path
 # relative to where you run the command):
-#   conda env create -f environment.yml
+#   conda env create -f code/environment.yml
 #   conda activate frugalai
 # Tests run offline and need no model server. Every measurement in the repo was made in another environment
 # (conda env genai) on Python 3.10, the same Python as each project's own environment.yml. The versions below

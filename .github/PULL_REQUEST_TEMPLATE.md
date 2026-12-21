@@ -2,7 +2,7 @@
 
 <!-- One or two sentences. -->
 
-## If you are adding an entry to AWESOME.md
+## If you are adding an entry to docs/awesome.md
 
 - [ ] The entry sits at the bottom of the right section and uses the exact two-line shape.
 - [ ] The code is public and free to use, the model weights can be downloaded for free, and both licences are stated.

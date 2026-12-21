@@ -88,11 +88,11 @@ class TestStaleAndLinks:
 
 class TestRealFile:
     def test_awesome_md_passes_its_own_checks(self):
-        entries, problems = ca.check_text((REPO / "AWESOME.md").read_text(encoding="utf-8"))
+        entries, problems = ca.check_text((REPO / "docs" / "awesome.md").read_text(encoding="utf-8"))
         assert problems == []
         assert len(entries) >= 2
 
     def test_relative_links_in_awesome_md_exist(self):
-        entries, _ = ca.check_text((REPO / "AWESOME.md").read_text(encoding="utf-8"))
+        entries, _ = ca.check_text((REPO / "docs" / "awesome.md").read_text(encoding="utf-8"))
         local = [e for e in entries if not e["url"].startswith("http")]
-        assert ca.check_links(local, REPO) == []
+        assert ca.check_links(local, REPO / "docs") == []

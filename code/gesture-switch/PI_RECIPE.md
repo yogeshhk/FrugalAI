@@ -21,7 +21,7 @@ Known limits, from the board page: 1 GB RAM, CPU only, can throttle when hot. Th
 
 ## Prove it on a laptop first
 Do this before touching the Pi, so a failure on the Pi is a Pi problem.
-1. Create the conda environment from `../../environment.yml` (repo rule) and add OpenCV to it, or use any Python 3 with `opencv-python` and `numpy`.
+1. Create the conda environment from `../environment.yml` (repo rule) and add OpenCV to it, or use any Python 3 with `opencv-python` and `numpy`.
 2. From this folder run `python -m pytest -q`. All tests should pass with no camera.
 3. Get the models (next part), then `python -m gesture_switch.run --classifier zoo`, with a hand in view.
 Exit check: gestures print on the laptop. If not, report it as an issue; the Pi cannot do better than the laptop.

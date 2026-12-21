@@ -1,12 +1,12 @@
 name: Add an entry to the awesome list
-description: Suggest a frugal AI effort for AWESOME.md
+description: Suggest a frugal AI effort for docs/awesome.md
 title: "[Entry] "
 labels: ["awesome-entry"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for sharing. Please read the entry criteria in AWESOME.md first: free to use and open to all,
+        Thanks for sharing. Please read the entry criteria in docs/awesome.md first: free to use and open to all,
         downloadable model weights, no per-token charges, and a statement of what it was run on.
   - type: input
     id: name

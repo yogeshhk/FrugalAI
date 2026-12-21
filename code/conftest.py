@@ -1,5 +1,5 @@
 """Puts code/common on sys.path for the tests, so `import frugalai_common` works even if the package was not
-installed (`conda env create -f environment.yml` installs it in editable mode, which does the same for the
+installed (`conda env create -f code/environment.yml` installs it in editable mode, which does the same for the
 command line)."""
 
 import sys

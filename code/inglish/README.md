@@ -105,7 +105,7 @@ Document (PDF / DOCX / plain text)
 - 🎬 [Watch the MP4 with subtitles](media/python_generators_12042026.mp4)
 - 📝 [SRT subtitle file](media/python_generators_12042026.srt)
 
-There's also a short demo video of DocGen translating the "class has 4 member variables" example end-to-end: [`media/Inglish_demo_class4membervariables.mp4`](media/Inglish_demo_class4membervariables.mp4).
+There's also a short demo video of DocGen translating the "class has 4 member variables" example end-to-end. It is not stored in this repo (the file is large); ask in an issue and a maintainer will share it. A public link will be added here.
 
 ---
 
