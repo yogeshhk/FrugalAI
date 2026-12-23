@@ -52,6 +52,10 @@ marks most queries urgent (114 of 130 that are not) and as dose questions (108 o
 would send almost everything to an officer. It never chose the topic `other`. No speed figure is quoted: other jobs
 were running on the machine.
 
+## Before any real data
+
+Record the dataset's licence, confirm that it allows the intended use, and remove personal details first.
+
 ## Next
 Try a better prompt (say what counts as urgent and as a dose question, with examples), then fine-tune, on the same two
 splits.
