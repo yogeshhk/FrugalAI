@@ -1,0 +1,14 @@
+# Choices for Inglish: the one place for the model. Change this file, not the code.
+# Another file can be used instead: set INGLISH_CONFIG to its path.
+# The shared variables FRUGALAI_LLM_URL and FRUGALAI_CHAT_MODEL still win over the values here.
+
+llm:
+  kind: http                        # http: a server on this machine | llama_cpp: a .gguf file in this process | fake
+  model: qwen/qwen3-1.7b
+  url: http://localhost:1234/v1     # http: LM Studio or llama-server
+  gguf: ""                          # llama_cpp: path to the .gguf file, relative to code/inglish or absolute
+  n_ctx: 8192                       # llama_cpp: context size
+  max_tokens: 4096                  # longest reply
+
+audio:
+  online_tts: false                 # true: PodGen makes audio with edge-tts, which sends the script to Microsoft

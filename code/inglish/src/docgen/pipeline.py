@@ -1,11 +1,11 @@
 """Main translation pipeline, orchestrates all three tiers."""
 
-import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 from docgen.term_extractor import TermExtractor
 from docgen.translator import LLMTranslator
+from shared import config as settings
 
 
 @dataclass
@@ -13,18 +13,13 @@ class TranslationConfig:
     """
     Configuration for the translation pipeline.
 
-    llm_provider: LLM backend to use.
-        Options: "lmstudio" (default, local) | "ollama" | "gemini" | "groq" | "openai" | "anthropic"
-    llm_model: Model name. If None, uses the provider default.
-    llm_api_key: API key. If None, read from environment variable
-        (GEMINI_API_KEY, GROQ_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY).
+    rules_only: term guarding only, no model (the baseline).
+    llm:        an `llm` section for frugalai_common.chat.make_chat; None means the one in config.yaml.
     """
     domain:          str            = "programming"
     target_language: str            = "hi"           # "hi" = Hindi, "mr" = Marathi
-    llm_provider:    str            = "lmstudio"      # default: local LM Studio server, no API key
-    llm_model:       Optional[str]  = None            # None → provider default
-    llm_api_key:     Optional[str]  = None            # None → read from env
-    temperature:     float          = 0.3
+    rules_only:      bool           = False
+    llm:             Optional[dict] = None
 
 
 class InglishtranslationPipeline:
@@ -32,7 +27,7 @@ class InglishtranslationPipeline:
     Three-tier Inglish translation pipeline.
 
     Tier 1, Term Extraction & Guarding  (TermExtractor)
-    Tier 2, LLM Translation             (LLMTranslator via LLMAdapter)
+    Tier 2, LLM Translation             (LLMTranslator, local model)
     Tier 3, Script output               (handled inside LLMTranslator prompt)
 
     Output keys:
@@ -49,24 +44,10 @@ class InglishtranslationPipeline:
         # Tier 1
         self.term_extractor = TermExtractor(config.domain)
 
-        # Tier 2, inject API key into environment if provided explicitly
-        if config.llm_api_key:
-            _KEY_ENV = {
-                "gemini":    "GEMINI_API_KEY",
-                "groq":      "GROQ_API_KEY",
-                "openai":    "OPENAI_API_KEY",
-                "anthropic": "ANTHROPIC_API_KEY",
-            }
-            env_var = _KEY_ENV.get(config.llm_provider)
-            if env_var:
-                os.environ.setdefault(env_var, config.llm_api_key)
-
-        self.translator = LLMTranslator(
-            target_language=config.target_language,
-            llm_provider=config.llm_provider,
-            llm_model=config.llm_model,
-            temperature=config.temperature,
-        )
+        # Tier 2
+        self.translator = None
+        if not config.rules_only:
+            self.translator = LLMTranslator(config.target_language, chat=settings.make_llm(config.llm))
 
     # ------------------------------------------------------------------
     # Public interface
@@ -96,7 +77,7 @@ class InglishtranslationPipeline:
             print(f"[3] Guarded:     {guarded}")
 
         # Tier 2, LLM translation (skipped in baseline/rule-only mode)
-        if self.config.llm_provider == "none":
+        if self.translator is None:
             translated = {"roman": guarded, "devanagari": guarded}
         else:
             translated = self.translator.translate(guarded)
@@ -112,8 +93,7 @@ class InglishtranslationPipeline:
             "metadata": {
                 "domain":          self.config.domain,
                 "target_language": self.config.target_language,
-                "llm_provider":    self.config.llm_provider,
-                "llm_model":       self.config.llm_model,
+                "llm_model":       self.translator.chat.model if self.translator else None,
                 "terms_extracted": len(terms),
                 "technical_terms": [t[0] for t in terms],
             },

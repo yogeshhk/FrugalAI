@@ -6,20 +6,22 @@ a realistic way to meet that for a narrow task.
 
 The working project is [code/finetune-slm/](../code/finetune-slm/): a measured example on one machine. This page is the
 background and the checklist. Claims here come from the sources in [sources.md](sources.md) or are tagged
-"to verify". Part of this page started as an unreferenced AI-written summary supplied by the author; every
-statement below was checked, softened or tagged accordingly.
+"to verify". Results are kept in the [project README](../code/finetune-slm/README.md).
 
 ## Why LoRA
 
 LoRA (low-rank adaptation) freezes the base weights and trains small added matrices. In the project's first
-run, the trainable share was a small fraction of the model, 0.68% (the exact figure is in
-`code/finetune-slm/adapters/intent/train_log.json`, written by the training script). Less to update means less
+run, the trainable share was under 1 percent of the model ([results](../code/finetune-slm/README.md)). Less to update means less
 memory for gradients and optimiser state, which is what makes CPU training possible at all.
 
-## Base models worth trying (all to verify against each model card before use)
+## Base models worth trying
+
+Rows without a source are to verify against the model card before use.
 
 | Model | Size | Note |
 |-------|------|------|
+| Qwen3.5 | 0.8B, 2B | Apache 2.0, 201 languages and dialects stated, include a vision encoder; the 0.8B card warns of thinking loops [S77](sources.md#s77). Not yet tried here |
+| Dhir 2B | 2B | Apache 2.0, Indian languages, needs its own llama.cpp branch to serve [S57](sources.md#s57). Not tried for training |
 | SmolLM2 | 135M, 360M, 1.7B | Hugging Face's small models, built for devices; 135M is used in the project |
 | Qwen2.5 | 0.5B, 1.5B | open weights, multilingual; check the licence of the size you use |
 | Llama 3.2 | 1B | Meta's small model; the licence has conditions, read it |
@@ -55,36 +57,17 @@ project script records it.
 6. **Measure, then claim.** Record training seconds, peak RAM and adapter size, and evaluate on messages the
    model never saw, with phrasings it never saw, against the un-tuned model and a larger prompted model.
 
-## A Marathi test case: check the base model before you train
+## Check the base model before you train
 
-The second study in the project asks whether a small Gemma 3 model can learn a Marathi book (about 18,000 words)
-well enough to answer questions with no retrieval. Before any training, a cheap gate measured two things on the base
-models (2026-10-20, main PC, CPU, float32):
+Before any training, run a cheap gate on the base model: with the right passage in the prompt, can it read your language
+and answer? A model that cannot will not be fixed by training on your text. Also:
 
-| Model | Tokens per Marathi word | Reading test (passage in the prompt, 12 questions) | Closed-book (no passage) |
-|-------|-------------------------|-----------------------------------------------------|--------------------------|
-| Gemma 3 270M-it | 1.88 | 1 of 12 | 0 of 12 |
-| Gemma 3 1B-it | 1.88 | 10 of 12 | 1 of 12 |
-
-- The Gemma 3 tokenizer is efficient on Marathi: the whole book is about 34,000 tokens, so training data is small.
-- The 270M model writes fluent Marathi but cannot read a passage and answer from it, so training on the book could
-  not fix that. The 1B model reads well and passes. Its closed-book answers are fluent but invented, for example a
-  first principle of "truth and honesty" that the book never states. That is the baseline training has to beat.
-- On this CPU, bfloat16 inference was far slower than float32 in one unrecorded trial (no native bf16 support;
-  timing pending), while float32 took a few seconds. Use float32 on a CPU and make sure the memory is free (memory
-  need pending).
-- The Google repositories for Gemma 3 are gated; the Unsloth mirrors are not, and carry the same Gemma licence
-  (see [S32](sources.md#s32)). The Gemma terms define Model Derivatives to include models made from its weights and
-  require passing on the terms and use restrictions when you distribute one (section 1.1(e) and 3.1, read
-  2026-10-28; also [S32](sources.md#s32)). Outputs alone are not derivatives. Read the terms before sharing the adapter.
-- The test design matters: a closed-book model cannot be tested on chapters it never saw. Test with new wordings of
-  facts it was trained on, plus a control group of withheld chapters.
-
-## What the project shows
-
-See [code/finetune-slm/README.md](../code/finetune-slm/README.md) for the task, the data, the commands and the measured
-results. It compares three systems on the same held-out messages: the base model with an instruction, the base
-model with worked examples, and the fine-tuned model. A fourth row, Qwen3 1.7B prompted through LM Studio, is
-written but was not run. The point is the
-cost per answer as well as the accuracy: prompt tokens per message, seconds per message, and the one-off
-training cost.
+- A closed-book model cannot be tested on text it never saw. Test with new wordings of facts it was trained on, plus a
+  control group of withheld material.
+- Compare with retrieval. In our study, retrieval beat fine-tuning on facts; fine-tuning changed the style and the
+  cost ([results](../code/finetune-slm/README.md#part-2-marathi-question-answering-on-the-sahaj-jeevan-book)).
+- On the main PC use float32: bfloat16 inference was far slower in one unrecorded trial (timing pending).
+- The Google repositories for Gemma 3 are gated; the Unsloth mirrors are not, and carry the same Gemma licence. The
+  Gemma terms count models made from its weights as Model Derivatives and require passing on the terms and use
+  restrictions when you distribute one; outputs alone are not derivatives ([S32](sources.md#s32)). Read the terms before
+  sharing an adapter.

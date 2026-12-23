@@ -1,6 +1,6 @@
 """The project's one core class, and one job done by plain code so the model is only called for what code cannot do.
 
-Every page (Streamlit app.py, Flet app_flet.py) and the command line call this class and only draw what it returns.
+The demo page (Streamlit app.py) and the command line call this class and only draw what it returns.
 The choices come from config.yaml next to the package, never from constants typed in a page.
 """
 

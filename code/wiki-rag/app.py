@@ -3,7 +3,7 @@
     streamlit run app.py
 
 This page only draws. Everything else (the index, search, the calculator, the model) is done by wikirag.core.WikiRag,
-the same class the Flet page (app_flet.py) and the command line use; the choices are in config.yaml. By default
+the same class the command line uses; the choices are in config.yaml. By default
 the language model and the embedding model are served by LM Studio (Qwen3 1.7B and nomic-embed-text). The page works on a
 temporary copy of sample_wiki/ (made-up notes), so adding a note here never changes the repository. The page refuses
 every connection that is not to this machine.

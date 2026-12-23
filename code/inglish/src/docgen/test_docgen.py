@@ -1,6 +1,6 @@
 """Unit tests for the DocGen translation pipeline.
 
-Uses llm_provider="none" so no API key is required to run the test suite.
+Uses rules_only=True or a scripted model, so no model server is required.
 Tier 1 (term extraction) is fully exercised; Tier 2 (LLM) is skipped.
 
 Run from src/:
@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import pytest
 from docgen.pipeline import InglishtranslationPipeline, TranslationConfig
 from docgen.term_extractor import TermExtractor
+from shared import config as settings
 from shared.utils import resolve_overlapping_spans, spans_overlap
 
 
@@ -24,7 +25,7 @@ from shared.utils import resolve_overlapping_spans, spans_overlap
 # ---------------------------------------------------------------------------
 
 def _make_pipeline(domain: str = "programming", lang: str = "hi") -> InglishtranslationPipeline:
-    config = TranslationConfig(domain=domain, target_language=lang, llm_provider="none")
+    config = TranslationConfig(domain=domain, target_language=lang, rules_only=True)
     return InglishtranslationPipeline(config)
 
 
@@ -37,14 +38,13 @@ class TestTranslationConfig:
         config = TranslationConfig()
         assert config.domain == "programming"
         assert config.target_language == "hi"
-        assert config.llm_provider == "lmstudio"
-        assert config.temperature == 0.3
+        assert config.llm is None and not config.rules_only
 
     def test_custom_values(self):
-        config = TranslationConfig(domain="physics", target_language="mr", llm_provider="groq")
+        config = TranslationConfig(domain="physics", target_language="mr", rules_only=True)
         assert config.domain == "physics"
         assert config.target_language == "mr"
-        assert config.llm_provider == "groq"
+        assert config.rules_only
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +107,7 @@ class TestTermExtractor:
 # ---------------------------------------------------------------------------
 
 class TestPipelineTierOne:
-    """Tests that exercise only Tier 1 (term extraction). No API key required."""
+    """Tests that exercise only Tier 1 (term extraction). No model required."""
 
     def setup_method(self):
         self.pipeline = _make_pipeline()
@@ -141,11 +141,25 @@ class TestPipelineTierOne:
         assert len(results) == len(texts)
 
     def test_translate_does_not_call_llm_in_baseline_mode(self):
-        """pipeline.translate() must not hit the LLM when llm_provider='none'."""
+        """pipeline.translate() must not hit the LLM when rules_only is set."""
         result = self.pipeline.translate("The for loop iterates over the array.")
         assert "[for loop]" in result["hinglish_roman"]
         assert "[array]" in result["hinglish_roman"]
         assert result["hinglish_roman"] == result["intermediate_bracketed"]
+
+    def test_translate_with_a_scripted_model(self):
+        reply = '{"roman": "[for loop] chalta hai", "devanagari": "[for loop] x"}'
+        config = TranslationConfig(llm={"kind": "fake", "replies": [reply]})
+        result = InglishtranslationPipeline(config).translate("The for loop runs.")
+        assert result["hinglish_roman"] == "for loop chalta hai"
+
+
+def test_config_file_names_a_local_model(monkeypatch):
+    for name in ("INGLISH_CONFIG", "FRUGALAI_LLM_URL", "FRUGALAI_CHAT_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    s = settings.load_settings()
+    assert s["llm"]["kind"] == "http" and "localhost" in s["llm"]["url"]
+    assert s["audio"]["online_tts"] is False
 
 
 # ---------------------------------------------------------------------------

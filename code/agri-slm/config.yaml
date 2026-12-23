@@ -1,0 +1,7 @@
+# Choices for agri-slm. Change this file, not the code.
+engine: rules                       # rules (no model) | llm (the local model below; rules catch unreadable replies)
+llm:
+  kind: http                        # http: a server on this machine | llama_cpp: a .gguf file in this process | fake
+  model: qwen/qwen3-1.7b
+  url: http://localhost:1234/v1     # http only
+  gguf: ""                          # llama_cpp only

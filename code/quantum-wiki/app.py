@@ -5,8 +5,7 @@
 LM Studio must serve Qwen3 1.7B and nomic-embed-text, and parsed/ must hold the parsed syllabus (README.md, "Run it").
 Each question goes to the model twice: alone, and with the matching parts of the 39-page syllabus PDF. The page
 refuses every connection that is not to this machine. This page only draws: every answer comes from
-qwiki.core.QuantumWiki, and the models and retrieval settings come from config.yaml. Moved here from the talk's
-earlier demo folder on 2026-11-15; the Flet page is app_flet.py.
+qwiki.core.QuantumWiki, and the models and retrieval settings come from config.yaml.
 """
 
 import html

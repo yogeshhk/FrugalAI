@@ -71,16 +71,9 @@ nomic-embed-text. Two tabs: "Helpline" (the `wfagent` workflow on sample data, e
 "Already covered?" (`faqintake` with drafting off). The page uses the QCNP folder next to this repo when it exists,
 else `sample_faqs/`. `make_graph_figures.py` draws the workflow pictures used in the talk.
 
-Run the Flet page instead: `conda run -n genai python app_flet.py` from `code/workflow-agent/`. It shows the same two
-tabs, built with Flet (a desktop window today, the start of an Android app). One-time note: Flet's desktop window
-program is already cached in `~/.flet`, so nothing is downloaded; the offline guard stays on.
-Flet live check with LM Studio, 2026-11-22: page built, status line showed both models ready, one Helpline case (wheat price) ran through the page in 6.0 s with 2 model calls, no traceback; FAQ tab not exercised.
-Flet click-through by the author, 2026-11-30, LM Studio serving Qwen3 1.7B and nomic-embed-text: both tabs, including
-"Already covered?", worked as expected; no traceback in the console.
-
 ### Layout and choices
 
-Both pages only draw. The work is done by two classes with no UI code in them; choices live in `config.yaml`.
+The page only draws. The work is done by two classes with no UI code in them; choices live in `config.yaml`.
 
 | File | What it is |
 |------|------------|
@@ -89,8 +82,8 @@ Both pages only draw. The work is done by two classes with no UI code in them; c
 | `faqintake/core.py` | `FaqIntake`: `load()`, `run(text)`, `save(result)`, `lint_all()`, `status()`, `describe()` |
 | `wfagent/llm.py`, `faqintake/llm.py`, `faqintake/embed.py` | Thin bindings of `frugalai_common.chat.make_chat` and the embedding cache to the config |
 | `wfagent/graph.py`, `faqintake/graph.py` | The two LangGraph workflows (plain code and model steps) |
-| `app.py`, `app_flet.py` | The Streamlit page (kept, used by the recorder and the talk deck) and the Flet page |
-| `tests/test_core.py` | The cores, the config and the Flet page, with fakes |
+| `app.py` | The Streamlit page (also used by the recorder) |
+| `tests/test_wfagent_core.py` | The cores and the config, with fakes |
 
 Run the model in the process instead of through LM Studio: set `llm.kind: llama_cpp` and `llm.gguf` to a `.gguf` file.
 The embedding model still needs a server (`embedding.kind: http`); `embedding.kind: fake` uses hashed words for an
@@ -208,11 +201,10 @@ The 31-case model evaluation (`eval/cases.json`, `python -m wfagent eval`), run 
 The code check is what holds invented numbers at zero; the plain prompt invents a number in about a quarter of the
 cases. The cases were drafted by Claude and not reviewed by the author (see the caveat in the repo `CLAUDE.md`).
 
-## Research and code-review agents (from the former AIOOLL repo)
+## Research and code-review agents
 
-`wfagent/agents.py` holds two more graph patterns, ported from AIOOLL's agents module. The model is the `llm` section
-of `config.yaml` through `frugalai_common.chat.make_chat` (LM Studio by default), not Ollama; reply limits are in the
-`agents` section.
+`wfagent/agents.py` holds two more graph patterns. The model is the `llm` section of `config.yaml` through
+`frugalai_common.chat.make_chat` (LM Studio by default); reply limits are in the `agents` section.
 
 - `ResearchAgent`: a linear graph, plan, then research, then synthesize; three model calls. It has no retrieval, so
   its "facts" are what the model remembers and must be checked.
@@ -239,35 +231,6 @@ the model's memory and was not fact-checked); `review wfagent/agents.py` returne
   repository's rule files and loads the author's counter instead of copying them, so the two sources of rules cannot drift.
 
 ## Set up and extend
-Environment: `environment.yml` here (conda, `frugalai-workflow-agent`; without conda, `requirements.txt`). Ideas for forks: see "Ideas to extend" below.
+Environment: `environment.yml` here (conda, `frugalai-workflow-agent`; without conda, `requirements.txt`).
 
-## Ideas to extend
-
-Ideas for anyone who forks this repo. Pick one, open an issue so two people do not do the same, and send a pull
-request. Rules for every idea: plain code does the counting, searching, routing and checking; the model writes
-language only. Never invent a number. See `../../CONTRIBUTING.md`.
-
-Size: small is an evening, medium is a weekend, large is a few weekends.
-
-### Use `faqintake` on your own notes (small)
-- Point `FAQINTAKE_QCNP` at a folder with `faqs/`, run `intake` and `lint`, and report which house rules need to be made configurable.
-- Without your own notes the repo uses five sample FAQs.
-
-### Make the house rules a config file (medium)
-- The linter encodes the author's FAQ rules in code. Move them to a YAML file so another team can describe its own entry format without editing Python.
-- Done when: the sample folder and a second format both lint, with tests.
-
-### Run the `wfagent` model evaluation (small)
-- The 31-case evaluation of the farmer-helpline router was never run. Run it with a small model, commit the CSV and say which model and quantisation.
-
-### A new workflow in the same pattern (medium)
-- Build a third small graph (triage a support email, an expense claim check). Keep the checks and routing in code, a retry loop of at most two repairs, and a report file that says what the model did and what code did.
-
-### Compare orchestration styles (medium)
-- The same task as a plain script, as a LangGraph graph and as a single big prompt. Report calls, tokens and time on the same cases. This is the token-frugality question in `../../docs/token_frugality.md`.
-
-### A human approval step in the UI (small)
-- Today the author moves drafts by hand. Add a confirm or reject step that writes the draft to `faqs/` only after confirmation.
-
-### Hindi or Marathi entries (medium)
-- Run the draft step on Hindi or Marathi input and check that the dash removal and linter still hold.
+Ideas to build next: [docs/ideas.md](../../docs/ideas.md).

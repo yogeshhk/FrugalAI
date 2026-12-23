@@ -9,93 +9,55 @@ Want your own effort here? See [How to add an entry](#how-to-add-an-entry).
 
 ## Contents
 
-- [Old laptop or desktop, CPU only](#old-laptop-or-desktop-cpu-only)
-- [Raspberry Pi and other single-board computers](#raspberry-pi-and-other-single-board-computers)
-- [Phones](#phones)
-- [Microcontrollers and TinyML](#microcontrollers-and-tinyml)
-- [Browser and no-install](#browser-and-no-install)
+- [Tuning](#tuning)
+- [Retrieval and serving](#retrieval-and-serving)
 - [Small models](#small-models)
-- [Runtimes and tools](#runtimes-and-tools)
-- [Applications by sector](#applications-by-sector)
-- [Benchmarks and measurements](#benchmarks-and-measurements)
-- [Learning resources](#learning-resources)
+- [Devices](#devices)
 - [What gets in](#what-gets-in)
 - [How to add an entry](#how-to-add-an-entry)
 - [Related lists](#related-lists)
 
+No entries yet for open data, Raspberry Pi, phones, applications by sector (health, agriculture, education),
+benchmarks or learning resources. Be the first: see [How to add an entry](#how-to-add-an-entry).
+
 <!-- entries:start -->
 
-## Old laptop or desktop, CPU only
+## Tuning
 
-An ordinary PC with 8 to 16 GB of RAM and no discrete GPU. Integrated graphics are fine.
+Adapt a small model to one job or language without a GPU bill.
+
+- [FrugalAI CPU fine-tuning study](../code/finetune-slm/) - LoRA on a laptop CPU for a narrow intent router and a Marathi question-answering study, each compared with prompting or retrieval.
+  Hardware: a 10-core, 16 GB Windows PC, CPU only. Model: SmolLM2 135M Instruct (Apache-2.0) and Gemma 3 1B (Gemma terms of use). Licence: MIT. Measured: yes, one seed on one machine; results in the project README. Verified: 2026-12-23.
+- [PEFT](https://github.com/huggingface/peft) - Hugging Face library for LoRA and related methods that train only a small set of extra parameters.
+  Hardware: the page examples assume a GPU and do not mention CPU training; in this repo LoRA training ran on CPU on a 10-core, 16 GB Windows PC (see the CPU fine-tuning study). Model: any supported Transformers model (licence depends on the model). Licence: Apache-2.0. Measured: not measured here as a tool. Verified: 2026-12-23.
+
+## Retrieval and serving
+
+Answer from your own documents, and run models on an ordinary PC with no discrete GPU.
 
 - [FrugalAI offline wiki Q&A](../code/wiki-rag/) - Ask questions of a folder of markdown notes: BM25 retrieval in pure Python, optional embeddings, and a small local model that answers only from the retrieved notes.
   Hardware: a 10-core, 16 GB Windows PC with GPU offload turned off in LM Studio; the old Dell and a Raspberry Pi are not measured yet. Model: Qwen3 1.7B Q4_K_M (Apache-2.0) and Gemma 2 2B Q5_K_M (Gemma terms of use), served by LM Studio (free); the Ollama path is untested. Licence: MIT. Measured: yes, CPU-only decode medians (n=15, one model loaded at a time) of 20.3 tokens/s for Qwen3 1.7B (thinking mode on) and 10.9 for Gemma 2 2B, from the shared benchmark command, not from this recipe itself. Verified: 2026-11-11.
-
-## Raspberry Pi and other single-board computers
-
-Raspberry Pi 4 or 5 class boards and similar. An AI accelerator add-on is acceptable only if the entry
-names it and also reports the CPU-only result where there is one.
-
-No entries yet. Be the first: see [How to add an entry](#how-to-add-an-entry).
-
-## Phones
-
-On-device inference on a phone, with no cloud call. Android first; iOS entries are welcome if the stack is
-open source.
-
-No entries yet. Be the first: see [How to add an entry](#how-to-add-an-entry).
-
-## Microcontrollers and TinyML
-
-Arduino, ESP32 and similar. Language models do not fit in kilobytes of RAM, so entries here are
-keyword spotting, sensor classification, small vision and similar models.
-
-- [TensorFlow Lite for Microcontrollers (tflite-micro)](https://github.com/tensorflow/tflite-micro) - Runs deep learning models on bare-metal systems, DSPs and microcontrollers with limited memory, with community ports for Arduino and ESP32.
-  Hardware: Arm Cortex-M, Xtensa, RISC-V and others; the page gives memory use as tens to hundreds of kilobytes and lists no specific board. Model: none bundled on the page; bring your own TensorFlow Lite model (licence depends on the model). Licence: Apache-2.0. Measured: not measured here. Verified: 2026-10-26.
-
-## Browser and no-install
-
-Runs in a web browser on the CPU (for example WebAssembly), with no server and nothing to install.
-
-- [wllama](https://github.com/ngxson/wllama) - WebAssembly binding for llama.cpp that runs GGUF language models inside the browser with no backend and no GPU needed, with a live demo.
-  Hardware: any browser with WebAssembly SIMD, CPU only; a single model file is limited to 2 GB, larger ones must be split. Model: any GGUF model (licence depends on the model). Licence: MIT. Measured: not measured here. Verified: 2026-10-26.
-
-## Small models
-
-Open-weight models small enough for the platforms above, with the licence and the smallest hardware they
-were run on. Indian-language models are especially welcome.
-
-- [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) - A 1.7B-parameter open-weight chat model with a switchable thinking mode and a stated 100+ languages and dialects (Hindi and Marathi are not named on the card).
-  Hardware: the model card names none; in this repo it ran as Qwen3 1.7B Q4_K_M on a 10-core, 16 GB Windows PC (see the FrugalAI offline wiki Q&A entry). Model: Qwen3-1.7B (Apache-2.0), ungated download. Licence: Apache-2.0. Measured: not on the card; this repo measured it (see the wiki Q&A entry). Verified: 2026-10-26.
-
-## Runtimes and tools
-
-Inference engines, quantisation tools, converters and harnesses that work on the platforms above.
-
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) - C/C++ inference for language models with no dependencies, running on plain CPUs and using 1.5-bit to 8-bit quantisation to cut memory use.
   Hardware: x86 CPUs (AVX, AVX2, AVX512) and Arm CPUs (NEON), with optional GPU backends that are not needed; the page does not mention Raspberry Pi. Model: any GGUF model (licence depends on the model). Licence: MIT. Measured: not measured here; see the FrugalAI wiki Q&A entry for a run that uses it. Verified: 2026-10-26.
 
-## Applications by sector
+## Small models
 
-Health, agriculture, education, language preservation and others. Health entries must state that they are
-decision support and not a diagnosis tool (see [docs/safety.md](safety.md)).
+Open-weight models small enough for these devices. Indian-language models are especially welcome.
 
-No entries yet. Be the first: see [How to add an entry](#how-to-add-an-entry).
+- [Dhir-2B GGUF](https://huggingface.co/zenteiq-ai/Dhir-2B-GGUF) - A 2B-parameter Indian-language and English model from ZenteiQ, quantised to 1.3 GB (Q4_K_M) or 2.2 GB (Q8_0); it needs the card's llama.cpp branch until support is merged upstream.
+  Hardware: Intel Core i7-1255U, 15.7 GB RAM, CPU only, with llama-server (see code/dhir-server in this repo). Model: Dhir-2B (Apache-2.0). Licence: Apache-2.0. Measured: yes, median 21.38 tokens/s (Q4_K_M) and 16.12 (Q8_0), n=3, 2026-11-14. Verified: 2026-12-23.
+- [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) - A 1.7B-parameter open-weight chat model with a switchable thinking mode and a stated 100+ languages and dialects (Hindi and Marathi are not named on the card).
+  Hardware: the model card names none; in this repo it ran as Qwen3 1.7B Q4_K_M on a 10-core, 16 GB Windows PC (see the FrugalAI offline wiki Q&A entry). Model: Qwen3-1.7B (Apache-2.0), ungated download. Licence: Apache-2.0. Measured: not on the card; this repo measured it (see the wiki Q&A entry). Verified: 2026-10-26.
 
-## Benchmarks and measurements
+## Devices
 
-Reproducible measurements on low-resource hardware: tokens per second, memory, energy per task, and
-quality on a stated evaluation set.
+Microcontrollers, browsers, single-board computers and phones. Language models do not fit in kilobytes of RAM, so
+microcontroller entries are keyword spotting, sensor classification, small vision and the like.
 
-No entries yet. Be the first: see [How to add an entry](#how-to-add-an-entry).
-
-## Learning resources
-
-Courses, books and talks that teach how to run AI cheaply. The resource must be free to read, and the
-entry says what the learner builds.
-
-No entries yet. Be the first: see [How to add an entry](#how-to-add-an-entry).
+- [TensorFlow Lite for Microcontrollers (tflite-micro)](https://github.com/tensorflow/tflite-micro) - Runs deep learning models on bare-metal systems, DSPs and microcontrollers with limited memory, with community ports for Arduino and ESP32.
+  Hardware: Arm Cortex-M, Xtensa, RISC-V and others; the page gives memory use as tens to hundreds of kilobytes and lists no specific board. Model: none bundled on the page; bring your own TensorFlow Lite model (licence depends on the model). Licence: Apache-2.0. Measured: not measured here. Verified: 2026-10-26.
+- [wllama](https://github.com/ngxson/wllama) - WebAssembly binding for llama.cpp that runs GGUF language models inside the browser with no backend and no GPU needed, with a live demo.
+  Hardware: any browser with WebAssembly SIMD, CPU only; a single model file is limited to 2 GB, larger ones must be split. Model: any GGUF model (licence depends on the model). Licence: MIT. Measured: not measured here. Verified: 2026-10-26.
 
 <!-- entries:end -->
 
@@ -109,8 +71,9 @@ An entry is listed when all of these are true:
    stated. Custom terms of use (for example Gemma's) are fine, as long as the entry says so.
 3. **No per-token charges.** No paid API key, no cloud call needed at run time. Offline-capable is
    preferred.
-4. **The right hardware.** For the laptop section: an ordinary PC with 8 to 16 GB of RAM and no discrete GPU
-   needed. Other sections: the platform named in the section heading.
+4. **The right hardware.** For anything that runs on a PC: 8 to 16 GB of RAM and no discrete GPU needed. For a device
+   entry: the board, phone, microcontroller or browser it names. An AI accelerator add-on is acceptable only if the entry
+   names it and also reports the CPU-only result where there is one.
 5. **It says what it was run on.** Hardware, RAM, runtime and, if measured, the number and how it was
    measured. Without a number, say "not measured".
 6. **Something to run.** A working repository, demo or notebook. A paper or a blog post alone is not an
@@ -118,6 +81,8 @@ An entry is listed when all of these are true:
 
 An entry is not listed when it needs a discrete GPU, a paid API or a model whose weights cannot be
 downloaded, when it is marketing, or when the claim cannot be checked.
+
+Health entries must say that they are decision support and not a diagnosis tool ([docs/safety.md](safety.md)).
 
 Entries are checked by hand when added and re-checked when their "Verified" date is old. A broken link or a
 changed licence removes an entry until fixed.

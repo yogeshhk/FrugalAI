@@ -49,7 +49,7 @@ python -m frugalai_common.leaderboard --device main-pc-cpu  # one device only
 One line per device, backend, model and quantisation, fastest median decode speed first, with median total and
 first-token time, peak RAM, the number of generations and the timing source. Rows from different devices or backends
 are never merged. A missing figure prints as `-`, never as zero. It only reads CSVs that `frugalai_common.bench` wrote;
-it measures nothing itself. Idea adapted from the `ModelBenchmarker.leaderboard` of the former AIOOLL repo (merged here).
+it measures nothing itself.
 
 ## Shared chat helpers
 
@@ -78,7 +78,5 @@ change has been made for this.
 - Reasoning models (for example Qwen3 with thinking on) stream their thinking separately; it counts as
   generated tokens but is not in `text`. Say whether thinking was on when you record a result.
 - `max_tokens` is capped at 128 by default so runs stay short on slow devices.
-- Prompt-loop idea adapted from the `ModelBenchmarker` of the former AIOOLL repo (MIT, merged into this
-  repo; its leaderboard is now [frugalai_common/leaderboard.py](frugalai_common/leaderboard.py)). Changes: decode speed no longer includes model
-  load and prompt processing, warm-up is discarded, repeats and medians are used, and peak RAM is
-  recorded.
+- Decode speed excludes model load and prompt processing; the warm-up run is discarded, repeats and medians are used,
+  and peak RAM is recorded.

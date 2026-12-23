@@ -1,6 +1,6 @@
 """Unit tests for the PodGen podcast generation module.
 
-No API keys or audio hardware required, all external calls are mocked.
+No model server or audio hardware required, all external calls are mocked.
 
 Run from src/:
     pytest podgen/test_podgen.py -v
@@ -24,6 +24,7 @@ from podgen.script_generator import (
 )
 from podgen.audio_generator import AudioGenerator, _DEFAULT_VOICES
 from shared.utils import load_slangs
+from frugalai_common.llm import ScriptedChat
 
 
 # ===========================================================================
@@ -88,13 +89,12 @@ class TestDocumentLoaderDOCX:
 # ===========================================================================
 
 class TestPodcastScriptGenerator:
-    """Tests use provider='none' pattern, mock the LLM adapter directly."""
+    """The generator is built without a model; generate() gets a scripted one."""
 
     def _make_gen(self, num_turns: int = 4) -> PodcastScriptGenerator:
         config = PodcastConfig(
             domain="programming",
             target_language="hi",
-            llm_provider="gemini",
             num_turns=num_turns,
         )
         gen = PodcastScriptGenerator.__new__(PodcastScriptGenerator)
@@ -155,11 +155,10 @@ class TestPodcastScriptGenerator:
         assert "array" in result[0]["text"]
 
     def test_generate_calls_llm_and_returns_list(self):
-        """Integration: mock the LLM adapter and verify generate() returns a list."""
+        """Integration: script the model and verify generate() returns a list."""
         gen = self._make_gen(num_turns=4)
         mock_response = '[{"speaker": "Bubly", "text": "Arey!"}, {"speaker": "Bunty", "text": "Haan!"}]'
-        gen._adapter = MagicMock()
-        gen._adapter.generate.return_value = mock_response
+        gen._chat = ScriptedChat([mock_response])
 
         result = gen.generate("The for loop iterates over the array.")
         assert isinstance(result, list)

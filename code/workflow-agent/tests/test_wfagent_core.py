@@ -1,4 +1,4 @@
-"""The core classes (Helpline, FaqIntake), the config file and the Flet page. Offline: fakes only, no server, no model."""
+"""The core classes (Helpline, FaqIntake) and the config file. Offline: fakes only, no server, no model."""
 
 import importlib.util
 from pathlib import Path
@@ -139,40 +139,3 @@ def test_faq_status_follows_the_embedding_kind():
     assert FaqIntake(draft=False, settings=s).status().ready
     s["embedding"].update(kind="http", url="http://127.0.0.1:9/v1")
     assert not FaqIntake(draft=False, settings=s).status().ready
-
-
-# ------------------------------------------------------------------ the Flet page builds against the cores
-class _Page:
-    """The few things the view asks of a Flet page; slow calls run at once."""
-
-    def __init__(self):
-        self.added = []
-
-    def add(self, *controls):
-        self.added += controls
-
-    def update(self):
-        pass
-
-    def run_thread(self, fn):
-        fn()
-
-
-def test_flet_page_draws_both_tabs_from_the_cores(monkeypatch):
-    pytest.importorskip("flet")
-    from frugalai_common import demo
-
-    spec = importlib.util.spec_from_file_location("wf_app_flet", ROOT / "app_flet.py")
-    mod = importlib.util.module_from_spec(spec)
-    try:
-        spec.loader.exec_module(mod)
-    finally:
-        demo.uninstall_guard()                 # importing the page turns the offline guard on for the process
-    monkeypatch.setattr(mod, "machine", lambda: {})
-    page = _Page()
-    view = mod.WorkflowView(page, Helpline(llm=FakeLLM("good")), _fi(False))
-    assert len(page.added) == 6
-    view.ask(PRICE)
-    assert len(view.help_out.controls) > 5
-    view.check("Do I need a graphics card to run a language model?")
-    assert any("Closest FAQ entry" in getattr(c, "value", "") for c in view.faq_out.controls)

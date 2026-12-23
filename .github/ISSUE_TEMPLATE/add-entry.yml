@@ -27,16 +27,11 @@ body:
     attributes:
       label: Platform (the section it belongs in)
       options:
-        - Old laptop or desktop, CPU only
-        - Raspberry Pi and other single-board computers
-        - Phones
-        - Microcontrollers and TinyML
-        - Browser and no-install
+        - Tuning
+        - Retrieval and serving
         - Small models
-        - Runtimes and tools
-        - Applications by sector
-        - Benchmarks and measurements
-        - Learning resources
+        - Devices
+        - Other (data, sector application, benchmark, learning resource)
     validations:
       required: true
   - type: textarea
@@ -82,7 +77,7 @@ body:
           required: true
         - label: It needs no paid API key and no cloud call at run time.
           required: true
-        - label: For laptop entries, it runs on a CPU without a discrete GPU.
+        - label: For PC entries, it runs on a CPU without a discrete GPU.
           required: true
         - label: Someone else can run it from the link.
           required: true

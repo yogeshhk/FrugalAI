@@ -10,7 +10,6 @@ Rendered by src/app.py as a Streamlit page. Provides:
 
 import asyncio
 import sys
-import os
 import tempfile
 from pathlib import Path
 
@@ -19,21 +18,14 @@ import streamlit as st
 # Ensure src/ is importable when run from anywhere
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from shared import config  # noqa: E402
+
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
 
 LANGUAGE_MAP = {"Hindi": "hi", "Marathi": "mr"}
 DOMAIN_ICONS = {"programming": "💻", "physics": "⚛️", "finance": "📈"}
-PROVIDERS = {   # the first entry is the default choice: local, no API key
-    "lmstudio":  ("LM Studio",      "qwen/qwen3-1.7b",           "(none)"),
-    "ollama":    ("Ollama (local)", "llama3.1",                  "(none)"),
-    "gemini":    ("Google Gemini",  "gemini-2.0-flash",          "GEMINI_API_KEY"),
-    "groq":      ("Groq",           "openai/gpt-oss-20b",        "GROQ_API_KEY"),
-    "openai":    ("OpenAI",         "gpt-4o-mini",               "OPENAI_API_KEY"),
-    "anthropic": ("Anthropic",      "claude-3-5-haiku-20241022", "ANTHROPIC_API_KEY"),
-}
-
 BUNTY_COLOR = "#1565C0"   # deep blue
 BUBLY_COLOR = "#AD1457"   # deep pink
 
@@ -102,25 +94,8 @@ def render_sidebar_controls():
                           index=0, label_visibility="collapsed", key="pod_lang")
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<p class="section-label">LLM Provider</p>', unsafe_allow_html=True)
-    provider_key = st.selectbox(
-        "pod_provider", options=list(PROVIDERS), index=0,
-        label_visibility="collapsed",
-        format_func=lambda k: PROVIDERS[k][0],
-        key="pod_provider",
-    )
-    _, default_model, env_hint = PROVIDERS[provider_key]
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<p class="section-label">Model</p>', unsafe_allow_html=True)
-    llm_model = st.text_input("pod_model", value=default_model,
-                               label_visibility="collapsed", key="pod_model")
-
-    if env_hint != "(none)":
-        key_set = bool(os.environ.get(env_hint))
-        cls = "step-ok" if key_set else "step-err"
-        txt = f"✓ {env_hint} set" if key_set else f"✗ {env_hint} missing"
-        st.markdown(f'<div class="step-badge {cls}">{txt}</div>', unsafe_allow_html=True)
+    llm = config.load_settings()["llm"]
+    st.caption(f"Model: {llm['model'] or llm['gguf']} ({llm['kind']}), set in config.yaml")
 
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<p class="section-label">Podcast Turns</p>', unsafe_allow_html=True)
@@ -131,8 +106,6 @@ def render_sidebar_controls():
         "domain": domain,
         "target_language": LANGUAGE_MAP[lang_label],
         "lang_label": lang_label,
-        "llm_provider": provider_key,
-        "llm_model": llm_model,
         "num_turns": num_turns,
     }
 
@@ -260,8 +233,6 @@ def _run_pipeline(raw_text: str, uploaded_file, cfg: dict):
         doc_cfg = TranslationConfig(
             domain=cfg["domain"],
             target_language=cfg["target_language"],
-            llm_provider=cfg["llm_provider"],
-            llm_model=cfg["llm_model"] or None,
         )
         doc_pipeline = InglishtranslationPipeline(doc_cfg)
 
@@ -281,8 +252,6 @@ def _run_pipeline(raw_text: str, uploaded_file, cfg: dict):
         pod_cfg = PodcastConfig(
             domain=cfg["domain"],
             target_language=cfg["target_language"],
-            llm_provider=cfg["llm_provider"],
-            llm_model=cfg["llm_model"] or None,
             num_turns=cfg["num_turns"],
         )
         gen = PodcastScriptGenerator(pod_cfg)
@@ -290,8 +259,12 @@ def _run_pipeline(raw_text: str, uploaded_file, cfg: dict):
         st.session_state.pod_script = script
         status.update(label=f"Step 3/4, Script ready ({len(script)} turns)", state="complete")
 
-    # Step 4: Synthesise audio
-    with st.status("Step 4/4, Synthesising audio with edge-tts…", expanded=False) as status:
+    # Step 4: Synthesise audio (online, so only when config.yaml allows it)
+    if not config.load_settings()["audio"]["online_tts"]:
+        st.info("Audio is off: edge-tts is an online service. To use it, set audio.online_tts in "
+                "config.yaml and restart the page.")
+        return
+    with st.status("Step 4/4, Synthesising audio with edge-tts (online)…", expanded=False) as status:
         audio_gen = AudioGenerator(target_language=cfg["target_language"])
         tmp_path = tempfile.mktemp(suffix=".mp3")
         asyncio.run(audio_gen.generate(script, output_path=tmp_path))

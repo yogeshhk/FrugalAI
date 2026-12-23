@@ -5,7 +5,6 @@ Rendered by src/app.py. Provides text input, translation controls,
 and output display (intermediate bracketed, Roman, Devanagari).
 """
 
-import os
 import sys
 from pathlib import Path
 
@@ -13,21 +12,14 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from shared import config  # noqa: E402
+
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
 
 LANGUAGE_MAP  = {"Hindi": "hi", "Marathi": "mr"}
 DOMAIN_ICONS  = {"programming": "💻", "physics": "⚛️", "finance": "📈"}
-PROVIDERS = {   # the first entry is the default choice: local, no API key
-    "lmstudio":  ("LM Studio",      "qwen/qwen3-1.7b",           "(none)"),
-    "ollama":    ("Ollama (local)", "llama3.1",                  "(none)"),
-    "gemini":    ("Google Gemini",  "gemini-2.0-flash",          "GEMINI_API_KEY"),
-    "groq":      ("Groq",           "openai/gpt-oss-20b",        "GROQ_API_KEY"),
-    "openai":    ("OpenAI",         "gpt-4o-mini",               "OPENAI_API_KEY"),
-    "anthropic": ("Anthropic",      "claude-3-5-haiku-20241022", "ANTHROPIC_API_KEY"),
-}
-
 # ---------------------------------------------------------------------------
 # CSS
 # ---------------------------------------------------------------------------
@@ -109,32 +101,13 @@ def render_sidebar_controls():
                           index=0, label_visibility="collapsed", key="doc_lang")
 
     st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<p class="section-label">LLM Provider</p>', unsafe_allow_html=True)
-    provider_key = st.selectbox(
-        "doc_provider", options=list(PROVIDERS), index=0,
-        label_visibility="collapsed",
-        format_func=lambda k: PROVIDERS[k][0],
-        key="doc_provider",
-    )
-    _, default_model, env_hint = PROVIDERS[provider_key]
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown('<p class="section-label">Model</p>', unsafe_allow_html=True)
-    llm_model = st.text_input("doc_model", value=default_model,
-                               label_visibility="collapsed", key="doc_model")
-
-    if env_hint != "(none)":
-        key_set = bool(os.environ.get(env_hint))
-        cls = "success" if key_set else "error"
-        txt = f"✓ {env_hint} set" if key_set else f"✗ {env_hint} missing"
-        st.markdown(f'<div class="status-badge {cls}">{txt}</div>', unsafe_allow_html=True)
+    llm = config.load_settings()["llm"]
+    st.caption(f"Model: {llm['model'] or llm['gguf']} ({llm['kind']}), set in config.yaml")
 
     return {
         "domain": domain,
         "target_language": LANGUAGE_MAP[lang_label],
         "lang_label": lang_label,
-        "llm_provider": provider_key,
-        "llm_model": llm_model,
     }
 
 
@@ -188,13 +161,10 @@ def render(cfg: dict):
             try:
                 from docgen.pipeline import InglishtranslationPipeline, TranslationConfig
 
-                config = TranslationConfig(
+                pipeline = InglishtranslationPipeline(TranslationConfig(
                     domain=cfg["domain"],
                     target_language=cfg["target_language"],
-                    llm_provider=cfg["llm_provider"],
-                    llm_model=cfg["llm_model"] or None,
-                )
-                pipeline = InglishtranslationPipeline(config)
+                ))
                 result   = pipeline.translate(text, verbose=False)
 
                 st.session_state.doc_intermediate      = result.get("intermediate_bracketed", "")

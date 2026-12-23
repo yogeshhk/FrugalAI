@@ -90,7 +90,7 @@ def run_baseline_benchmark(
     config = TranslationConfig(
         domain=domain,
         target_language="hi",
-        llm_provider="none",
+        rules_only=True,
     )
     pipeline = InglishtranslationPipeline(config)
     print(f"Pipeline initialised (domain={domain}, baseline mode)\n")

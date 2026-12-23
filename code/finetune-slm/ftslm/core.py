@@ -1,4 +1,4 @@
-"""IntentRouter: the one class the demo pages use. No UI imports; the Streamlit and Flet pages only call these methods.
+"""IntentRouter: the one class the demo page uses. No UI imports; the page only calls these methods.
 
     router = IntentRouter.from_config()      # reads config.yaml
     router.load()                            # base and fine-tuned model, once (lazy: classify() calls it too)

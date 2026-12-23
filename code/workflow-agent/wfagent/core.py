@@ -1,4 +1,4 @@
-"""Helpline: the one class every page (Streamlit, Flet) and the command line use for the farmer-helpline workflow.
+"""Helpline: the one class the demo page and the command line use for the farmer-helpline workflow.
 No UI code here.
 
     hl = Helpline()                  # the model and folders come from config.yaml

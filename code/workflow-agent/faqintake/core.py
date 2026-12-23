@@ -1,4 +1,4 @@
-"""FaqIntake: the one class every page (Streamlit, Flet) and the command line use for the FAQ concept intake.
+"""FaqIntake: the one class the demo page and the command line use for the FAQ concept intake.
 No UI code here.
 
     fi = FaqIntake(draft=False)      # the FAQ folder and the models come from config.yaml; draft=False: no model writes

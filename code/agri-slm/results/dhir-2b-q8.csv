@@ -1,0 +1,3 @@
+system,split,rows,topic,crop,urgent,asks_dose,all_fields,dose_questions,dose_missed,fallbacks,seconds_per_row
+dhir-2b-q8,test_iid,92,0.859,0.728,0.272,0.25,0.043,16,0,0,4.599
+dhir-2b-q8,test_ood,62,0.919,0.71,0.242,0.371,0.081,16,0,0,11.906

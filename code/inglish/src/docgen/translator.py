@@ -1,7 +1,7 @@
 """
 Translation module, translates bracketed English text to Indian languages.
 
-Uses LLMAdapter so any supported LLM provider can be used transparently.
+The model is a local one, chosen in config.yaml (see shared/config.py).
 The translator receives text with [bracketed technical terms] and must keep
 those brackets (and their content) unchanged in its output.
 """
@@ -12,7 +12,7 @@ import logging
 from typing import Dict, Optional
 from abc import ABC, abstractmethod
 
-from shared.llm_adapter import LLMAdapter
+from shared import config
 from shared.utils import remove_brackets, extract_bracketed_terms
 
 logger = logging.getLogger(__name__)
@@ -52,30 +52,16 @@ class LLMTranslator(BaseTranslator):
 
     Translates only non-bracketed text while preserving [bracketed terms].
     Returns both Roman (Hinglish) and Devanagari outputs.
-
-    Provider-agnostic: uses LLMAdapter so provider is configured externally.
     """
 
     # Human-readable names for prompt construction
     _LANG_NAMES   = {"hi": "Hindi",   "mr": "Marathi"}
     _LANG_SCRIPTS = {"hi": "Devanagari", "mr": "Devanagari"}
 
-    def __init__(
-        self,
-        target_language: str = "hi",
-        llm_provider: str = "lmstudio",
-        llm_model: Optional[str] = None,
-        temperature: float = 0.3,
-    ):
+    def __init__(self, target_language: str = "hi", chat=None):
         super().__init__(target_language)
-        adapter_config: Dict = {
-            "provider":    llm_provider,
-            "temperature": temperature,
-            "max_tokens":  4096,
-        }
-        if llm_model:
-            adapter_config["model"] = llm_model
-        self._adapter = LLMAdapter(adapter_config)
+        self.chat = chat or config.make_llm()
+        self.max_tokens = config.load_settings()["llm"]["max_tokens"]
 
     # ------------------------------------------------------------------
     # Public interface
@@ -89,7 +75,7 @@ class LLMTranslator(BaseTranslator):
         Wrap in try/except at the pipeline level if you want a graceful fallback.
         """
         prompt = self._build_prompt(text)
-        raw = self._adapter.generate(prompt)
+        raw = self.chat.chat("", prompt, max_tokens=self.max_tokens)
         return self._parse_response(raw, fallback=text)
 
     # ------------------------------------------------------------------

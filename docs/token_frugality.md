@@ -5,9 +5,7 @@ reads and writes; fewer tokens per task means less compute per task, but how muc
 measured, not assumed.
 
 Status of this page: a design checklist plus a measurement plan. This repo has measured no energy figure
-yet. The only numbers stated here are ones a cited source states, with their scope. Ideas taken from a
-video talk (speaker and channel unknown) are written as "the claim that ..." and are not evidence. The
-claims that could not be verified are listed in [landscape.md](landscape.md#not-confirmed-do-not-state-as-fact).
+yet. The only numbers stated here are ones a cited source states, with their scope.
 
 ## What a token costs
 
@@ -26,14 +24,12 @@ A token costs three things, and each can be measured separately:
   ([S10](sources.md#s10)). These are cloud-scale figures and say nothing about a Raspberry Pi or an old
   laptop.
 
-Whether energy scales "almost linearly" with tokens, as a video talk claims, has not been checked here, and nothing
-in this repo covers a CPU, a Raspberry Pi or an old laptop. Testing it on a local device is a good first experiment
-for this repo: run the same model with different output lengths and read the power meter.
+How energy grows with output length on a CPU, a Raspberry Pi or an old laptop has not been checked here. A good first
+experiment: run the same model with different output lengths and read the power meter.
 
 ## Design practices
 
-Each item is a practice to try and measure, not a proven saving. None of the percentage savings claimed in
-the video talk are repeated here.
+Each item is a practice to try and measure, not a proven saving.
 
 1. Lean context window. Send only what the step needs. Do not re-send the whole history each turn; keep a
    short running summary or retrieve only the relevant past items (localised retrieval, as in the
@@ -41,7 +37,7 @@ the video talk are repeated here.
 2. Structured key-value prompts. Write system instructions as compact YAML or JSON-like fields instead of
    conversational prose. Idea: fewer prompt tokens and more predictable output. To test: count
    `prompt_tokens` for prose and structured versions of the same instruction and compare answer quality on
-   the recipe's evaluation set. The video talk's "roughly 60 to 120 tokens" figure is not verified.
+   the recipe's evaluation set.
 3. Constrained decision formats instead of open-ended reasoning. Ask for a label, a field or a short
    structured answer rather than a free-form explanation, where the job allows it. Caution: for reasoning
    models, hidden thinking can use most of the token budget (this repo saw that with Qwen3; see
@@ -88,17 +84,6 @@ method, with CodeCarbon as a cross-check on laptops that expose RAPL. Both are p
 and report a 5.3x gain from 2023 to 2025 ([S11](sources.md#s11)). Their definition of accuracy is specific to
 their study; this repo would define its own per recipe (quality score on the evaluation set per watt or per
 joule).
-
-## A four-phase migration framing (from a video talk)
-
-The video talk framed adoption as four phases: audit, contain, rearchitect, automate. It is the speaker's
-framing, with no source, and is listed here only as a checklist idea that maps to this repo like this:
-1. Audit: log tokens per task and time per task (the harness already does the per-call part).
-2. Contain: set step budgets, output caps and context limits.
-3. Rearchitect: smaller models, structured prompts, retrieval instead of long history.
-4. Automate: a regression check in tests that fails if tokens per task rise. The video talk also mentioned
-   carbon-aware scheduling and energy regression tests in CI; this repo has neither, and offline-first
-   recipes have no grid data to schedule against.
 
 ## What this repo records today and what is missing
 

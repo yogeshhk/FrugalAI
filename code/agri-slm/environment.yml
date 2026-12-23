@@ -1,0 +1,8 @@
+name: frugalai-agri-slm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pyyaml
+  - requests
+  - pytest

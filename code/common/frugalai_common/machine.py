@@ -1,4 +1,4 @@
-"""What this machine is and what it serves, read locally. No UI code here: the Streamlit and Flet pages both use it.
+"""What this machine is and what it serves, read locally. No UI code here.
 
 - machine(): CPU, logical cores, RAM, GPUs with their memory. Read once per process.
 - machine_lines(): the same as short lines for a side panel.

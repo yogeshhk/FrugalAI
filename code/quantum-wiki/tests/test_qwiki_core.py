@@ -96,36 +96,3 @@ def test_ask_agent_needs_no_model_for_a_structured_question():
     out = wiki.ask_agent("Which courses are optional?")
     assert not out.used_llm and llm.calls == 0 and "QT 09" in out.answer
     assert wiki.route("Which courses are optional?").tool != "retrieve"
-
-
-@needs_parsed
-def test_flet_view_builds_against_the_core(monkeypatch):
-    ft = pytest.importorskip("flet")
-    import importlib.util
-
-    from qwiki.llm import FakeChat
-
-    # loaded by path under its own name: every project has an app_flet.py, and one test run imports several
-    spec = importlib.util.spec_from_file_location("qwiki_app_flet", Path(__file__).resolve().parents[1] / "app_flet.py")
-    app_flet = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(app_flet)
-
-    class Page:                                   # just enough of ft.Page to build and draw
-        def __init__(self):
-            self.controls = []
-
-        def add(self, *c):
-            self.controls += c
-
-        def update(self):
-            pass
-
-        def run_thread(self, fn):
-            fn()
-
-    page = Page()
-    wiki = QuantumWiki(llm=FakeChat(reply="ok"), embeddings=HashEmbeddings())
-    view = app_flet.WikiView(page, wiki)
-    assert len(view.buttons) == 5
-    view.ask("Which courses are optional?")
-    assert view.answer is not None and view.error == "" and view.result.controls

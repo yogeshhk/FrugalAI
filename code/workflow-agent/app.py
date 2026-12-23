@@ -2,8 +2,8 @@
 
     streamlit run app.py
 
-This page only draws. The work is done by wfagent.core.Helpline and faqintake.core.FaqIntake, the same classes the Flet
-page (app_flet.py) and the command lines use; the models and folders are chosen in config.yaml. Two tabs, both offline:
+This page only draws. The work is done by wfagent.core.Helpline and faqintake.core.FaqIntake, the same classes the
+command lines use; the models and folders are chosen in config.yaml. Two tabs, both offline:
 - Helpline: a farmer's question goes through a LangGraph workflow. Plain code fills the slots, looks the facts up and
   checks the reply; the small model only classifies and phrases. A reply with a number the tool did not return is
   refused. Sample data only (wfagent/knowledge.py).

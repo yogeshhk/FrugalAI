@@ -3,7 +3,7 @@
     streamlit run app.py
 
 This page only draws. Everything else (which models, filling, follow-ups, checks, saving) is done by
-voiceform.core.VoiceForm, the same class the Flet page (app_flet.py) and the command line use; the choices are in
+voiceform.core.VoiceForm, the same class the command line uses; the choices are in
 config.yaml. Nothing is saved until a person presses Confirm, and then only to local files. The page refuses every
 connection that is not to this machine. Data entry only: no advice, no diagnosis (docs/safety.md).
 """

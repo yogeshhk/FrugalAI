@@ -6,8 +6,7 @@ Usage, from the repo root (PowerShell: `$env:PYTHONPATH = "code/common"` first):
     python -m frugalai_common.leaderboard --device main-pc-cpu  # one device only
 
 Rows from different devices or backends are never merged, so two machines are never averaged into one number.
-Medians, as in bench.summarise. Idea adapted from ModelBenchmarker.leaderboard in the former AIOOLL repo (MIT), now merged
-into FrugalAI.
+Medians, as in bench.summarise.
 """
 
 import argparse

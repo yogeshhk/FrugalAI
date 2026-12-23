@@ -3,7 +3,7 @@
     streamlit run app.py
 
 This page only draws. Everything else (which models, loading, classifying, the saved numbers) is done by
-ftslm.core.IntentRouter, the same class the Flet page (app_flet.py) uses; the choices are in config.yaml.
+ftslm.core.IntentRouter; the choices are in config.yaml.
 SmolLM2 135M runs in this Python process on the CPU, twice for each message: as it was downloaded (with an
 instruction and one example per intent), and with the LoRA adapter trained on this laptop's CPU (adapters/intent,
 3.7 MB). No LM Studio needed. The page refuses every connection that is not to this machine.

@@ -11,8 +11,7 @@ Pipeline:
 Usage:
     from podgen.script_generator import PodcastScriptGenerator, PodcastConfig
 
-    cfg = PodcastConfig(domain="programming", target_language="hi",
-                        llm_provider="gemini", num_turns=10)
+    cfg = PodcastConfig(domain="programming", target_language="hi", num_turns=10)
     gen = PodcastScriptGenerator(cfg)
     script = gen.generate("The for loop iterates over the array...")
     # script → [{"speaker": "Bubly", "text": "..."}, {"speaker": "Bunty", "text": "..."}, ...]
@@ -24,7 +23,7 @@ import logging
 from dataclasses import dataclass
 from typing import Dict, List, Optional
 
-from shared.llm_adapter import LLMAdapter
+from shared import config as settings
 from shared.utils import load_slangs
 
 logger = logging.getLogger(__name__)
@@ -40,10 +39,8 @@ class PodcastConfig:
     """Configuration for podcast script generation."""
     domain:          str           = "programming"
     target_language: str           = "hi"           # "hi" | "mr"
-    llm_provider:    str           = "lmstudio"
-    llm_model:       Optional[str] = None
     num_turns:       int           = 10             # total dialogue turns (even number)
-    temperature:     float         = 0.75           # higher = more creative/playful
+    llm:             Optional[dict] = None          # None: the llm section of config.yaml
 
 
 class PodcastScriptGenerator:
@@ -62,14 +59,7 @@ class PodcastScriptGenerator:
         self._slangs_key = _LANG_TO_SLANGS_KEY.get(config.target_language, "hindi")
         self._skill = load_slangs(self._slangs_key)
 
-        adapter_cfg: Dict = {
-            "provider":    config.llm_provider,
-            "temperature": config.temperature,
-            "max_tokens":  4096,
-        }
-        if config.llm_model:
-            adapter_cfg["model"] = config.llm_model
-        self._adapter = LLMAdapter(adapter_cfg)
+        self._chat = settings.make_llm(config.llm)
 
     # ------------------------------------------------------------------
     # Public interface
@@ -86,7 +76,7 @@ class PodcastScriptGenerator:
             List of {"speaker": "Bunty"|"Bubly", "text": str} dicts.
         """
         prompt = self._build_prompt(hinglish_content)
-        raw = self._adapter.generate(prompt)
+        raw = self._chat.chat("", prompt, max_tokens=settings.load_settings()["llm"]["max_tokens"])
         return self._parse_script(raw)
 
     # ------------------------------------------------------------------

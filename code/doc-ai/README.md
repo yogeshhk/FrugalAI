@@ -60,7 +60,7 @@ Each is a profile in `config.yaml`; the same core runs them all.
   3. Extract fields (a small language model through `frugalai_common.chat.make_chat`, which must quote the text it
      used, as voice-form does; plain code checks formats such as IFSC, PAN, dates and amounts).
   4. Confirm (the page shows each field beside its image crop; the user accepts or edits).
-- Pages: Streamlit `app.py` and Flet `app_flet.py`, as in the other projects.
+- Demo page: Streamlit `app.py`, as in the other projects.
 
 Config sketch (not final):
 

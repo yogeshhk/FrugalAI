@@ -1,6 +1,6 @@
 """Two more graph patterns on a small local model: a linear research pipeline and a review that branches on a code
-check. Ported from the former AIOOLL repo's agents module; the model is now any chat model from
-`frugalai_common.chat.make_chat` (LM Studio by default, a .gguf inside this program, or a fake), not Ollama.
+check. The model is any chat model from `frugalai_common.chat.make_chat` (LM Studio by default, a .gguf inside this
+program, or a fake).
 
     agent = ResearchAgent()                    # the model comes from config.yaml (llm section)
     out = agent.run("quantised language models")

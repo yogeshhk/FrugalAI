@@ -66,9 +66,8 @@ for speaking, not for listening. It is a slot to fill if the weights become avai
 | Path | What |
 |------|------|
 | `config.yaml` | the choices: speech model, route, language model (`http` server, `llama_cpp` GGUF inside the program, or `fake`), sinks, folders. `VOICEFORM_CONFIG` names another file |
-| `voiceform/core.py` | `VoiceForm`, the one class the pages and the command line call: start, read or hear, rows, follow-ups, confirm and save |
-| `app.py`, `app_flet.py` | the two demo pages, Streamlit and Flet; they only draw |
-| `docs/refactor-report.md` | why the code is shaped this way, and what Android and a Raspberry Pi still need |
+| `voiceform/core.py` | `VoiceForm`, the one class the page and the command line call: start, read or hear, rows, follow-ups, confirm and save |
+| `app.py` | the Streamlit demo page; it only draws |
 | `voiceform/config.py` | paths, model ids and hashes; reads `config.yaml` |
 | `voiceform/schema.py` | loads the YAML forms |
 | `voiceform/normalize.py` | Marathi and Hindi number words, digits, BP, phone, dates, yes/no, option synonyms |
@@ -92,14 +91,9 @@ transcript, each field with the words it came from, the follow-up questions and 
 (`sinks.send` checks the same and raises `InvalidRecord` otherwise). The side panel shows the machine (CPU, RAM, GPU), the Wi-Fi state and the
 blocked-connection counter. Speech to text uses IndicConformer on the CPU.
 
-The same page as a Flet window: `conda run -n genai python app_flet.py` from `code/voice-form` (flet 1.1.2 and
-flet-desktop; the first Flet run on a machine downloads Flet's window program once into `~/.flet`). It offers the sample
-recordings, typed input and a Record button (the `flet-audio-recorder` package; the author recorded and filled a form
-with it on 2026-11-22; a second click-through on 2026-11-30 with LM Studio ran the speech step and the page without
-error or crash, "Confirm and save" not exercised that time). Both pages call `voiceform.core.VoiceForm` and draw what it
-returns, so either can be dropped without touching the rest. To run the language model inside the program instead of
-LM Studio, set `llm.kind: llama_cpp` and `llm.gguf` in `config.yaml` (no server needed; this is the route a phone or a
-Raspberry Pi would take). Both pages need `code/common` importable: installed (`-e ../common`) or on `PYTHONPATH`.
+To run the language model inside the program instead of LM Studio, set `llm.kind: llama_cpp` and `llm.gguf` in
+`config.yaml` (no server needed; this is the route a phone or a Raspberry Pi would take). The page needs `code/common`
+importable: installed (`-e ../common`) or on `PYTHONPATH`.
 
 ![The voice-form page after a Marathi sample recording](../../docs/images/frugal_voice_filled.png)
 *Image file: ../../docs/images/frugal_voice_filled.png*
@@ -218,48 +212,13 @@ The Dhir rows above are our own runs on the same lines, tune and held-out, one r
   confirm screen is not optional.
 - The Marathi and Hindi number tables were written from general knowledge; every miss on real speech becomes a test.
 - Health: data entry only, see `docs/safety.md`. Recordings of a real patient must never enter this repo.
-- Known crash, not reproduced: one of two scripted Flet runs died inside llama.cpp (`GGML_ASSERT(i1 >= 0 && i1 < ne1)`) on the first fill with the in-process GGUF route, and it was not seen again in four runs. `LlamaCppChat.chat` now takes a lock (overlapping calls are one possible cause, not confirmed). If it returns, try `n_ctx` 8192.
+- Known crash, not reproduced: one of two scripted page runs died inside llama.cpp (`GGML_ASSERT(i1 >= 0 && i1 < ne1)`) on the first fill with the in-process GGUF route, and it was not seen again in four runs. `LlamaCppChat.chat` now takes a lock (overlapping calls are one possible cause, not confirmed). If it returns, try `n_ctx` 8192.
 - If the Vosk model is ever re-downloaded, the first `python -m voiceform download --only vosk-small-hi` stops and prints the zip's SHA-256; check it, then paste it over `TO_PIN` in `voiceform/config.py`.
 
 ## Tests
 `python -m pytest code/voice-form -q` from the repo root (offline; ffmpeg is needed for the audio round-trip test).
 
 ## Set up and extend
-Environment: `environment.yml` here (conda, `frugalai-voice-form`, CPU torch, includes ffmpeg; without conda, `requirements.txt` and install ffmpeg yourself). Ideas for forks: see "Ideas to extend" below.
+Environment: `environment.yml` here (conda, `frugalai-voice-form`, CPU torch, includes ffmpeg; without conda, `requirements.txt` and install ffmpeg yourself).
 
-## Ideas to extend
-
-Ideas for anyone who forks this repo. Pick one, open an issue so two people do not do the same, and send a pull
-request. Rules for every idea: data entry only, no advice of any kind (`../../docs/safety.md`); all sample data is
-synthetic; nothing leaves the machine. Never invent a number. See `../../CONTRIBUTING.md`.
-
-Size: small is an evening, medium is a weekend, large is a few weekends.
-
-### Real recordings and a real error rate (medium, the most valuable)
-- Extraction is measured on script text only; a three-recording pilot is too small to report. Record the lines in `eval/RECORDING.md` with consent, run the evaluations in the README, and report word error rate and field accuracy per language and per speech model. Keep the audio out of the repo.
-- Done when: a results file and a go or no-go statement for Marathi.
-
-### A new form (small)
-- A form is one YAML file: field types, English, Marathi and Hindi labels, ranges, spoken synonyms. Add a form for your own use (a visit register, a stock count) and test that the follow-up questions look right.
-
-### Another language (medium)
-- Add numerals, dates and option synonyms for Kannada, Tamil, Telugu or Gujarati in `normalize.py`, with tests, and try a speech model that covers it.
-
-### Try other speech models (medium)
-- The ASR layer is swappable. Add Sarvam Saaras if the weights become available, or another Indic model, and compare on the same recordings. Check the licence first and add it to `../../docs/sources.md`.
-
-### Run on a Raspberry Pi or a phone (large)
-- Which speech model and which language model fit in 1 GB or 2 GB RAM? Log load time, time per utterance and peak memory with a device label.
-- Android proof of concept, typed text only (rules route, no speech, no model): use a separate conda env for flet-cli (it upgrades pillow and packaging). The first `flet build apk` downloads Flutter, JDK 17 and the Android SDK itself (size and admin rights unchecked). Adapt first: a packaging file with light dependencies only (the core imports only yaml and numpy at top level), copy `code/common` in (the `-e ../common` path cannot be followed), and make `machine.py` fail quietly without `nvidia-smi`. Speech on a phone needs a model without torch; whether onnxruntime runs on Android is unconfirmed.
-
-### Revisit the model choices once real speech exists (medium)
-- The page uses Dhir 2B for Marathi and Qwen3 1.7B for Hindi ("Dhir 2B as an alternative" above). After the real-recording results, check Gemma 2 2B too: it invents the fewest values but is slow.
-
-### Shrink the language model step (medium)
-- Compare the `rules`, `direct` and `translate` routes with a smaller model, or with no model for the numeric fields. Report accuracy and calls.
-
-### A real sink (small)
-- Today the CRM and API payloads are written down and never sent. Write a sink for your own local database or spreadsheet, still refusing an unconfirmed record.
-
-### Accessibility test (medium)
-- Try it with someone who really fills such forms, with consent, and write down where it breaks. Observations count as results; label them as observations.
+Ideas to build next: [docs/ideas.md](../../docs/ideas.md).

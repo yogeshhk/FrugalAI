@@ -600,6 +600,13 @@ URLs: https://github.com/ggml-org/llama.cpp and https://github.com/stevelaskarid
 MLCommons. URL: https://github.com/mlcommons/tiny/tree/master/benchmark. Read 2026-12-11. Used for: the task and
 reference-model table on the microcontroller slide. The example uses in the last column are illustrations.
 
+<a id="s77"></a>
+## S77. Hugging Face model cards: Qwen3.5-0.8B and Qwen3.5-2B
+Publisher: Qwen team on Hugging Face. URLs: https://huggingface.co/Qwen/Qwen3.5-0.8B and
+https://huggingface.co/Qwen/Qwen3.5-2B. Read 2026-12-23 (page text through a fetch tool). Used for: licence apache-2.0,
+0.8B and 2B parameters, "201 languages and dialects", "Causal Language Model with Vision Encoder", and the 0.8B card's
+warning that it is more prone to thinking loops. The cards state no minimum hardware. Nothing was run.
+
 ## Background reading, not yet used for claims
 - EY India, "The AIdea of India 2026: Small Language Models in India":
   https://www.ey.com/en_in/insights/ai/agentic-ai-india/small-language-models

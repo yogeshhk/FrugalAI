@@ -15,8 +15,7 @@ For the maintainer. Contributors read the criteria in [awesome.md](awesome.md).
   not the open-source definition. Prefer entries that also work with an open-source runtime, and say which.
 - **Custom model terms** (for example Gemma's terms of use): list it with the licence named and any notable
   restriction. Weights that anyone can download for free are what count.
-- **Accelerators and GPUs:** not in the laptop section. In the Raspberry Pi section only if the CPU-only
-  result is also reported.
+- **Accelerators and GPUs:** not for PC entries. For a device entry only if the CPU-only result is also reported.
 - **Paid APIs used only for one optional step:** not allowed. The core path must work without them.
 - **Abandoned projects:** remove them when the link breaks or the repository is archived, unless the entry
   is a measurement others still use.

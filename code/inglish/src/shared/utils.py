@@ -37,15 +37,6 @@ def load_glossary(domain: str, glossary_dir: str = "data/glossaries") -> Dict[st
         return yaml.safe_load(f)
 
 
-def load_patterns(domain: str, pattern_dir: str = "data/patterns") -> List:
-    """Load regex patterns for term detection. Returns empty list if file absent."""
-    path = _resolve_data_path(f"{pattern_dir}/regex_patterns.json")
-    if not path.exists():
-        return []
-    with open(path, encoding="utf-8") as f:
-        return json.load(f).get(domain, [])
-
-
 def load_slangs(language: str, slangs_dir: str = "data/slangs") -> Dict[str, Any]:
     """Load language-specific podcast skill YAML. Raises FileNotFoundError if missing."""
     path = _resolve_data_path(f"{slangs_dir}/{language}.yaml")

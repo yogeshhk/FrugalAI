@@ -5,8 +5,11 @@ Two modules:
   📄 DocGen, English → Hinglish translation (three-tier pipeline)
   🎙 PodGen, Document → Bunty & Bubly Hinglish podcast
 
-Run with:
+Run from code/inglish/:
     streamlit run src/app.py
+
+The model is local (config.yaml). Unless audio.online_tts is true there, the page refuses every connection that is
+not to this machine.
 """
 
 import sys
@@ -15,6 +18,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import streamlit as st
+
+from shared import config
+from frugalai_common import demo
+
+if not config.load_settings()["audio"]["online_tts"]:
+    demo.install_guard()
 
 st.set_page_config(
     page_title="Inglish",
@@ -29,7 +38,6 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 html, body, [class*="css"] { font-family: 'Sora', sans-serif; }
 .stApp { background: #ffffff; color: #1a1a1a; }
 section[data-testid="stSidebar"] { background: #f8f9fa; border-right: 1px solid #e9ecef; }

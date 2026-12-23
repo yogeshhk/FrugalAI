@@ -18,5 +18,4 @@ dependencies:
       - langchain-openai==1.1.6
       - pydantic==2.12.5
       - langgraph==1.0.4
-      - flet==1.1.2
       - -e ../common

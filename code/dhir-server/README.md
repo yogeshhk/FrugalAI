@@ -1,10 +1,10 @@
 # Project: Dhir 2B with llama-server
 
-> Status: built: recipe only (no server code of our own) | measured: speed, memory and a 72-question answer check for the GGUF builds Q4_K_M and Q8_0; the earlier Transformers bf16 numbers are kept as history | reviewed-by-author: no | needs LM Studio: only for embeddings and other models
+> Status: built: recipe only (no server code of our own) | measured: speed, memory and a 72-question answer check for the GGUF builds Q4_K_M and Q8_0, with Transformers bf16 as reference | reviewed-by-author: no | needs LM Studio: only for embeddings and other models
 
 How to run Dhir 2B (ZenteiQ, Apache 2.0, English plus ten Indian languages) on a CPU from its GGUF file, so the other projects can use it by changing a URL and a model id. ZenteiQ's `llama-server` already speaks the OpenAI chat API, so nothing of ours sits in front of it. This folder holds the recipe, the evidence and the answer-check script.
 
-Earlier this folder had a Python server with a Transformers (bf16) route and a wrapper around `llama-server`. Both were removed on 2026-11-14: the GGUF route is about five times faster, uses less memory, and gave the same answer-check scores. The Transformers numbers below were measured with that code and cannot be reproduced from this repo any more.
+The Transformers (bf16) figures below come from code that is no longer in this repo, so they cannot be reproduced from it.
 
 LM Studio cannot load Dhir (see "Why LM Studio cannot load it").
 
@@ -53,8 +53,8 @@ After a tool result, Dhir often calls the same tool again instead of answering. 
 - **Chat template (GGUF):** the prompt llama-server builds is the same text as the Hugging Face template, apart from the leading `<bos>`, which llama-server adds as a token instead.
 - **Answers against the bf16 reference (GGUF, 8 prompts, greedy, 2026-11-14):** Q4_K_M gave the same text on 4 of 8 and Q8_0 on 5 of 8. Both matched on the factual English, Hindi and Marathi answers and on the JSON reply; the rest were reworded or differed by a word or a letter, and were still correct.
 - **Tool calling (GGUF):** a tool is called when asked, with clean arguments; a plain question is answered without one; round trips as above.
-- **Through the repo's own client (GGUF):** `frugalai_common.llm` with `FRUGALAI_LLM_URL` pointed at a server running Dhir gave a plain answer and a JSON-schema extraction that `parse_json` read correctly; streaming ends with usage and `[DONE]`. This was checked through the removed wrapper; direct use of llama-server has not been re-run with the client since.
-- **Transformers bf16, earlier (history):** Hindi, Marathi and English one-line answers correct in the smoke run; tool calling and a full round trip worked; one small check in each of four projects on 2026-11-06, not full evaluations.
+- **Through the repo's own client (GGUF):** `frugalai_common.llm` with `FRUGALAI_LLM_URL` pointed at a server running Dhir gave a plain answer and a JSON-schema extraction that `parse_json` read correctly; streaming ends with usage and `[DONE]`. This was checked through a wrapper server, not against llama-server directly.
+- **Transformers bf16:** Hindi, Marathi and English one-line answers correct in the smoke run; tool calling and a full round trip worked; one small check in each of four projects on 2026-11-06, not full evaluations.
 
 ## Measured resource use
 CPU only (the GeForce MX570 is not used). Main PC: Intel Core i7-1255U, 15.7 GB RAM.
@@ -65,16 +65,16 @@ Through the benchmark runner (`python -m frugalai_common.bench`, five prompts, 1
 |--------|-------|---------|-------------------------|----------|------|------|
 | llama-server, `-t 8` | Q4_K_M | 3 | 21.38 (14.70 to 22.44) | 2.74 GB | 2026-11-14 | `main-pc-cpu_dhir-2b-q4_2026-11-14.csv` |
 | llama-server, `-t 8` | Q8_0 | 3 | 16.12 (15.93 to 16.37) | 2.85 GB | 2026-11-14 | `main-pc-cpu_dhir-2b-q8_2026-11-14.csv` |
-| Transformers (removed route) | bf16 | 1 | 3.77 (3.27 to 3.81) | 4.68 GB | 2026-11-06 | `main-pc-cpu_dhir-2b_2026-11-06.csv` |
+| Transformers | bf16 | 1 | 3.77 (3.27 to 3.81) | 4.68 GB | 2026-11-06 | `main-pc-cpu_dhir-2b_2026-11-06.csv` |
 
 The files are in `code/common/benchmarks/results/`. The GGUF rows were measured against llama-server directly (`--ram-port 1236`). llama-server's peak RAM includes four request slots and a 4096-token context each way, so it is above the file size.
 
-Direct Transformers runs from the removed smoke test (one run each, 100-token answer): bf16 4.47 tokens/s at 4.34 GB, fp32 2.90 at 8.38 GB, dynamic int8 6.64 at 8.70 GB (2026-11-05). int8 drifted in its answers and loaded slowly. Their result files were deleted with the code.
+Direct Transformers runs (one run each, 100-token answer): bf16 4.47 tokens/s at 4.34 GB, fp32 2.90 at 8.38 GB, dynamic int8 6.64 at 8.70 GB (2026-11-05). int8 drifted in its answers and loaded slowly. No result files are kept for these.
 
 ## Answer check
 `rag_check.py` on the wiki-rag set (72 made-up questions, same BM25 retrieval, same prompt, same scoring), one run each; files in `results/rag_<tag>/`.
 
-| Question kind | n | Dhir 2B bf16 (Transformers, removed) | Dhir 2B Q4_K_M (GGUF) | Dhir 2B Q8_0 (GGUF) | Qwen3 1.7B (LM Studio) |
+| Question kind | n | Dhir 2B bf16 (Transformers) | Dhir 2B Q4_K_M (GGUF) | Dhir 2B Q8_0 (GGUF) | Qwen3 1.7B (LM Studio) |
 |---------------|---|------|------|------|------|
 | lexical, answer correct | 32 | 1.00 | 1.00 | 1.00 | 0.94 |
 | paraphrase, answer correct | 32 | 0.34 | 0.34 | 0.31 | 0.19 |
@@ -99,43 +99,6 @@ On this laptop, Q8_0: it stays closest to the original model (the card puts it a
 - ZenteiQ's technical report was not available when this was written. When it is published, add it to `../../docs/sources.md` before quoting any of its numbers.
 
 ## Set up and extend
-Environment: `environment.yml` here (conda, `frugalai-dhir-server`; without conda, `requirements.txt`). It is only for `rag_check.py`; the model runs in llama-server. Ideas for forks: see "Ideas to extend" below.
+Environment: `environment.yml` here (conda, `frugalai-dhir-server`; without conda, `requirements.txt`). It is only for `rag_check.py`; the model runs in llama-server.
 
-## Ideas to extend
-
-Dhir 2B run from its GGUF file with ZenteiQ's `llama-server` (LM Studio cannot load it). Ideas for anyone who forks
-this repo. Pick one, open an issue so two people do not do the same, and send a pull request. Rules: never invent a
-number, name the device and quantisation, and read a model card before quoting it. See `../../CONTRIBUTING.md`.
-
-Size: small is an evening, medium is a weekend, large is a few weekends.
-
-### Raspberry Pi 5 or other ARM board (medium)
-- Build the `dhir-support` branch of llama.cpp on the board, load `Dhir-2B-Q4_K_M.gguf` and log a benchmark row with `python -m frugalai_common.bench --ram-port <port>`. The Pi 3 has 1 GB RAM and cannot hold the file.
-- Needs: the board. Report build problems; they are results.
-
-### Thread settings (small)
-- The card suggests `-t` equal to performance cores. Every run so far used `-t 8` on an i7-1255U. Try other values with the benchmark runner and report the best and the spread.
-
-### Dhir 5B-A1.7B (medium)
-- Listed on the card as stronger and faster than 2B on a CPU. Read its card, run `rag_check.py` and the benchmark, and add a row.
-
-### Q4 against Q8 on your device (small)
-- The author kept Q8_0 on one laptop. On your device compare both for speed, memory and the tool round trips described in the README.
-
-### Tool round trips in a client (small)
-- The README tip (wrap a plain-text tool result as JSON and leave the tools out of that turn) rests on a handful of trials. Put it in a small helper next to `frugalai_common.llm`, with tests, and measure it on more tools and prompts.
-
-### A thin server for safety limits (small)
-- llama-server has no `max_tokens` cap or host-name check. If you expose it beyond one machine, add them in a small proxy and say what you tested. The removed wrapper did this; it is in the Git history.
-
-### LM Studio support (small, wait for upstream)
-- Checked 2026-11-30: the GGUF header declares `general.architecture = dhir` and `tokenizer.ggml.pre = dhir`, and none
-  of the LM Studio llama.cpp runtimes installed here (up to CUDA12 2.83.0 and AVX2/Vulkan 1.56.0) contains the `dhir`
-  architecture name, while the same binary does contain `qwen3`. A load error in LM Studio is therefore expected.
-- When the Dhir architecture reaches mainline llama.cpp and an LM Studio runtime, retry loading the GGUF there and compare one probe with llama-server. Do not relabel the GGUF to force a load: the tokenisation would change.
-
-### More languages in the check (medium)
-- `rag_check.py` uses English questions from wiki-rag. Add Hindi and Marathi questions you wrote, with a native reader to review the answers.
-
-### Compare with other Indic small models (medium)
-- Same prompts and benchmark against another small multilingual model served the same way; report speed, memory and the check scores in one table.
+Ideas to build next: [docs/ideas.md](../../docs/ideas.md).

@@ -1,7 +1,6 @@
 # Landscape
 
-What has been reported about frugal AI, limited to what we have read in the cited source. Items we could
-not confirm are listed at the end and are not repeated elsewhere in the repo as facts.
+What has been reported about frugal AI, limited to what we have read in the cited source.
 
 ## Confirmed from sources
 
@@ -53,11 +52,8 @@ check the dataset card for its licence before use.
   probe on its output, and reports 77.3% top-1 on Something-Something v2 ([S20](sources.md#s20)).
 - LeJEPA (November 2025) is a training objective for JEPAs; with ImageNet-1k pretraining and linear
   evaluation on a frozen backbone, a ViT-H/14 reaches 79% as the authors report ([S21](sources.md#s21)).
-- Identification of the owner's "Jave" with JEPA is an inference from a spoken description (a model that
-  classifies with a very small trainable part). It fits JEPA only via the frozen-encoder-plus-probe
-  protocol. The same protocol is not unique to JEPA: DINOv2 is described as producing features that "work
-  across image distributions and tasks without finetuning" ([S22](sources.md#s22)), so it is an equally
-  plausible match. Popularity ("all the rage") was not measured and is not claimed.
+- The frozen-encoder idea is not unique to JEPA: DINOv2 is described as producing features that "work across image
+  distributions and tasks without finetuning" ([S22](sources.md#s22)).
 - These encoders are large (V-JEPA 2 used over 1 million hours of video for pretraining). The small head is
   cheap to train, but running the encoder on an old laptop or a Pi has not been measured here.
 
@@ -83,37 +79,3 @@ check the dataset card for its licence before use.
    (tokens/s, RAM, power) for small models on old CPUs and a Raspberry Pi. That is this repo's main job.
 2. Recipes for specific jobs, with an evaluation set, are rare. Health and Indian-language recipes need
    explicit safety and quality checks.
-
-## Not confirmed (do not state as fact)
-- The framing "India frugal, China open source, America foundation models" attributed to B. Ravindran.
-  Neither Rest of World article contains it, and a web search found no interview. Find the original before
-  quoting.
-- The owner's recollection that a minister said small models of "a few GB" take care of about 80% of cases.
-  The only figure found in a source is the minister's "nearly 95 per cent" in [S24](sources.md#s24); the
-  80% is not in any source read, and neither figure is measured.
-- Claims from a panel discussion (transcript pasted by the owner, speakers not named in it): that Apple and
-  AWS are not in the frontier race; that per-token cost is falling while enterprises' aggregate cost stays
-  formidable; that AI will substitute for teachers where people are unwilling to go; that "leveraged models
-  are beginning to unravel". These are opinions or unsourced claims.
-- Qure.ai and SigTuple running offline on baseline lab equipment. Neither is mentioned in [S2](sources.md#s2).
-- "El Faro" as a framework for e-waste chips with 4-bit models.
-- Whether Sarvam or BharatGen models run on a Raspberry Pi through llama.cpp.
-- The Ministral-3-3B vision model details and Hailo-8 pairing mentioned in the original notes.
-
-Claims from a video talk (speaker and channel unknown); none verified as the talk states them:
-- US data centre demand of 41 GW in 2026. Not found.
-- System prompts cut to roughly 60 to 120 tokens by YAML or JSON structure.
-- Output tokens cut by nearly 90% by constrained decision formats, with better accuracy.
-- Energy per task cut by over 90% by token-frugal designs versus traditional agents.
-- Carbon scaling almost linearly with tokens and context length.
-- Inference having overtaken training as the main operational carbon source. A search found this repeated
-  in preprints, traced to secondary estimates ("up to 90%" of lifecycle energy), not to a primary
-  measurement; do not state it as fact.
-
-## Outlook
-
-The value is in the measurements and the finished recipes, not in any single model. Models change every few months, while the
-question "what runs on this device, how fast, and is it good enough for this job" stays. The main risks are stale numbers,
-crowding by runtime vendors, the safety and legal side of health recipes, weak small-model quality in Indian languages, and one
-person's time. Nothing here has been tested with paying users yet. What would raise confidence: measured rows from a second
-device and a power meter, and a recipe used by someone other than the author.

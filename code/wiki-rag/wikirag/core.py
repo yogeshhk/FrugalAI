@@ -1,4 +1,4 @@
-"""WikiRag: the one class every page (Streamlit, Flet) and the command line use. No UI code here.
+"""WikiRag: the one class the demo page and the command line use. No UI code here.
 
 A page only draws what this class returns and calls its methods when the person acts:
 
