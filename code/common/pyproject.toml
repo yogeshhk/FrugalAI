@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "FrugalAI shared code: backend interface for local LLM runtimes, benchmark runner, chat helpers."
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["requests", "psutil"]
+dependencies = ["requests", "psutil", "pyyaml"]
 
 [tool.setuptools]
 packages = ["frugalai_common"]
