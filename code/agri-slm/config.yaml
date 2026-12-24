@@ -1,5 +1,6 @@
 # Choices for agri-slm. Change this file, not the code.
 engine: rules                       # rules (no model) | llm (the local model below; rules catch unreadable replies)
+crop_from: words                    # with engine llm: words (the crop list in data.py) | model (the model's own answer)
 llm:
   kind: http                        # http: a server on this machine | llama_cpp: a .gguf file in this process | fake
   model: qwen/qwen3-1.7b

@@ -44,6 +44,13 @@ def test_the_model_cannot_switch_the_dose_flag_off():
     assert fields["asks_dose"] and fields["source"] == "llm"
 
 
+def test_the_crop_can_come_from_the_word_list_instead_of_the_model():
+    reply = {"topic": "price", "crop": "sugarcane", "urgent": False, "asks_dose": False}
+    text = "हळद पिकाचा आजचा भाव काय आहे?"
+    assert QueryReader(LLM, llm=ScriptedChat([reply])).read(text)["crop"] == "sugarcane"
+    assert QueryReader({**LLM, "crop_from": "words"}, llm=ScriptedChat([reply])).read(text)["crop"] == "turmeric"
+
+
 def test_an_unreadable_reply_falls_back_to_the_rules():
     fields = QueryReader(LLM, llm=ScriptedChat(["sorry"])).read("क्या कल बारिश होगी?")
     assert fields["topic"] == "weather" and fields["source"] == "rules"

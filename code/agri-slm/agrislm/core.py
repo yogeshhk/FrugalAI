@@ -45,7 +45,7 @@ SCHEMA = {
 
 def load_settings(path: Path = ROOT / "config.yaml") -> dict:
     """The config file as a dict; a missing file or key falls back to the defaults."""
-    defaults = {"engine": "rules",
+    defaults = {"engine": "rules", "crop_from": "model",
                 "llm": {"kind": "fake", "model": "qwen/qwen3-1.7b", "url": "http://localhost:1234/v1", "gguf": ""}}
     data = (yaml.safe_load(Path(path).read_text(encoding="utf-8")) if Path(path).is_file() else None) or {}
     return {**defaults, **data, "llm": {**defaults["llm"], **(data.get("llm") or {})}}
@@ -74,7 +74,11 @@ class QueryReader:
 
             got = parse_json(self.llm().chat(SYSTEM, text, schema=SCHEMA, max_tokens=300))
             if got and got.get("topic") in TOPICS:
-                return {"topic": got["topic"], "crop": got.get("crop") if got.get("crop") in CROPS else None,
+                crop = got.get("crop") if got.get("crop") in CROPS else None
+                if self.settings.get("crop_from") == "words":
+                    # A tuned model names a crop from its training rows when it meets a new one; the word list does not.
+                    crop = rules.find_crop(text)
+                return {"topic": got["topic"], "crop": crop,
                         "urgent": got.get("urgent") is True,
                         "asks_dose": got.get("asks_dose") is True or rules.asks_dose(text), "source": "llm"}
         return {**rules.parse(text), "source": "rules"}

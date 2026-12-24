@@ -35,7 +35,7 @@ Audio in inglish can use an online voice service; it is off by default.
 
 | Project | What it does | Status |
 |---|---|---|
-| [agri-slm](code/agri-slm/) | Read a farmer's short query in Marathi or Hindi: topic, crop, urgency; dose questions go to a person | started: keyword baseline and one prompted model measured, no tuned model yet |
+| [agri-slm](code/agri-slm/) | Read a farmer's short query in Marathi or Hindi: topic, crop, urgency; dose questions go to a person | measured on synthetic queries only: keyword baseline, a prompted model and a fine-tuned 270M model |
 | [finetune-slm](code/finetune-slm/) | LoRA fine-tuning on a CPU: an intent router and a Marathi question-answering study | measured, one seed, one machine |
 | [wiki-rag](code/wiki-rag/) | Answers from a folder of notes, with the passages used | retrieval measured |
 | [quantum-wiki](code/quantum-wiki/) | Answers with page numbers from a syllabus PDF with tables | measured on one machine |
