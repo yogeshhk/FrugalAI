@@ -33,6 +33,8 @@ code/finetune-slm/models/
 # training pairs and model answers that quote it. The licence of the source book is unconfirmed, so only the
 # questions (eval/mr_test_questions.json) and the metrics (results/mr_summary.csv) are published.
 code/finetune-slm/adapters/*/state.json
+# agri-slm: the adapter is rebuilt with `python -m agrislm train`
+code/agri-slm/adapters/
 code/finetune-slm/data/train_mr.jsonl
 code/finetune-slm/data/qa_mr.json
 code/finetune-slm/results/mr_answers_*.jsonl

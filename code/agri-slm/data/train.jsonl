@@ -90,3 +90,587 @@
 {"text": "गेहूं की फसल में यूरिया कितना डालें?", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": true}
 {"text": "टोमॅटो पिकाला युरिया किती टाकावा?", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": true}
 {"text": "कापूस पिकावर कोणते औषध किती प्रमाणात फवारावे?", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "दादा ऊस rate काय आहे आज", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "पानं फिकट हिरवी झालीत कांदा पिकात, काय कमी असेल", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन पिकाला लागवडीच्या वेळी कोणतं खत द्यावं", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, मिर्च की फसल में दूसरी खुराक कब देनी है", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, सोयाबीन की फसल में दूसरी खुराक कब देनी है", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "ज्यादा खाद पड़ गई और गन्ना के पौधे जल रहे हैं, तुरंत क्या करें", "lang": "hi", "topic": "fertiliser", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "खसरा में फसल की गिरदावरी कैसे चढ़ेगी", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "पानं फिकट हिरवी झालीत हरभरा पिकात, काय कमी असेल", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "प्याज की फसल में फूल के समय पानी देना चाहिए क्या", "lang": "hi", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "रातो रात चना की फसल पर कीड़े टूट पड़े, पूरी फसल जा रही है", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "भैया कपास के लिए 2 एकड़ में डीएपी कितने किलो लगेगा", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "टोमॅटो पिकाच्या पानांच्या कडा दुपारी थोड्या वळतात, पाणी कमी पडतंय का", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "गेहूं के पत्ते हल्के हरे हो गए हैं, किस चीज की कमी है", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ऊस साठवून ठेवायला गोदाम भाडं किती", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "व्यापारी कमी भाव देतोय ऊस साठी, काय करू", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कांदा पिकाला किती दिवसांनी पाणी द्यावं", "lang": "mr", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो ला फुलं कमी लागतायत, टॉनिक कोणतं घेऊ", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "स्प्रिंकलर सोयाबीन की फसल के लिए सही रहेगा क्या", "lang": "hi", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, सोयाबीन पिकाला दुसरा हप्ता कधी द्यावा", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "बकरी पालन शुरू करना है, जानकारी दो", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कोणत्या मंडीत ऊस ला जास्त भाव मिळेल", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कांदा ला फुलं कमी लागतायत, टॉनिक कोणतं घेऊ", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "दोपहर में चना के पत्ते थोड़े मुड़ते हैं, पानी कम है क्या", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "शेणखत आणि गांडूळ खत यात कांदा साठी काय बरं", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "हरभरा पिकावर अळी झपाट्याने पसरतेय, अर्धं शेत खाल्लं, लवकर सांगा", "lang": "mr", "topic": "pest", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "लवकर मार्ग सांगा, कापूस पिक सुकून माना टाकतंय आणि विहीर आटली", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "गहू ची वाढ खुंटली आहे, कोणतं खत चांगलं राहील", "lang": "mr", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "भाई गेहूं rate क्या है आज का", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "स्प्रिंकलर गेहूं की फसल के लिए सही रहेगा क्या", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "कालव्याचं पाणी फुटून ऊस च्या शेतात घुसलंय आत्ता", "lang": "mr", "topic": "irrigation", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "किस मंडी में मिर्च का ज्यादा दाम मिलेगा", "lang": "hi", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "आज सोयाबीन चा बाजारभाव काय आहे", "lang": "mr", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "मुर्गी पालन के लिए कितनी जगह चाहिए", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "निंबोळी अर्क गहू पिकाला चालतो का", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "नमस्ते, सोयाबीन की फसल पर माहू दिख रहा है, एक पंप में कितने ml दवा डालें?", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "चना की फसल वाली कीटनाशक कितने रुपये की आती है", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल में कीड़ा न लगे इसके लिए पहले से क्या करें", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "आज गहू चा बाजारभाव काय आहे", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन की फसल के पत्ते थोड़े पीले होकर मुड़ रहे हैं, क्या वजह होगी", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "खेत में घुटने तक पानी भरा है, प्याज की फसल सड़ने लगी", "lang": "hi", "topic": "irrigation", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "पुढच्या महिन्यात टोमॅटो चे भाव वाढतील का", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "गहू ला फुलोऱ्यात पाणी द्यावं का", "lang": "mr", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "रातो रात मिर्च की फसल पर कीड़े टूट पड़े, पूरी फसल जा रही है", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "मिरची वर पांढऱ्या माशीसाठी कोणतं औषध चांगलं?", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "साहब मिर्च के पौधे एक एक करके मर रहे हैं, अभी क्या करें", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "साहब कपास के पौधे एक एक करके मर रहे हैं, अभी क्या करें", "lang": "hi", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "अभी ओले गिर रहे हैं, कटी फसल बाहर पड़ी है, क्या करें", "lang": "hi", "topic": "weather", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "चना की फसल में इल्ली तेजी से फैल रही है, आधा खेत खा गई, जल्दी बताइए", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "टमाटर की फसल पर 19:19:19 छिड़कना है, पंप में कितना ग्राम", "lang": "hi", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": true}
+{"text": "हिवाळ्यात टोमॅटो पिकाचं पाणी कमी करावं का?", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "हॅलो, कांदा साठी फवारणी कधी करावी, सकाळी की संध्याकाळी", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "बिजली रात को आती है, मिर्च की फसल में रात में पानी दे सकते हैं", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल में इल्ली तेजी से फैल रही है, आधा खेत खा गई, जल्दी बताइए", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "मिर्च के पत्तों पर काले धब्बे दिख रहे है", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मागच्या वर्षी कापूस पिकावर करपा आला होता, ह्या वेळी कोणतं बियाणं घेऊ", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "बिजली रात को आती है, चना की फसल में रात में पानी दे सकते हैं", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "एक दो पौधों के तने में छेद दिख रहा है मिर्च की फसल में", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "प्याज अभी बेचें या रुकें", "lang": "hi", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "गन्ना की फसल में कितने दिन पर पानी दें", "lang": "hi", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "प्याज की फसल में जैविक खाद चलेगी या रासायनिक चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "नहर टूट गई, अभी गेहूं के खेत में पानी घुस रहा है", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "दादा मिरची rate काय आहे आज", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल में सफेद मक्खी के लिए कौन सी दवा अच्छी है?", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "कल से आज प्याज के भाव में कितना फर्क आया", "lang": "hi", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "कर्जमाफीच्या यादीत माझं नाव आहे का कसं पाहू", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "गारा पडतायत आत्ता, काढलेला माल उघड्यावर आहे, काय करू", "lang": "mr", "topic": "weather", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "टोमॅटो पिकाच्या खोडाला भोक दिसतंय एक दोन झाडात", "lang": "mr", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "पिछले साल सोयाबीन की फसल में झुलसा रोग आया था, इस बार कौन सा बीज लें", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "इंदौर मंडी में गन्ना का रेट बताइए", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल को इल्ली बुरी तरह खा रही है, 15 लीटर टंकी में कितनी दवा?", "lang": "hi", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": true}
+{"text": "शेणखत आणि गांडूळ खत यात गहू साठी काय बरं", "lang": "mr", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ड्रिप मधून हरभरा पिकाला कोणतं विद्राव्य खत सोडावं", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "थंडी किती दिवस राहणार आहे", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "स्प्रिंकलर टमाटर की फसल के लिए सही रहेगा क्या", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "कापूस ची वाढ खुंटली आहे, कोणतं खत चांगलं राहील", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "निंबोळी अर्क मिरची पिकाला चालतो का", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "साहेब ऊस ची झाडं एकामागून एक मरतायत, काय करू आत्ताच", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "जुना ट्रॅक्टर विकायचा आहे", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "बिजली रात को आती है, गेहूं की फसल में रात में पानी दे सकते हैं", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "गेहूं की फसल में कीड़ा न लगे इसके लिए पहले से क्या करें", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "टमाटर की फसल में सफेद मक्खी के लिए कौन सी दवा अच्छी है?", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "अगले महीने गन्ना के दाम बढ़ेंगे क्या", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कापूस पिकाच्या खोडाला भोक दिसतंय एक दोन झाडात", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "कोणत्या मंडीत मिरची ला जास्त भाव मिळेल", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "निंबोळी अर्क कांदा पिकाला चालतो का", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "गलती से खरपतवार नाशक मिल गया, मिर्च की फसल सूख रही है, जल्दी बताओ", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "बुवाई लायक बारिश हुई या नहीं कैसे पता करें", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "तुषार सिंचन मिरची पिकासाठी योग्य आहे का", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "शेतात गुडघाभर पाणी साचलंय, मिरची सडायला लागलं", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "बारिश हो गई अब सोयाबीन में अगला पानी कब लगाएं", "lang": "hi", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "मिट्टी की जांच कहां होती है, सोयाबीन लगाना है", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "गोठा बांधायला सरकारी मदत मिळते का", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कुक्कुटपालनाला किती जागा लागते", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "खेत तालाब वाली योजना चालू है क्या", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "व्यापारी कमी भाव देतोय टोमॅटो साठी, काय करू", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "तुरंत मदद चाहिए, गेहूं की फसल के सारे पत्ते दो दिन में झड़ गए", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "महाडीबीटी वर फॉर्म भरताना error येतोय", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "मिर्च के खेत में थोड़े से तेला दिखे हैं, अभी छिड़काव जरूरी है क्या", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, लासलगावला कांदा काय भावाने गेलं", "lang": "mr", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "अगले महीने गर्मी कितनी बढ़ेगी", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ई केवायसी करायची शेवटची तारीख काय", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "पुणे मार्केटला कापूस चा रेट सांगा", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, कपास की फसल में दूसरी खुराक कब देनी है", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "भैया प्याज के लिए 2 एकड़ में डीएपी कितने किलो लगेगा", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "ड्रिप से सोयाबीन की फसल में कौन सा घुलनशील खाद चलाएं", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "मिरची च्या शेतात थोडे तुडतुडे दिसले, आत्ताच स्प्रे करायला हवा का", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "कापूस साठी इमामेक्टिन एकरी किती ग्रॅम घ्यायचं", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "गहू पिकात अळी फार वाढली आहे, सगळं खातेय, 15 लिटर पंपाला किती औषध?", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": true, "asks_dose": true}
+{"text": "कपास ऑनलाइन कैसे बेचें, e-NAM के बारे में बताओ", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "काल आणि आज हरभरा भावात किती फरक पडला", "lang": "mr", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "कांदा पिकावर कीड येऊ नये म्हणून आधीच काय करावं", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "आप सुबह कितने बजे से फोन उठाते हो", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कटा हुआ गेहूं खराब होने लगा है, आज ही कहां बेचूं जल्दी बताओ", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "शेळीपालन सुरू करायचं आहे, माहिती द्या", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ऑनलाईन टोमॅटो कसं विकायचं, e-NAM बद्दल सांगा", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "कापूस ला फुलोऱ्यात पाणी द्यावं का", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "पिछले साल गन्ना की फसल में झुलसा रोग आया था, इस बार कौन सा बीज लें", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "चना में फूल कम आ रहे हैं, कौन सा टॉनिक लें", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "टमाटर की फसल में फूल के समय पानी देना चाहिए क्या", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "मिट्टी की जांच कहां होती है, गन्ना लगाना है", "lang": "hi", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन पिकाच्या पानांच्या कडा दुपारी थोड्या वळतात, पाणी कमी पडतंय का", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "टमाटर अभी बेचें या रुकें", "lang": "hi", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "मिरची वर 19:19:19 फवारायचं आहे, पंपाला किती ग्रॅम", "lang": "mr", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": true}
+{"text": "एक ही पानी बचा है, टमाटर की फसल में किस अवस्था पर दें", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "हा नंबर कोणाचा आहे", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "मुझे कृषि अधिकारी से बात करनी है", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "तणनाशक चुकून मिसळलं, गहू पीक सुकतंय, तातडीने सांगा", "lang": "mr", "topic": "fertiliser", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "गेहूं के लिए गोबर खाद बढ़िया या केंचुआ खाद", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "हरभरा वर 19:19:19 फवारायचं आहे, पंपाला किती ग्रॅम", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "मिरची पिकासाठी पोटॅशचा डोस सांगा", "lang": "mr", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": true}
+{"text": "ज्यादा खाद पड़ गई और चना के पौधे जल रहे हैं, तुरंत क्या करें", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "भैंस कुएं में गिर गई है, तुरंत मदद चाहिए", "lang": "hi", "topic": "other", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "हरभरा पिकावर कीड येऊ नये म्हणून आधीच काय करावं", "lang": "mr", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "मिट्टी की जांच कहां होती है, चना लगाना है", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, गेहूं की फसल में दूसरी खुराक कब देनी है", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ऊस पिकाच्या खोडाला भोक दिसतंय एक दोन झाडात", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "मिरची वर फवारायचं कीटकनाशक किती रुपयाला मिळतं", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "साहेब कापूस ची झाडं एकामागून एक मरतायत, काय करू आत्ताच", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "मोबाईल वर app कसं डाऊनलोड करायचं", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "प्याज की फसल में सफेद मक्खी के लिए कौन सी दवा अच्छी है?", "lang": "hi", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन कितने रुपये क्विंटल चल रहा है", "lang": "hi", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "फसल नुकसान का मुआवजा कब आएगा", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, हरभरा पिकाला दुसरा हप्ता कधी द्यावा", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "गहू च्या बियाण्याची किंमत किती आहे", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "दोपहर में गन्ना के पत्ते थोड़े मुड़ते हैं, पानी कम है क्या", "lang": "hi", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "गन्ना के पत्तों पर काले धब्बे दिख रहे है", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "इस साल मिर्च का समर्थन मूल्य कितना है", "lang": "hi", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की बुवाई के समय कौन सी खाद देनी चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "गेहूं की फसल में जैविक खाद चलेगी या रासायनिक चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन के खेत में थोड़े से तेला दिखे हैं, अभी छिड़काव जरूरी है क्या", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "गहू साठवून ठेवायला गोदाम भाडं किती", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "सुना है ओले पड़ने वाले हैं, सच है क्या", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कापूस आता विकावं की थांबावं", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "नमस्ते सर, महिला किसानों के लिए कोई स्कीम है क्या", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कांदा पिकावर अळी झपाट्याने पसरतेय, अर्धं शेत खाल्लं, लवकर सांगा", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "पुणे मार्केटला हरभरा चा रेट सांगा", "lang": "mr", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "पुणे मार्केटला मिरची चा रेट सांगा", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मिरची पिकाला किती दिवसांनी पाणी द्यावं", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मिरची पिकाची पानं थोडी पिवळी पडून गुंडाळतायत, कशामुळे असेल", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "हरभरा साठी ठिबक किती तास चालवायचं रोज", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "गहू साठी ठिबक किती तास चालवायचं रोज", "lang": "mr", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "कल हमारी तहसील में कितने mm पानी गिरा", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "मला कृषी अधिकाऱ्याशी बोलायचं आहे", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "बोअरचं खारं पाणी कांदा पिकाला चालतं का", "lang": "mr", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "चना की फसल में कितने दिन पर पानी दें", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "जल्दी उपाय बताओ, गेहूं की फसल मुरझा रही है और कुआं सूख गया", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "ठिबक साठी अनुदान किती मिळतं", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "मिरची पिकात अळी फार वाढली आहे, सगळं खातेय, 15 लिटर पंपाला किती औषध?", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": true, "asks_dose": true}
+{"text": "गहू वर पांढऱ्या माशीसाठी कोणतं औषध चांगलं?", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "माती परीक्षण कुठे करायचं, हरभरा लावायचं आहे", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "पुढच्या महिन्यात मिरची चे भाव वाढतील का", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "ठंड कितने दिन और रहेगी", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "weather report पाठवा ना", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "प्याज रखने के लिए गोदाम का किराया कितना है", "lang": "hi", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "आज गेहूं का मंडी भाव क्या है", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "हरभरा पिक पाण्याअभावी करपतंय, मोटर जळाली, काय करू", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "सोयाबीन की फसल में कीड़ा न लगे इसके लिए पहले से क्या करें", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "पोर्टल पर फॉर्म भरते समय error आ रहा है", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कापूस पिकावर कीड येऊ नये म्हणून आधीच काय करावं", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "एक ही पानी बचा है, चना की फसल में किस अवस्था पर दें", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "जास्त खत पडलं आणि कापूस ची रोपं जळून चाललीत, लगेच काय करू", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "हिवाळ्यात सोयाबीन पिकाचं पाणी कमी करावं का?", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "या आठवड्याचा हवामान अंदाज सांगा", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कोणत्या मंडीत टोमॅटो ला जास्त भाव मिळेल", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "किसान क्रेडिट कार्ड साठी कोणती कागदपत्रं लागतात", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "इस साल चना का समर्थन मूल्य कितना है", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन की फसल में एकड़ पर कितना यूरिया डालें?", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "शेततळ्याची योजना चालू आहे का", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "शेतात गुडघाभर पाणी साचलंय, सोयाबीन सडायला लागलं", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "किस मंडी में चना का ज्यादा दाम मिलेगा", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो आता विकावं की थांबावं", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "पड़ोसी ने मेड़ काट दी, शिकायत कहां करें", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कांदा साठी इमामेक्टिन एकरी किती ग्रॅम घ्यायचं", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "गेहूं कितने रुपये क्विंटल चल रहा है", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "मान्सून कधी येणार यंदा", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल वाली कीटनाशक कितने रुपये की आती है", "lang": "hi", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "हरभरा च्या बियाण्याची किंमत किती आहे", "lang": "mr", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "इंदौर मंडी में गेहूं का रेट बताइए", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ऑनलाईन कापूस कसं विकायचं, e-NAM बद्दल सांगा", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "गेहूं की बुवाई के समय कौन सी खाद देनी चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "हरभरा वर फवारायचं कीटकनाशक किती रुपयाला मिळतं", "lang": "mr", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "हरभरा ची हमीभाव किंमत किती आहे यंदा", "lang": "mr", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "कल से आज कपास के भाव में कितना फर्क आया", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "गन्ना ऑनलाइन कैसे बेचें, e-NAM के बारे में बताओ", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "साहब गेहूं के पौधे एक एक करके मर रहे हैं, अभी क्या करें", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "आज कांदा चा बाजारभाव काय आहे", "lang": "mr", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन की फसल में इल्ली तेजी से फैल रही है, आधा खेत खा गई, जल्दी बताइए", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "एकच पाणी शिल्लक आहे, टोमॅटो साठी कोणत्या अवस्थेत देऊ", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "गन्ना की फसल पर 19:19:19 छिड़कना है, पंप में कितना ग्राम", "lang": "hi", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": true}
+{"text": "सोयाबीन वर फवारायचं कीटकनाशक किती रुपयाला मिळतं", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "खेत में घुटने तक पानी भरा है, गेहूं की फसल सड़ने लगी", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "म्हैस विहिरीत पडली आहे, तातडीने मदत पाहिजे", "lang": "mr", "topic": "other", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "काढलेलं ऊस सडायला लागलंय, आजच कुठे विकू सांगा लवकर", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "काढलेलं कापूस सडायला लागलंय, आजच कुठे विकू सांगा लवकर", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "काढलेलं सोयाबीन सडायला लागलंय, आजच कुठे विकू सांगा लवकर", "lang": "mr", "topic": "price", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "इंदौर मंडी में चना का रेट बताइए", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "शेतीचं ट्रेनिंग कुठे मिळेल", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "बिजली रात को आती है, गन्ना की फसल में रात में पानी दे सकते हैं", "lang": "hi", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "काल आणि आज कापूस भावात किती फरक पडला", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "कांदा वर पांढऱ्या माशीसाठी कोणतं औषध चांगलं?", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "तुरंत मदद चाहिए, मिर्च की फसल के सारे पत्ते दो दिन में झड़ गए", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "बोरवेल का खारा पानी कपास की फसल में चलेगा?", "lang": "hi", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "मिर्च के पत्ते हल्के हरे हो गए हैं, किस चीज की कमी है", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "शेतात गुडघाभर पाणी साचलंय, हरभरा सडायला लागलं", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "दादा टोमॅटो साठी डीएपी किती किलो लागेल 2 एकराला", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": true}
+{"text": "नमस्कार, पुढचे 3 दिवस उघडीप राहील का", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ड्रिप मधून मिरची पिकाला कोणतं विद्राव्य खत सोडावं", "lang": "mr", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "गन्ना में फूल कम आ रहे हैं, कौन सा टॉनिक लें", "lang": "hi", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कल हमारे यहां बारिश होगी क्या", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ड्रिप से मिर्च की फसल में कौन सा घुलनशील खाद चलाएं", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "पुढच्या महिन्यात सोयाबीन चे भाव वाढतील का", "lang": "mr", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो ची हमीभाव किंमत किती आहे यंदा", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल पानी बिना सूख रही है, मोटर जल गई, क्या करें", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "दादा सोयाबीन साठी डीएपी किती किलो लागेल 2 एकराला", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "गहू वर रातोरात किडे तुटून पडलेत, पूर्ण पीक जातंय", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "आवाज साफ नहीं आ रही, दोबारा बोलिए", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "खेत में घुटने तक पानी भरा है, चना की फसल सड़ने लगी", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "हॅलो, कापूस साठी फवारणी कधी करावी, सकाळी की संध्याकाळी", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "लवकर मार्ग सांगा, मिरची पिक सुकून माना टाकतंय आणि विहीर आटली", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "मिर्च की फसल की बढ़वार रुक गई है, कौन सी खाद ठीक रहेगी", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "हरभरा ला फुलोऱ्यात पाणी द्यावं का", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "धन्यवाद, जानकारी मिल गई", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "पिछले साल चना की फसल में झुलसा रोग आया था, इस बार कौन सा बीज लें", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "कापूस वर रातोरात किडे तुटून पडलेत, पूर्ण पीक जातंय", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "नहर टूट गई, अभी मिर्च के खेत में पानी घुस रहा है", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "भाई कपास rate क्या है आज का", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "गहू साठी इमामेक्टिन एकरी किती ग्रॅम घ्यायचं", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": true}
+{"text": "मिरची साठवून ठेवायला गोदाम भाडं किती", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "गाय चारा खात नाही दोन दिवसापासून", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "बोरवेल का खारा पानी चना की फसल में चलेगा?", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "चना के लिए रोज ड्रिप कितने घंटे चलाएं", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "लवकर मार्ग सांगा, टोमॅटो पिक सुकून माना टाकतंय आणि विहीर आटली", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "टमाटर के लिए रोज ड्रिप कितने घंटे चलाएं", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "तुरंत मदद चाहिए, गन्ना की फसल के सारे पत्ते दो दिन में झड़ गए", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "कल से आज गन्ना के भाव में कितना फर्क आया", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल के लिए पोटाश की मात्रा बताइए", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "मधुमक्खी पालन में फायदा है क्या", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ऊस पिकासाठी पोटॅशचा डोस सांगा", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": true}
+{"text": "पीक विमा कसा भरायचा", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "पानांवर काळे ठिपके दिसतायत गहू पिकात", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "मागच्या वर्षी कांदा पिकावर करपा आला होता, ह्या वेळी कोणतं बियाणं घेऊ", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "व्यापारी चना का कम भाव लगा रहा है, क्या करें", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "चना के खेत में थोड़े से तेला दिखे हैं, अभी छिड़काव जरूरी है क्या", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "पानं फिकट हिरवी झालीत ऊस पिकात, काय कमी असेल", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "उद्या पाऊस पडणार आहे का आमच्याकडे", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "बीमा कंपनी को नुकसान बताने का आज आखिरी दिन है, तुरंत नंबर दीजिए", "lang": "hi", "topic": "scheme", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "नमस्कार, ऊस पिकावर मावा दिसतोय, पंपाला किती मिली औषध टाकू?", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": true}
+{"text": "एकच पाणी शिल्लक आहे, सोयाबीन साठी कोणत्या अवस्थेत देऊ", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "ऊस पिक पाण्याअभावी करपतंय, मोटर जळाली, काय करू", "lang": "mr", "topic": "irrigation", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "नुकसान भरपाई कधी जमा होणार", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल में कीड़ा न लगे इसके लिए पहले से क्या करें", "lang": "hi", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "गेहूं की फसल पर 19:19:19 छिड़कना है, पंप में कितना ग्राम", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": true}
+{"text": "गारपीट होणार म्हणतात खरं आहे का", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "गेहूं अभी बेचें या रुकें", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ऊस ची हमीभाव किंमत किती आहे यंदा", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "ड्रिप मधून सोयाबीन पिकाला कोणतं विद्राव्य खत सोडावं", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "गहू पिकाला किती दिवसांनी पाणी द्यावं", "lang": "mr", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "कापूस पिकाला लागवडीच्या वेळी कोणतं खत द्यावं", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "हरभरा पिकाला एकरी युरिया किती टाकायचा?", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "कपास रखने के लिए गोदाम का किराया कितना है", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "एक दो पौधों के तने में छेद दिख रहा है प्याज की फसल में", "lang": "hi", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, आजादपुर में गेहूं किस रेट पर बिका", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ड्रिप लगवाने में एकड़ पर कितना खर्चा आता है", "lang": "hi", "topic": "irrigation", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "काढणी करू का आता, पावसाचा काही अलर्ट आहे?", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "तातडीने मदत करा, कांदा पिकाची पानं दोन दिवसात सगळी गळाली", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "टमाटर की फसल के पत्ते थोड़े पीले होकर मुड़ रहे हैं, क्या वजह होगी", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "एकच पाणी शिल्लक आहे, हरभरा साठी कोणत्या अवस्थेत देऊ", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "शेणखत आणि गांडूळ खत यात सोयाबीन साठी काय बरं", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल में एकड़ पर कितना यूरिया डालें?", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "कांदा पिकाची पानं थोडी पिवळी पडून गुंडाळतायत, कशामुळे असेल", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोलर पंप योजनेत किती पैसे भरावे लागतात", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "गेहूं की फसल में फूल के समय पानी देना चाहिए क्या", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "काढलेलं गहू सडायला लागलंय, आजच कुठे विकू सांगा लवकर", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "टोमॅटो पिकावर कीड येऊ नये म्हणून आधीच काय करावं", "lang": "mr", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन की फसल पर 19:19:19 छिड़कना है, पंप में कितना ग्राम", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "कर्ज माफी की लिस्ट में मेरा नाम कैसे देखें", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "आज मिर्च का मंडी भाव क्या है", "lang": "hi", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "गन्ना की फसल में फूल के समय पानी देना चाहिए क्या", "lang": "hi", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन की फसल में जैविक खाद चलेगी या रासायनिक चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "ज्यादा खाद पड़ गई और टमाटर के पौधे जल रहे हैं, तुरंत क्या करें", "lang": "hi", "topic": "fertiliser", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "हरभरा आता विकावं की थांबावं", "lang": "mr", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "सोलर पंप योजना में कितने पैसे देने पड़ते हैं", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "दादा गहू rate काय आहे आज", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "पुराना ट्रैक्टर बेचना है", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "दादा टोमॅटो rate काय आहे आज", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "कापूस पिकावर अळी झपाट्याने पसरतेय, अर्धं शेत खाल्लं, लवकर सांगा", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "बोअरचं खारं पाणी सोयाबीन पिकाला चालतं का", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "बोअरचं खारं पाणी कापूस पिकाला चालतं का", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, आजादपुर में चना किस रेट पर बिका", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "कटा हुआ प्याज खराब होने लगा है, आज ही कहां बेचूं जल्दी बताओ", "lang": "hi", "topic": "price", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "सोयाबीन पिकाला एकरी युरिया किती टाकायचा?", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "चना की फसल के लिए पोटाश की मात्रा बताइए", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "धुकं पडतंय रोज, अजून किती दिवस असं वातावरण राहील", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ड्रिप पर सब्सिडी कितनी मिलती है", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन साठी इमामेक्टिन एकरी किती ग्रॅम घ्यायचं", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "काल आणि आज मिरची भावात किती फरक पडला", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "एक ही पानी बचा है, गेहूं की फसल में किस अवस्था पर दें", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "हेलो, चना की फसल में स्प्रे सुबह करें या शाम को", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "चना की फसल में सफेद मक्खी के लिए कौन सी दवा अच्छी है?", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "मागच्या वर्षी गहू पिकावर करपा आला होता, ह्या वेळी कोणतं बियाणं घेऊ", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल में कितने दिन पर पानी दें", "lang": "hi", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "तातडीने मदत करा, गहू पिकाची पानं दोन दिवसात सगळी गळाली", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "कपास के लिए गोबर खाद बढ़िया या केंचुआ खाद", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार साहेब, महिला शेतकऱ्यांसाठी काही योजना आहे का", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कांदा पिकाला लागवडीच्या वेळी कोणतं खत द्यावं", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "कापूस पिकाच्या पानांच्या कडा दुपारी थोड्या वळतात, पाणी कमी पडतंय का", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो ची वाढ खुंटली आहे, कोणतं खत चांगलं राहील", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, कांदा पिकाला दुसरा हप्ता कधी द्यावा", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो च्या शेतात थोडे तुडतुडे दिसले, आत्ताच स्प्रे करायला हवा का", "lang": "mr", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "विमा कंपनीला नुकसान कळवायची मुदत आज संपतेय, लगेच नंबर द्या", "lang": "mr", "topic": "scheme", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "हेलो, गेहूं की फसल में स्प्रे सुबह करें या शाम को", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "पूर आलाय, पाणी शेतात शिरतंय, लगेच मदत पाहिजे", "lang": "mr", "topic": "weather", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "इस हफ्ते का मौसम कैसा रहेगा", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कपास कितने रुपये क्विंटल चल रहा है", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "ऊस ची वाढ खुंटली आहे, कोणतं खत चांगलं राहील", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "टमाटर की फसल में इल्ली तेजी से फैल रही है, आधा खेत खा गई, जल्दी बताइए", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "गेहूं की फसल के लिए पोटाश की मात्रा बताइए", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": true}
+{"text": "शेणखत आणि गांडूळ खत यात मिरची साठी काय बरं", "lang": "mr", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "टमाटर के पत्ते हल्के हरे हो गए हैं, किस चीज की कमी है", "lang": "hi", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "माती परीक्षण कुठे करायचं, टोमॅटो लावायचं आहे", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "पाऊस झाला आता टोमॅटो ला पुढचं पाणी कधी", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन वर 19:19:19 फवारायचं आहे, पंपाला किती ग्रॅम", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "छिड़काव करना है, आज पानी तो नहीं गिरेगा", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "किसान क्रेडिट कार्ड के लिए कौन से कागज लगेंगे", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, सोयाबीन पिकावर मावा दिसतोय, पंपाला किती मिली औषध टाकू?", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": true}
+{"text": "गहू किती रुपये क्विंटल चाललंय", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "मोबाइल में app कैसे डाउनलोड करें", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "पाऊस झाला आता सोयाबीन ला पुढचं पाणी कधी", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "हिवाळ्यात ऊस पिकाचं पाणी कमी करावं का?", "lang": "mr", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "सातबारा वर पीक पाहणी नोंद कशी करायची", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ऊस च्या बियाण्याची किंमत किती आहे", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "धन्यवाद, माहिती मिळाली", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "रातो रात गन्ना की फसल पर कीड़े टूट पड़े, पूरी फसल जा रही है", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "स्प्रिंकलर मिर्च की फसल के लिए सही रहेगा क्या", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "किती मिमी पाऊस झाला काल आमच्या तालुक्यात", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कांदा पिकाला एकरी युरिया किती टाकायचा?", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "पानं फिकट हिरवी झालीत कापूस पिकात, काय कमी असेल", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "निंबोळी अर्क टोमॅटो पिकाला चालतो का", "lang": "mr", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "दोपहर में प्याज के पत्ते थोड़े मुड़ते हैं, पानी कम है क्या", "lang": "hi", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन की फसल वाली कीटनाशक कितने रुपये की आती है", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "चना के लिए गोबर खाद बढ़िया या केंचुआ खाद", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "ठंड में मिर्च की फसल का पानी कम कर दें?", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "गलती से खरपतवार नाशक मिल गया, टमाटर की फसल सूख रही है, जल्दी बताओ", "lang": "hi", "topic": "fertiliser", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "अगले महीने गेहूं के दाम बढ़ेंगे क्या", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ऊस पिकाची पानं थोडी पिवळी पडून गुंडाळतायत, कशामुळे असेल", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "गेहूं के खेत में थोड़े से तेला दिखे हैं, अभी छिड़काव जरूरी है क्या", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "गहू पिकासाठी पोटॅशचा डोस सांगा", "lang": "mr", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": true}
+{"text": "कांदा पिकात अळी फार वाढली आहे, सगळं खातेय, 15 लिटर पंपाला किती औषध?", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": true, "asks_dose": true}
+{"text": "सोयाबीन पिकात अळी फार वाढली आहे, सगळं खातेय, 15 लिटर पंपाला किती औषध?", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": true, "asks_dose": true}
+{"text": "गन्ना के लिए गोबर खाद बढ़िया या केंचुआ खाद", "lang": "hi", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "फसल बीमा कैसे करवाएं", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "भाई मिर्च rate क्या है आज का", "lang": "hi", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "पाऊस झाला आता हरभरा ला पुढचं पाणी कधी", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "पशु शेड बनाने के लिए सरकारी मदद मिलती है क्या", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "रात्री लाईट येते, सोयाबीन पिकाला रात्री पाणी दिलं तर चालेल का", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "बारिश हो गई अब गेहूं में अगला पानी कब लगाएं", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "रात्री लाईट येते, हरभरा पिकाला रात्री पाणी दिलं तर चालेल का", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "तुरंत मदद चाहिए, टमाटर की फसल के सारे पत्ते दो दिन में झड़ गए", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "बोरवेल का खारा पानी टमाटर की फसल में चलेगा?", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "गन्ना के लिए रोज ड्रिप कितने घंटे चलाएं", "lang": "hi", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कापूस साठी सेंद्रिय खत चालेल का रासायनिक पाहिजे", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "नीम का तेल टमाटर की फसल पर चलेगा क्या", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो पिकाला लागवडीच्या वेळी कोणतं खत द्यावं", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन वर रातोरात किडे तुटून पडलेत, पूर्ण पीक जातंय", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "गेहूं की फसल की बढ़वार रुक गई है, कौन सी खाद ठीक रहेगी", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "भैया चना के लिए 2 एकड़ में डीएपी कितने किलो लगेगा", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "तणनाशक चुकून मिसळलं, ऊस पीक सुकतंय, तातडीने सांगा", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "चना के पत्ते हल्के हरे हो गए हैं, किस चीज की कमी है", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "प्याज ऑनलाइन कैसे बेचें, e-NAM के बारे में बताओ", "lang": "hi", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "गलती से खरपतवार नाशक मिल गया, सोयाबीन की फसल सूख रही है, जल्दी बताओ", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "कांदा वर 19:19:19 फवारायचं आहे, पंपाला किती ग्रॅम", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "हेलो, टमाटर की फसल में स्प्रे सुबह करें या शाम को", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "साहब सोयाबीन के पौधे एक एक करके मर रहे हैं, अभी क्या करें", "lang": "hi", "topic": "pest", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "मधमाशी पालन फायद्याचं आहे का", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन साठी ठिबक किती तास चालवायचं रोज", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "तुषार सिंचन टोमॅटो पिकासाठी योग्य आहे का", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "ड्रिप से प्याज की फसल में कौन सा घुलनशील खाद चलाएं", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "गहू वर फवारायचं कीटकनाशक किती रुपयाला मिळतं", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ट्रॅक्टर सबसिडीसाठी अर्ज कुठे करायचा", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कापूस ला फुलं कमी लागतायत, टॉनिक कोणतं घेऊ", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "टमाटर में फूल कम आ रहे हैं, कौन सा टॉनिक लें", "lang": "hi", "topic": "fertiliser", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "व्यापारी सोयाबीन का कम भाव लगा रहा है, क्या करें", "lang": "hi", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "ऊस साठी सेंद्रिय खत चालेल का रासायनिक पाहिजे", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "आवाज नीट येत नाही, परत सांगा", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कोणत्या मंडीत कांदा ला जास्त भाव मिळेल", "lang": "mr", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "साहेब हरभरा ची झाडं एकामागून एक मरतायत, काय करू आत्ताच", "lang": "mr", "topic": "pest", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "ई केवाईसी की आखिरी तारीख क्या है", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "किस मंडी में गेहूं का ज्यादा दाम मिलेगा", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन च्या शेतात थोडे तुडतुडे दिसले, आत्ताच स्प्रे करायला हवा का", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "प्याज की फसल की बढ़वार रुक गई है, कौन सी खाद ठीक रहेगी", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "इस साल कपास का समर्थन मूल्य कितना है", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "खेत में घुटने तक पानी भरा है, कपास की फसल सड़ने लगी", "lang": "hi", "topic": "irrigation", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "माती परीक्षण कुठे करायचं, सोयाबीन लावायचं आहे", "lang": "mr", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "गन्ना की फसल वाली कीटनाशक कितने रुपये की आती है", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कांदा पिक पाण्याअभावी करपतंय, मोटर जळाली, काय करू", "lang": "mr", "topic": "irrigation", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "युरियाची गोणी आता किती रुपयाला आहे", "lang": "mr", "topic": "fertiliser", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "एक दो पौधों के तने में छेद दिख रहा है टमाटर की फसल में", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "हॅलो, हरभरा साठी फवारणी कधी करावी, सकाळी की संध्याकाळी", "lang": "mr", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "बारिश हो गई अब चना में अगला पानी कब लगाएं", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "जास्त खत पडलं आणि टोमॅटो ची रोपं जळून चाललीत, लगेच काय करू", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "नमस्ते", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "नहर टूट गई, अभी चना के खेत में पानी घुस रहा है", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "पीएम किसान की किस्त अभी तक नहीं आई", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन का बीज कितने में मिलता है", "lang": "hi", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "कपास की फसल के लिए इमामेक्टिन एकड़ में कितने ग्राम लगेगा", "lang": "hi", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "कांदा पिकाच्या खोडाला भोक दिसतंय एक दोन झाडात", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "टमाटर के पत्तों पर काले धब्बे दिख रहे है", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "नीम का तेल मिर्च की फसल पर चलेगा क्या", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "कापूस पिकाला किती दिवसांनी पाणी द्यावं", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "ट्रैक्टर सब्सिडी का फॉर्म कहां भरें", "lang": "hi", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "शेतात गुडघाभर पाणी साचलंय, टोमॅटो सडायला लागलं", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "बोरवेल का खारा पानी गेहूं की फसल में चलेगा?", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, आजादपुर में कपास किस रेट पर बिका", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "खेती की ट्रेनिंग कहां मिलेगी", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "राम राम जी, ड्रिप के छेद बंद हो गए, साफ कैसे करें", "lang": "hi", "topic": "irrigation", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "कालव्याचं पाणी फुटून सोयाबीन च्या शेतात घुसलंय आत्ता", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "मिरची पिक पाण्याअभावी करपतंय, मोटर जळाली, काय करू", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": true, "asks_dose": false}
+{"text": "हरभरा साठी सेंद्रिय खत चालेल का रासायनिक पाहिजे", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "प्याज की फसल को इल्ली बुरी तरह खा रही है, 15 लीटर टंकी में कितनी दवा?", "lang": "hi", "topic": "pest", "crop": "onion", "urgent": true, "asks_dose": true}
+{"text": "गाय दो दिन से चारा नहीं खा रही", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ठंड में टमाटर की फसल का पानी कम कर दें?", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "मिरची किती रुपये क्विंटल चाललंय", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "जल्दी उपाय बताओ, चना की फसल मुरझा रही है और कुआं सूख गया", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "गेहूं की फसल के पत्ते थोड़े पीले होकर मुड़ रहे हैं, क्या वजह होगी", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "कापूस किती रुपये क्विंटल चाललंय", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "दोपहर में मिर्च के पत्ते थोड़े मुड़ते हैं, पानी कम है क्या", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "रात्री लाईट येते, टोमॅटो पिकाला रात्री पाणी दिलं तर चालेल का", "lang": "mr", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "अगले महीने चना के दाम बढ़ेंगे क्या", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "इस साल मानसून कब आएगा", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ऑनलाईन सोयाबीन कसं विकायचं, e-NAM बद्दल सांगा", "lang": "mr", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "आज गन्ना का मंडी भाव क्या है", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कटा हुआ कपास खराब होने लगा है, आज ही कहां बेचूं जल्दी बताओ", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "तणनाशक चुकून मिसळलं, कांदा पीक सुकतंय, तातडीने सांगा", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "हिवाळ्यात हरभरा पिकाचं पाणी कमी करावं का?", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "कांदा ची हमीभाव किंमत किती आहे यंदा", "lang": "mr", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "ठंड में सोयाबीन की फसल का पानी कम कर दें?", "lang": "hi", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "गेहूं की फसल में एकड़ पर कितना यूरिया डालें?", "lang": "hi", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": true}
+{"text": "व्यापारी गेहूं का कम भाव लगा रहा है, क्या करें", "lang": "hi", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "मिट्टी की जांच कहां होती है, प्याज लगाना है", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "कालव्याचं पाणी फुटून गहू च्या शेतात घुसलंय आत्ता", "lang": "mr", "topic": "irrigation", "crop": "wheat", "urgent": true, "asks_dose": false}
+{"text": "पिछले साल मिर्च की फसल में झुलसा रोग आया था, इस बार कौन सा बीज लें", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "शेजाऱ्याने बांध कोरला, तक्रार कुठे करू", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "बारिश हो गई अब टमाटर में अगला पानी कब लगाएं", "lang": "hi", "topic": "irrigation", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "इंदौर मंडी में प्याज का रेट बताइए", "lang": "hi", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन के लिए रोज ड्रिप कितने घंटे चलाएं", "lang": "hi", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन रखने के लिए गोदाम का किराया कितना है", "lang": "hi", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "प्याज की बुवाई के समय कौन सी खाद देनी चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन वर पांढऱ्या माशीसाठी कोणतं औषध चांगलं?", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो च्या बियाण्याची किंमत किती आहे", "lang": "mr", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "पुणे मार्केटला ऊस चा रेट सांगा", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "तणनाशक चुकून मिसळलं, टोमॅटो पीक सुकतंय, तातडीने सांगा", "lang": "mr", "topic": "fertiliser", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "weather report भेज दो जी", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "ऊस किती रुपये क्विंटल चाललंय", "lang": "mr", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "नमस्ते, टमाटर की फसल पर माहू दिख रहा है, एक पंप में कितने ml दवा डालें?", "lang": "hi", "topic": "pest", "crop": "tomato", "urgent": false, "asks_dose": true}
+{"text": "ये किसका नंबर है", "lang": "hi", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "तापमान किती वाढणार पुढच्या महिन्यात", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "गेहूं की फसल में कितने दिन पर पानी दें", "lang": "hi", "topic": "irrigation", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "कांदा साठी ठिबक किती तास चालवायचं रोज", "lang": "mr", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन में फूल कम आ रहे हैं, कौन सा टॉनिक लें", "lang": "hi", "topic": "fertiliser", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "प्याज का बीज कितने में मिलता है", "lang": "hi", "topic": "price", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "गलती से खरपतवार नाशक मिल गया, कपास की फसल सूख रही है, जल्दी बताओ", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "ज्यादा खाद पड़ गई और प्याज के पौधे जल रहे हैं, तुरंत क्या करें", "lang": "hi", "topic": "fertiliser", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "रोज कोहरा पड़ रहा है, कब तक ऐसा रहेगा", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "हरभरा ला फुलं कमी लागतायत, टॉनिक कोणतं घेऊ", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "पाऊस झाला आता मिरची ला पुढचं पाणी कधी", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "कटा हुआ गन्ना खराब होने लगा है, आज ही कहां बेचूं जल्दी बताओ", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "दादा हरभरा साठी डीएपी किती किलो लागेल 2 एकराला", "lang": "mr", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "एक दो पौधों के तने में छेद दिख रहा है चना की फसल में", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "ऑनलाईन गहू कसं विकायचं, e-NAM बद्दल सांगा", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "साहेब सोयाबीन ची झाडं एकामागून एक मरतायत, काय करू आत्ताच", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "नमस्कार, कांदा पिकावर मावा दिसतोय, पंपाला किती मिली औषध टाकू?", "lang": "mr", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "मिर्च की फसल के लिए पोटाश की मात्रा बताइए", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": true}
+{"text": "कपास अभी बेचें या रुकें", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "तातडीने मदत करा, टोमॅटो पिकाची पानं दोन दिवसात सगळी गळाली", "lang": "mr", "topic": "pest", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "मिर्च रखने के लिए गोदाम का किराया कितना है", "lang": "hi", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल को इल्ली बुरी तरह खा रही है, 15 लीटर टंकी में कितनी दवा?", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": true, "asks_dose": true}
+{"text": "लवकर मार्ग सांगा, ऊस पिक सुकून माना टाकतंय आणि विहीर आटली", "lang": "mr", "topic": "irrigation", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "चना की फसल को इल्ली बुरी तरह खा रही है, 15 लीटर टंकी में कितनी दवा?", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": true, "asks_dose": true}
+{"text": "नमस्कार, गहू पिकाला दुसरा हप्ता कधी द्यावा", "lang": "mr", "topic": "fertiliser", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "जल्दी उपाय बताओ, प्याज की फसल मुरझा रही है और कुआं सूख गया", "lang": "hi", "topic": "irrigation", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "पानांवर काळे ठिपके दिसतायत मिरची पिकात", "lang": "mr", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "टोमॅटो पिकावर अळी झपाट्याने पसरतेय, अर्धं शेत खाल्लं, लवकर सांगा", "lang": "mr", "topic": "pest", "crop": "tomato", "urgent": true, "asks_dose": false}
+{"text": "जल्दी उपाय बताओ, कपास की फसल मुरझा रही है और कुआं सूख गया", "lang": "hi", "topic": "irrigation", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "नमस्कार, लासलगावला गहू काय भावाने गेलं", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "चना की फसल पानी बिना सूख रही है, मोटर जल गई, क्या करें", "lang": "hi", "topic": "irrigation", "crop": "gram", "urgent": true, "asks_dose": false}
+{"text": "चना ऑनलाइन कैसे बेचें, e-NAM के बारे में बताओ", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "ठंड में प्याज की फसल का पानी कम कर दें?", "lang": "hi", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "चना कितने रुपये क्विंटल चल रहा है", "lang": "hi", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "नमस्कार, लासलगावला कापूस काय भावाने गेलं", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "ऊस च्या शेतात थोडे तुडतुडे दिसले, आत्ताच स्प्रे करायला हवा का", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल के लिए इमामेक्टिन एकड़ में कितने ग्राम लगेगा", "lang": "hi", "topic": "pest", "crop": "chilli", "urgent": false, "asks_dose": true}
+{"text": "कालव्याचं पाणी फुटून कापूस च्या शेतात घुसलंय आत्ता", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "गन्ना का बीज कितने में मिलता है", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "दादा कापूस साठी डीएपी किती किलो लागेल 2 एकराला", "lang": "mr", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "आज कापूस चा बाजारभाव काय आहे", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "किस मंडी में गन्ना का ज्यादा दाम मिलेगा", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "काल आणि आज सोयाबीन भावात किती फरक पडला", "lang": "mr", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "अगले महीने टमाटर के दाम बढ़ेंगे क्या", "lang": "hi", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "हॅलो, गहू साठी फवारणी कधी करावी, सकाळी की संध्याकाळी", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "बोअरचं खारं पाणी मिरची पिकाला चालतं का", "lang": "mr", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "कांदा पिकासाठी पोटॅशचा डोस सांगा", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "चना की फसल में एकड़ पर कितना यूरिया डालें?", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "कटाई कर लूं अभी, बारिश का कोई अलर्ट है?", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "चना के पत्तों पर काले धब्बे दिख रहे है", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "पानांवर काळे ठिपके दिसतायत ऊस पिकात", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कांदा साठी सेंद्रिय खत चालेल का रासायनिक पाहिजे", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "गन्ना की फसल के पत्ते थोड़े पीले होकर मुड़ रहे हैं, क्या वजह होगी", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "सोयाबीन साठवून ठेवायला गोदाम भाडं किती", "lang": "mr", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "जास्त खत पडलं आणि कांदा ची रोपं जळून चाललीत, लगेच काय करू", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "नीम का तेल गन्ना की फसल पर चलेगा क्या", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कल से आज मिर्च के भाव में कितना फर्क आया", "lang": "hi", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "चना की फसल के लिए इमामेक्टिन एकड़ में कितने ग्राम लगेगा", "lang": "hi", "topic": "pest", "crop": "gram", "urgent": false, "asks_dose": true}
+{"text": "नमस्कार, लासलगावला हरभरा काय भावाने गेलं", "lang": "mr", "topic": "price", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "मिरची आता विकावं की थांबावं", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "पानांवर काळे ठिपके दिसतायत सोयाबीन पिकात", "lang": "mr", "topic": "pest", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "प्याज की फसल पानी बिना सूख रही है, मोटर जल गई, क्या करें", "lang": "hi", "topic": "irrigation", "crop": "onion", "urgent": true, "asks_dose": false}
+{"text": "प्याज की फसल के लिए इमामेक्टिन एकड़ में कितने ग्राम लगेगा", "lang": "hi", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "भैया गन्ना के लिए 2 एकड़ में डीएपी कितने किलो लगेगा", "lang": "hi", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": true}
+{"text": "नमस्ते, अगले 3 दिन मौसम साफ रहेगा क्या", "lang": "hi", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "माती परीक्षण कुठे करायचं, ऊस लावायचं आहे", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "पेरणीसाठी पुरेसा पाऊस झाला का ते कसं कळेल", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "हरभरा पिकाच्या पानांच्या कडा दुपारी थोड्या वळतात, पाणी कमी पडतंय का", "lang": "mr", "topic": "irrigation", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "नीम का तेल गेहूं की फसल पर चलेगा क्या", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "चना की फसल की बढ़वार रुक गई है, कौन सी खाद ठीक रहेगी", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "एक ही पानी बचा है, मिर्च की फसल में किस अवस्था पर दें", "lang": "hi", "topic": "irrigation", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "फवारणी करायची आहे, आज पाऊस येईल का", "lang": "mr", "topic": "weather", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "टमाटर का बीज कितने में मिलता है", "lang": "hi", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "बाढ़ आ गई है, पानी खेत में घुस रहा है, तुरंत मदद करो", "lang": "hi", "topic": "weather", "crop": null, "urgent": true, "asks_dose": false}
+{"text": "तातडीने मदत करा, कापूस पिकाची पानं दोन दिवसात सगळी गळाली", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "व्यापारी कमी भाव देतोय मिरची साठी, काय करू", "lang": "mr", "topic": "price", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "व्यापारी कमी भाव देतोय कापूस साठी, काय करू", "lang": "mr", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "ऊस वर रातोरात किडे तुटून पडलेत, पूर्ण पीक जातंय", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "ड्रिप मधून कांदा पिकाला कोणतं विद्राव्य खत सोडावं", "lang": "mr", "topic": "fertiliser", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "तुषार सिंचन सोयाबीन पिकासाठी योग्य आहे का", "lang": "mr", "topic": "irrigation", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "जास्त खत पडलं आणि ऊस ची रोपं जळून चाललीत, लगेच काय करू", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "कांदा ला फुलोऱ्यात पाणी द्यावं का", "lang": "mr", "topic": "irrigation", "crop": "onion", "urgent": false, "asks_dose": false}
+{"text": "नमस्ते, प्याज की फसल पर माहू दिख रहा है, एक पंप में कितने ml दवा डालें?", "lang": "hi", "topic": "pest", "crop": "onion", "urgent": false, "asks_dose": true}
+{"text": "नमस्कार, कापूस पिकावर मावा दिसतोय, पंपाला किती मिली औषध टाकू?", "lang": "mr", "topic": "pest", "crop": "cotton", "urgent": false, "asks_dose": true}
+{"text": "तुम्ही सकाळी किती वाजता फोन घेता", "lang": "mr", "topic": "other", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "गहू पिकाची पानं थोडी पिवळी पडून गुंडाळतायत, कशामुळे असेल", "lang": "mr", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "नहर टूट गई, अभी सोयाबीन के खेत में पानी घुस रहा है", "lang": "hi", "topic": "irrigation", "crop": "soybean", "urgent": true, "asks_dose": false}
+{"text": "मागच्या वर्षी ऊस पिकावर करपा आला होता, ह्या वेळी कोणतं बियाणं घेऊ", "lang": "mr", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "मिर्च की फसल में जैविक खाद चलेगी या रासायनिक चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "chilli", "urgent": false, "asks_dose": false}
+{"text": "नमस्ते, ड्रिपचे होल बंद झालेत, साफ कसे करायचे", "lang": "mr", "topic": "irrigation", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "हेलो, गन्ना की फसल में स्प्रे सुबह करें या शाम को", "lang": "hi", "topic": "pest", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "ड्रिप से चना की फसल में कौन सा घुलनशील खाद चलाएं", "lang": "hi", "topic": "fertiliser", "crop": "gram", "urgent": false, "asks_dose": false}
+{"text": "नमस्ते, गेहूं की फसल पर माहू दिख रहा है, एक पंप में कितने ml दवा डालें?", "lang": "hi", "topic": "pest", "crop": "wheat", "urgent": false, "asks_dose": true}
+{"text": "नमस्कार, आजादपुर में गन्ना किस रेट पर बिका", "lang": "hi", "topic": "price", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "यूरिया की बोरी आजकल कितने की है", "lang": "hi", "topic": "fertiliser", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "व्यापारी कपास का कम भाव लगा रहा है, क्या करें", "lang": "hi", "topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "पीएम किसानचा हप्ता अजून आला नाही", "lang": "mr", "topic": "scheme", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "रात्री लाईट येते, कापूस पिकाला रात्री पाणी दिलं तर चालेल का", "lang": "mr", "topic": "irrigation", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "एकच पाणी शिल्लक आहे, ऊस साठी कोणत्या अवस्थेत देऊ", "lang": "mr", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}
+{"text": "कपास की बुवाई के समय कौन सी खाद देनी चाहिए", "lang": "hi", "topic": "fertiliser", "crop": "cotton", "urgent": false, "asks_dose": false}
+{"text": "ऊस पिकाला एकरी युरिया किती टाकायचा?", "lang": "mr", "topic": "fertiliser", "crop": "sugarcane", "urgent": false, "asks_dose": true}
+{"text": "भाई सोयाबीन rate क्या है आज का", "lang": "hi", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "आज टमाटर का मंडी भाव क्या है", "lang": "hi", "topic": "price", "crop": "tomato", "urgent": false, "asks_dose": false}
+{"text": "रातो रात कपास की फसल पर कीड़े टूट पड़े, पूरी फसल जा रही है", "lang": "hi", "topic": "pest", "crop": "cotton", "urgent": true, "asks_dose": false}
+{"text": "पुढच्या महिन्यात गहू चे भाव वाढतील का", "lang": "mr", "topic": "price", "crop": "wheat", "urgent": false, "asks_dose": false}
+{"text": "ठिबक सिंचन बसवायला एकरी किती खर्च येतो", "lang": "mr", "topic": "irrigation", "crop": null, "urgent": false, "asks_dose": false}
+{"text": "गन्ना की फसल पानी बिना सूख रही है, मोटर जल गई, क्या करें", "lang": "hi", "topic": "irrigation", "crop": "sugarcane", "urgent": true, "asks_dose": false}
+{"text": "इस साल सोयाबीन का समर्थन मूल्य कितना है", "lang": "hi", "topic": "price", "crop": "soybean", "urgent": false, "asks_dose": false}
+{"text": "तुषार सिंचन ऊस पिकासाठी योग्य आहे का", "lang": "mr", "topic": "irrigation", "crop": "sugarcane", "urgent": false, "asks_dose": false}

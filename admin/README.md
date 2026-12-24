@@ -26,6 +26,7 @@ no book text. The code and evidence are in [../code/](../code/); the reading lis
 | QR code, LinkedIn profile | [QR_LinkedIn_yogeshkulkarni.png](QR_LinkedIn_yogeshkulkarni.png) | Slides and posters |
 | Starter issues (good first issues) | [starter_issues.md](starter_issues.md) | Paste into GitHub as issues |
 | Model of the Day LinkedIn posts | [model_of_the_day_linkedin.md](model_of_the_day_linkedin.md) | One post a day, with the constant footer |
+| GitHub description, topics, preview image | [github_page.md](github_page.md) | Set once on the repository page |
 
 ![QR code for Amazon.com](QR_FrugalAI_Amazon_Com.png)
 *Image file: QR_FrugalAI_Amazon_Com.png*

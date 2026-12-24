@@ -1,6 +1,6 @@
 # Farmer query reader (Marathi, Hindi)
 
-> Status: built: rule baseline and test data | model: not trained, not run | reviewed-by-author: no
+> Status: built: rule baseline and test data | model: Dhir 2B prompted and measured; LoRA fine-tune not finished | reviewed-by-author: no
 
 A helpline, a farm science centre or an input dealer gets short questions. This project reads one and returns the
 topic, the crop, whether it is urgent and whether it asks for a dose, so that it can be routed. It runs offline on a
@@ -19,12 +19,16 @@ python -m agrislm ask "कापूस पिकाचा आजचा बाज
 python -m pytest tests -q
 ```
 
-`eval --engine llm` asks the local model named in `config.yaml` (not run yet).
+`eval --engine llm` asks the local model named in `config.yaml`.
+
+`python -m agrislm train` (packages in `requirements-train.txt`) fine-tunes Gemma 3 270M with LoRA on the CPU. It
+saves after each epoch and carries on from the saved adapter when run again. **It has not been finished or scored.**
 
 ## Data
-Generated from templates with a fixed seed: nothing is downloaded and nothing is personal. `test_iid` has the training
-phrasings with new crops; `test_ood` has new phrasings. **The templates were drafted by Claude and not reviewed by a
-native reader or a farmer.**
+Generated from templates with a fixed seed: nothing is downloaded and nothing is personal. `test_iid` has the first
+training phrasings with new crops (queries that name no crop are the same as in training); `test_ood` has new
+phrasings. The train split also uses `agrislm/extra_templates.json`, written by a separate Claude agent that did not
+read the test phrasings. **All templates were drafted by Claude and not reviewed by a native reader or a farmer.**
 
 ## Measured: keyword baseline
 
@@ -52,10 +56,37 @@ marks most queries urgent (114 of 130 that are not) and as dose questions (108 o
 would send almost everything to an officer. It never chose the topic `other`. No speed figure is quoted: other jobs
 were running on the machine.
 
+## Measured: Dhir 2B with a few-shot prompt, not fine-tuned (2026-12-24, main PC, CPU)
+
+The same model and splits, with the prompt now in `agrislm/core.py`: it says what counts as urgent and as a dose
+question and gives five examples. The prompt was chosen on 30 rows of the train split, not on the test splits.
+
+| Split | Rows | Topic | Crop | Urgent | Dose flag | All fields right | Dose questions missed |
+|---|---|---|---|---|---|---|---|
+| test_iid | 92 | 0.86 | 0.69 | 1.00 | 1.00 | 0.61 | 0 of 16 |
+| test_ood | 62 | 1.00 | 0.66 | 1.00 | 1.00 | 0.66 | 0 of 16 |
+
+From `results/dhir-2b-q8-fewshot.csv`, one run. The crop is now the weakest field, and it is lower than with the plain
+prompt. The examples were written by Claude, which had seen the test phrasings; they copy none of them, but the
+result is weaker evidence than a blind test. The dose flag includes the keyword check in code.
+
+## The dose check is not complete
+
+The keyword check that backs up every engine first missed 16 of 72 dose rows in the new training phrasings (a chemical
+named without the word for pesticide, or the word for dose alone). Words for those were added and it now catches all
+72, but that is a fit to the training rows. Real farmers will use words it does not know. It also flags some price
+questions as dose questions, which only sends them to an officer.
+
+## Retrieval
+
+For a query that is not a dose question, not urgent and not `other`, `ask` shows the best passage of the Markdown files
+in `data/docs/` (character trigram BM25, `agrislm/retrieve.py`). The files there are made-up samples. Retrieval quality
+is not measured.
+
 ## Before any real data
 
 Record the dataset's licence, confirm that it allows the intended use, and remove personal details first.
 
 ## Next
-Try a better prompt (say what counts as urgent and as a dose question, with examples), then fine-tune, on the same two
-splits.
+Finish the fine-tune (`train`), then score it on the same two splits and compare it with the prompted Dhir results.
+To score it, set `llm: {kind: lora, model: unsloth/gemma-3-270m-it}` in `config.yaml` and run `eval --engine llm`.

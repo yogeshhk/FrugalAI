@@ -26,11 +26,17 @@ def main(argv=None):
     e.add_argument("--engine", choices=["rules", "llm"], default=None, help="default: config.yaml")
     a = sub.add_parser("ask", help="read one query")
     a.add_argument("text")
+    sub.add_parser("train", help="LoRA fine-tune a small model on the train split (see requirements-train.txt)")
     args = parser.parse_args(argv)
 
     if args.cmd == "data":
         data = write_all(ROOT / "data")
         say("wrote " + ", ".join(f"{len(rows)} {name}" for name, rows in data.items()) + f" to {ROOT / 'data'}")
+        return
+    if args.cmd == "train":
+        from .train import train
+
+        say(json.dumps(train(log=say)))
         return
     settings = load_settings()
     if args.cmd == "eval":
@@ -45,6 +51,10 @@ def main(argv=None):
     fields = reader.read(args.text)
     say(json.dumps(fields))
     say(reader.next_step(fields))
+    passage = reader.passage(args.text, fields)
+    if passage:
+        say(f"from {passage['file']}, {passage['title']}:")
+        say(passage["text"])
 
 
 if __name__ == "__main__":

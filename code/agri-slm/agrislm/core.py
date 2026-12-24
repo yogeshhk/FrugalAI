@@ -8,16 +8,27 @@ from pathlib import Path
 
 import yaml
 
-from . import rules
+from . import retrieve, rules
 from .data import CROPS, TOPICS
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Chosen on a sample of the train split, never on the test splits.
 SYSTEM = (
-    "You read one farmer's query in Marathi or Hindi. Reply with JSON only: "
-    '{"topic": one of ' + ", ".join(TOPICS) + ', "crop": one of ' + ", ".join(CROPS) + " or null, "
-    '"urgent": true or false, "asks_dose": true or false}. asks_dose is true when the farmer asks how much of a '
-    "chemical or fertiliser to use. Do not answer the query."
+    "You label one farmer's message in Marathi or Hindi. Do not answer it. Reply with JSON only, with these keys.\n"
+    '"topic": one of ' + ", ".join(TOPICS) + ". pest covers insects and disease; other covers greetings, thanks and "
+    "questions about the call itself.\n"
+    '"crop": one of ' + ", ".join(CROPS) + ", or null when no crop is named.\n"
+    '"urgent": almost always false. true only when the crop is being destroyed or is drying up right now, or the '
+    "farmer asks for immediate help. An ordinary question is false, even about pests or disease.\n"
+    '"asks_dose": almost always false. true only when the farmer asks what quantity of a pesticide or fertiliser to '
+    "use (how many ml, grams or kilos). Asking which one to use, when to water, or a price is false.\n"
+    "Examples:\n"
+    'वांग्याचे पान कुरतडलेले दिसते, काय असेल? -> {"topic":"pest","crop":null,"urgent":false,"asks_dose":false}\n'
+    'सगळे शेत करपून चालले आहे, ताबडतोब कोणीतरी या. -> {"topic":"pest","crop":null,"urgent":true,"asks_dose":false}\n'
+    'पंपाच्या एका टाकीत औषध किती ग्रॅम घालू? -> {"topic":"pest","crop":null,"urgent":false,"asks_dose":true}\n'
+    'गोदामात माल ठेवण्याचे भाडे किती आहे? -> {"topic":"price","crop":null,"urgent":false,"asks_dose":false}\n'
+    'कौन सा बीज अच्छा रहेगा? -> {"topic":"other","crop":null,"urgent":false,"asks_dose":false}'
 )
 
 SCHEMA = {
@@ -46,6 +57,10 @@ class QueryReader:
         self._llm = llm
 
     def llm(self):
+        if self._llm is None and self.settings["llm"].get("kind") == "lora":
+            from .train import LoraChat
+
+            self._llm = LoraChat(self.settings["llm"]["model"])
         if self._llm is None:
             from frugalai_common.chat import make_chat
 
@@ -73,3 +88,9 @@ class QueryReader:
         if fields["topic"] == "other":
             return "ask what the farmer needs"
         return "search the official documents for " + fields["topic"]
+
+    def passage(self, text: str, fields: dict):
+        """A passage of the local documents, only for queries that are neither dose questions, urgent nor other."""
+        if fields["asks_dose"] or fields["urgent"] or fields["topic"] == "other":
+            return None
+        return retrieve.search(text, retrieve.load())

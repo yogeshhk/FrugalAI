@@ -2,7 +2,7 @@
 
 Nothing is downloaded, so there is no licence question. The split tests generalisation, as in finetune-slm:
 
-  train     templates TRAIN_T, crops CROPS_TRAIN
+  train     templates TRAIN_T and extra_templates.json, crops CROPS_TRAIN
   test_iid  templates TRAIN_T, crops CROPS_TEST  (same phrasings, new crops)
   test_ood  templates TEST_T,  crops CROPS_TEST  (phrasings never seen in training; the rules are not tuned on them)
 
@@ -118,12 +118,25 @@ def make_split(templates: dict, crops: list, seed: int, per_template: int = 4) -
     return rows
 
 
+EXTRA_FILE = Path(__file__).with_name("extra_templates.json")
+
+
 def build_all() -> dict:
-    return {
-        "train": make_split(TRAIN_T, CROPS_TRAIN, seed=1),
+    """train also uses the extra templates, which were written without sight of the test sets; the two test splits
+    do not use them, so their rows stay as before. An extra row that repeats a test query is dropped."""
+    test = {
         "test_iid": make_split(TRAIN_T, CROPS_TEST, seed=2),
         "test_ood": make_split(TEST_T, CROPS_TEST, seed=3),
     }
+    train = make_split(TRAIN_T, CROPS_TRAIN, seed=1)
+    if EXTRA_FILE.is_file():
+        extra = json.loads(EXTRA_FILE.read_text(encoding="utf-8"))
+        seen = {r["text"] for r in train} | {r["text"] for rows in test.values() for r in rows}
+        for row in make_split(extra, CROPS_TRAIN, seed=4):
+            if row["text"] not in seen:
+                seen.add(row["text"])
+                train.append(row)
+    return {"train": train, **test}
 
 
 def write_all(folder: Path) -> dict:

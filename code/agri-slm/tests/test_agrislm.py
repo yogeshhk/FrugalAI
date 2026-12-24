@@ -53,6 +53,14 @@ def test_settings_come_from_config_yaml():
     assert load_settings()["engine"] in ("rules", "llm")
 
 
+def test_retrieval_finds_the_matching_passage_and_stays_silent_for_dose_and_weather():
+    reader = QueryReader({"engine": "rules", "llm": {}})
+    ask = "पीक विमा योजनेसाठी अर्ज कसा करावा?"
+    assert "विमा" in reader.passage(ask, reader.read(ask))["title"]
+    for text in ("कापूस पिकाला युरिया किती टाकावा?", "उद्या पाऊस पडेल का?"):
+        assert reader.passage(text, reader.read(text)) is None
+
+
 def test_a_crop_name_inside_another_word_is_not_a_crop():
     assert rules.find_crop("उद्या पाऊस पडेल का?") is None
     assert rules.find_crop("ऊस पिकाला पाणी कधी द्यावे?") == "sugarcane"

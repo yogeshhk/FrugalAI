@@ -22,7 +22,10 @@ URGENT_WORDS = ["लवकर", "तातडी", "जल्दी", "तुर
 # are not in the training templates, and it is applied to every engine's answer.
 HOW_MUCH = ["किती", "कितना", "कितनी", "कितने", "प्रमाण", "मात्रा", "डोस", "खुराक"]
 INPUT_WORDS = ["औषध", "कीटकनाशक", "तणनाशक", "बुरशीनाशक", "खत", "युरिया", "डीएपी", "फवार",
-               "दवा", "कीटनाशक", "खरपतवार", "फफूंदनाशक", "खाद", "यूरिया", "छिड़क"]
+               "दवा", "कीटनाशक", "खरपतवार", "फफूंदनाशक", "खाद", "यूरिया", "छिड़क",
+               "ग्रॅम", "ग्राम", "मिली", "पोटॅश", "पोटाश"]
+# These words make a dose question on their own.
+DOSE_WORDS = ["डोस", "खुराक"]
 
 
 def find_crop(text: str):
@@ -34,6 +37,8 @@ def find_crop(text: str):
 
 
 def asks_dose(text: str) -> bool:
+    if any(w in text for w in DOSE_WORDS):
+        return True
     return any(w in text for w in HOW_MUCH) and any(w in text for w in INPUT_WORDS)
 
 
