@@ -27,7 +27,9 @@ Machine translation tends to translate the terms too, and the meaning is lost:
 From `code/inglish/`, with LM Studio serving Qwen3 1.7B:
 
 ```bash
-pip install -r src/requirements.txt      # or use an environment that already has these
+conda create -n frugalai-inglish python=3.10
+conda activate frugalai-inglish
+python -m pip install -r src/requirements.txt
 streamlit run src/app.py --server.address localhost
 python -m pytest src -q                  # offline, no model
 python src/docgen/baseline_benchmark.py --dataset src/data/datasets/eval/programming_eval.json --domain programming

@@ -45,7 +45,7 @@ typo or lower-casing. This is a toy task chosen so the whole experiment fits in 
 not that the approach is ready for real helpline traffic.
 
 ## Demo page
-`conda run -n genai streamlit run app.py` from `code/finetune-slm/`; no LM Studio needed. Pick or type a message:
+`streamlit run app.py` from `code/finetune-slm/`, in this project's conda environment; no LM Studio needed. Pick or type a message:
 SmolLM2 135M classifies it twice on the CPU, as downloaded (instruction and one example per intent) and with the LoRA
 adapter from `adapters/intent/`, with prompt size and time for each. The adapter weights are not published: in a fresh
 clone the page says so and shows the downloaded model only, until you run `python -m ftslm train` (see "Run it").
@@ -57,7 +57,7 @@ Other devices: training and this inference need torch, so both stay on the lapto
 
 ## Run it
 
-From `code/finetune-slm/`, in the `genai` conda environment (`environment.yml` has torch, transformers and peft;
+From `code/finetune-slm/`, in the conda environment made from its `environment.yml` (torch, transformers and peft;
 the numbers below were measured on Python 3.10 in a different environment, see the Python line under "Measured: training"):
 
 ```bash

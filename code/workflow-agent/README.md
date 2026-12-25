@@ -5,7 +5,7 @@
 
 Two small workflows on local models, one real and one a pattern demo.
 
-- `faqintake/`: a concept-intake workflow on the author's QCNP FAQ notes. It does the mechanical half of the
+- `faqintake/`: a concept-intake workflow on the author's private FAQ notes. It does the mechanical half of the
   author's `concept-intake` skill (find where a concept already lives, decide new or covered, draft the FAQ entry,
   lint it, list what else would need updating). The evaluation data is the author's 36 real FAQ entries, which are
   private. A folder of 5 invented sample entries (`sample_faqs/`) is used by default, so anyone can run it; see
@@ -15,7 +15,7 @@ Two small workflows on local models, one real and one a pattern demo.
 
 ## faqintake: what it does and what it does not
 
-The skill (`~/.claude/skills/concept-intake/SKILL.md`, authority in `LaTeX/books/QCNP/docs/CONCEPT_INTAKE.md` in TeachingQuantumTech) has six
+The skill it imitates (a private, written procedure the author follows with a large model) has six
 steps. A small model can do only part of them:
 
 | Skill step | In the workflow |
@@ -66,9 +66,9 @@ it is opt-in: also set `FAQINTAKE_RUN_CONCEPT_CHECK=1` once you have read `docs/
 only lets you run the code. The files in `results/` were produced on the private entries.
 
 ## Demo page
-`conda run -n genai streamlit run app.py` from `code/workflow-agent/`, with LM Studio serving Qwen3 1.7B and
+`streamlit run app.py` from `code/workflow-agent/`, in this project's conda environment, with LM Studio serving Qwen3 1.7B and
 nomic-embed-text. Two tabs: "Helpline" (the `wfagent` workflow on sample data, every step marked code or model) and
-"Already covered?" (`faqintake` with drafting off). The page uses the QCNP folder next to this repo when it exists,
+"Already covered?" (`faqintake` with drafting off). The page uses the author's own notes folder when it is present,
 else `sample_faqs/`. `make_graph_figures.py` draws the workflow pictures used in the talk.
 
 ### Layout and choices
@@ -95,7 +95,7 @@ need no server.
 
 ## Run it
 
-From `code/workflow-agent/`, in the `genai` conda environment. A real `intake` run or an `eval` needs LM Studio
+From `code/workflow-agent/`, in the conda environment made from its `environment.yml`. A real `intake` run or an `eval` needs LM Studio
 serving the embedding model nomic-embed-text-v1.5 (the duplicate and theme checks embed the text), and `intake`
 and the draft evaluation also need a chat model. `--fake` needs no server. The embedding results are cached in
 `cache/embeddings.json` (git-ignored), so an `eval` that has already run once needs no server for the same texts.

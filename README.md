@@ -43,15 +43,21 @@ search the official documents for price
 Then comes a passage from a made-up sample note, in Marathi: "Check today's market price on the board or at the office
 of the nearest market committee. The price changes every day." The program gives no farm advice.
 
-**2. A real small model.** Install [LM Studio](https://lmstudio.ai), download the model `qwen/qwen3-1.7b` in it, load
-it and start the local server (port 1234). Then ask a question about a folder of sample notes, from
-`code/agri-slm` where step 1 left you:
+**2. A real small model.** First index and search a folder of sample notes, still with no model, from `code/agri-slm`
+where step 1 left you:
 
 ```powershell
 Set-Location ../wiki-rag
 conda env create -f environment.yml
 conda activate frugalai-wiki-rag
 python -m wikirag index sample_wiki
+python -m wikirag search sample_wiki "mango watering"
+```
+
+Then install [LM Studio](https://lmstudio.ai), download the model `qwen/qwen3-1.7b` in it, load it, start the local
+server (port 1234) and ask:
+
+```powershell
 python -m wikirag ask sample_wiki "Which coach and seat is my train ticket for?" --model qwen/qwen3-1.7b --no-think
 ```
 
@@ -59,7 +65,7 @@ It prints the answer and the note it came from (`travel.md`). The model runs on 
 
 **More.** Several projects have a Streamlit page. Create the project's environment from its folder, follow its README
 (most pages need the local model server), then run `streamlit run app.py` there. Models are downloaded once; after
-that the demos run without internet. One exception: the podcast audio step of Audio in inglish can use an online voice
+that the demos run without internet. One exception: the podcast audio step in [inglish](code/inglish/) can use an online voice
 service; it is off by default.
 
 ## Choosing models
@@ -81,7 +87,7 @@ A small reasoning check in Marathi and Hindi, on whichever model the `reasoning`
 | [finetune-slm](code/finetune-slm/) | LoRA fine-tuning on a CPU: an intent router and a Marathi question-answering study | measured, one seed, one machine |
 | [wiki-rag](code/wiki-rag/) | Answers from a folder of notes, with the passages used | retrieval measured |
 | [quantum-wiki](code/quantum-wiki/) | Answers with page numbers from a syllabus PDF with tables | measured on one machine |
-| [voice-form](code/voice-form/) | Speak a form in Marathi or Hindi, confirm before saving | extraction measured on script text only |
+| [voice-form](code/voice-form/) | Speak a form in Marathi or Hindi, confirm before saving; in Marathi it asks for what is missing, one question at a time | extraction measured on script text only |
 | [workflow-agent](code/workflow-agent/) | A small model inside a fixed workflow with checks and repair | first measurements |
 | [inglish](code/inglish/) | Technical English to Hindi and Marathi, keeping the technical terms, translated by a local model | see its README |
 | [dhir-server](code/dhir-server/) | Run the Indian model Dhir 2B with its own llama-server | recipe, measured |

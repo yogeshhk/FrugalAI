@@ -133,7 +133,12 @@ def test_faq_describes_its_folder_and_the_sample_passes_the_linter():
     assert "32 test questions" in fi.score_note() and len(fi.examples()) == 3
 
 
-def test_faq_status_follows_the_embedding_kind():
+def test_faq_status_follows_the_embedding_kind(tmp_path, monkeypatch):
+    empty = tmp_path / "models.json"          # code/models.json would replace the url below with the real server's
+    empty.write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("FRUGALAI_MODELS", str(empty))
+    for name in ("FAQINTAKE_LLM_URL", "FRUGALAI_LLM_URL"):
+        monkeypatch.delenv(name, raising=False)
     s = config.load_settings(ROOT / "config.yaml")
     s["embedding"]["kind"] = "fake"
     assert FaqIntake(draft=False, settings=s).status().ready

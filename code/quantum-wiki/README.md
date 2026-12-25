@@ -50,7 +50,7 @@ LangChain is used for documents, embeddings, the vector store, BM25 and the chat
 project calls the installed Docling directly and wraps its chunks as LangChain `Document`s itself.
 
 ## Demo page
-`conda run -n genai streamlit run app.py` from `code/quantum-wiki/`, with LM Studio serving Qwen3 1.7B and
+`streamlit run app.py` from `code/quantum-wiki/`, in this project's conda environment, with LM Studio serving Qwen3 1.7B and
 nomic-embed-text, after the parse below. Five fixed questions (picked by the author as clear examples) or your own;
 each goes to the model alone and with RAG, side by side, with the measured score underneath.
 
@@ -71,12 +71,12 @@ python -m qwiki eval --systems agent,struct,naive --sets dev,heldout     # resum
 python -m pytest code/quantum-wiki/tests -q                              # from the repo root; offline
 ```
 
-`qwiki` imports `frugalai_common` from `code/common/`. In the `genai` environment the package is not installed, so put it on
-the path first. From `code/quantum-wiki/` in PowerShell:
+`qwiki` imports `frugalai_common` from `code/common/`. This project's `environment.yml` installs it. In an environment
+of your own that does not have it, put it on the path first. From `code/quantum-wiki/` in PowerShell:
 
 ```powershell
 $env:PYTHONPATH = "..\common"
-conda run -n genai python -m qwiki ask "Which courses are optional?"
+python -m qwiki ask "Which courses are optional?"
 ```
 
 Without it, `python -m qwiki` stops with `ModuleNotFoundError: No module named 'frugalai_common'`. The tests do not

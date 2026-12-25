@@ -12,6 +12,8 @@ laptop, one vertical at a time.
   built and passed its tests, but its parse, cards, ask and eval steps (PDF and models) were not run.
 - [ ] Fresh-clone steps that need a served model or a download were not run: model answers in `agri-slm` and
   `wiki-rag`, fine-tuning, the camera demo, the speech models.
+- [ ] Author decides: an `environment.yml` for `inglish` (the only runnable project without one).
+- [ ] Author decides: a small GitHub Actions run of the offline tests and link check on each push.
 - [ ] Author decides, one project at a time: slim the project list (`doc-ai`, `gesture-switch`, `faqintake`, `dhir-server`).
 
 ## Parked (author, 2026-12-25: later, no downloads now)
@@ -27,7 +29,8 @@ laptop, one vertical at a time.
   the `reasoning` role.
 
 ## Voice form
-- [ ] Put the ask-back dialogue on the demo page (`voice-form/app.py`) and try it with spoken answers.
+- [ ] Try the ask-back conversation on the demo page in a browser with spoken answers (tested with fakes only).
+- [ ] A native reader checks the Marathi wording of the ask-back questions (`voiceform/dialogue.py`).
 
 ## New, one at a time
 - [ ] Aeroplane-mode Marathi: ask aloud, hear the answer from your own documents (`voice-form` plus `wiki-rag`).

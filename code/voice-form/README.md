@@ -66,7 +66,8 @@ for speaking, not for listening. It is a slot to fill if the weights become avai
 | Path | What |
 |------|------|
 | `config.yaml` | the choices: speech model, route, language model (`http` server, `llama_cpp` GGUF inside the program, or `fake`), sinks, folders. `VOICEFORM_CONFIG` names another file |
-| `voiceform/core.py` | `VoiceForm`, the one class the page and the command line call: start, read or hear, rows, follow-ups, confirm and save |
+| `voiceform/core.py` | `VoiceForm`, the one class the page and the command line call: start, read or hear, rows, follow-ups, ask back, confirm and save |
+| `voiceform/dialogue.py` | the ask-back conversation in Marathi, plain code (see "Ask back") |
 | `app.py` | the Streamlit demo page; it only draws |
 | `voiceform/config.py` | paths, model ids and hashes; reads `config.yaml` |
 | `voiceform/schema.py` | loads the YAML forms |
@@ -84,12 +85,13 @@ for speaking, not for listening. It is a slot to fill if the weights become avai
 | `tests/` | offline tests (no model server, no download, no network) |
 
 ## Demo page
-`conda run -n genai streamlit run app.py` from `code/voice-form`, with LM Studio serving Qwen3 1.7B. Speak into the
+`streamlit run app.py` from `code/voice-form`, in this project's conda environment, with LM Studio serving Qwen3 1.7B. Speak into the
 browser microphone, play one of your own sample recordings (`eval/audio/`, local only), or type. The page shows the
 transcript, each field with the words it came from, the follow-up questions and the English request, and saves to
 `outbox/` only after "Confirm and save", a button that stays disabled until every required field is filled and valid
 (`sinks.send` checks the same and raises `InvalidRecord` otherwise). The side panel shows the machine (CPU, RAM, GPU), the Wi-Fi state and the
-blocked-connection counter. Speech to text uses IndicConformer on the CPU.
+blocked-connection counter. Speech to text uses IndicConformer on the CPU. In Marathi, "Ask me, one question at a time"
+under the form starts the ask-back conversation (see "Ask back").
 
 To run the language model inside the program instead of LM Studio, set `llm.kind: llama_cpp` and `llm.gguf` in
 `config.yaml` (no server needed; this is the route a phone or a Raspberry Pi would take). The page needs `code/common`
@@ -99,7 +101,7 @@ importable: installed (`-e ../common`) or on `PYTHONPATH`.
 *Image file: ../../docs/images/frugal_voice_filled.png*
 
 ## Run it
-From `code/voice-form`, in the `genai` conda environment (the one this project was built and tested in; `environment.yml` lists what it needs):
+From `code/voice-form`, in the conda environment made from its `environment.yml`:
 ```
 python -m voiceform download                      # once, needs internet; nothing else does
 python -m voiceform fill --form service_ticket --lang mr --text "नाव हरी गावडे. गाव मोरगाव. ..."
@@ -228,14 +230,18 @@ It names the required fields that are missing, asks for one at a time, and reads
 - After three unusable answers a field is left empty "to fill by hand"; such a record is never confirmed or saved.
 - Nothing is saved unless the read-back is accepted and `--save` is given.
 
+**On the demo page** the same conversation starts from the button under the form, after a first utterance in Marathi.
+Answers are typed or spoken; the questions are shown, not spoken. "हो" to the read-back does not save: that still takes
+"Confirm and save". "Stop asking, keep the form" goes back to free speech with everything filled so far.
+
 `--route direct` reads the first utterance with the model; the default, `rules`, needs no model but does not pick up
-names or villages, so they are asked. An answer may be the path of an audio file. The dialogue is command line only;
-the demo page still lists the questions without the conversation.
+names or villages, so they are asked. An answer may be the path of an audio file.
 
 Tried on 2026-12-25 (main PC, CPU): the three Marathi recordings in `eval/audio`, speech model `indicconformer`.
 With `--route direct` (Dhir 2B) every required field came from the recording, so only the read-back was needed. With
 `--route rules` the dialogue asked for the missing names and villages. The answers were typed; spoken answers, and the
-correct, cancel and retry paths, were tested with text only.
+correct, cancel and retry paths, were tested with text only. The page's conversation was tested with a fake model and
+fake speech through Streamlit's test runner, not yet in a browser with a real microphone.
 
 ## Tests
 `python -m pytest code/voice-form -q` from the repo root (offline; ffmpeg is needed for the audio round-trip test).

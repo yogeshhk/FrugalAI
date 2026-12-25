@@ -30,7 +30,7 @@ BM25 is the default, with no extra dependencies, because it is light, easy to te
 notes. Dense search stays an option. Hindi and Marathi words are tokenised as whole words.
 
 ## Demo page
-`conda run -n genai streamlit run app.py` from `code/wiki-rag/`, with LM Studio serving Qwen3 1.7B and
+`streamlit run app.py` from `code/wiki-rag/`, in this project's conda environment, with LM Studio serving Qwen3 1.7B and
 nomic-embed-text. The page works on a temporary copy of `sample_wiki/`: ask a question, see the notes it read, or add
 a note and ask about it straight away. Arithmetic goes to the calculator route, not the model.
 
@@ -52,7 +52,7 @@ notes folder and top-k. `WIKIRAG_CONFIG` names another config file.
 
 ## Run it
 
-From `code/wiki-rag/` with a model server running (LM Studio on port 1234, or `--backend ollama`):
+From `code/wiki-rag/`. Only the train-ticket `ask` line needs a model server (LM Studio on port 1234, or `--backend ollama`):
 
 ```bash
 python -m wikirag index sample_wiki

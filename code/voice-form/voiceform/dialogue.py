@@ -128,8 +128,9 @@ class Dialogue:
         return q
 
     def summary(self) -> str:
+        """Every value that would be saved, optional unsure ones included, so nothing is confirmed unheard."""
         return "; ".join("%s: %s" % (self._label(f.name), self._value(f.name).value) for f in self.form.fields
-                         if self._value(f.name).status == FILLED)
+                         if self._value(f.name).status in (FILLED, UNCERTAIN))
 
     def start(self) -> str:
         needed = [f.name for f in self.form.fields if f.required and self._value(f.name).status != FILLED]

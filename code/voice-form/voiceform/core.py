@@ -8,6 +8,7 @@ A page only draws what this class returns and calls its methods when the person 
     vf.rows()                             # each field: value, check, the words it came from
     vf.turn.questions                     # what is still to ask
     vf.read("वय चोवीस")                    # a follow-up or a correction is merged into the same record
+    vf.ask_back(); vf.reply("चोवीस")       # or let it ask, one field at a time (Marathi, dialogue.py)
     vf.can_save(), vf.confirm_and_save()  # saving is refused until every required field is filled and valid
 
 Engines are loaded when first needed and then kept: the speech model takes about 30 s to load.
@@ -20,10 +21,11 @@ from typing import Dict, List, Optional
 
 import yaml
 
+from frugalai_common import netguard
 from frugalai_common.machine import lm_models
 
-from . import audio, config, pipeline
-from .record import FILLED, MISSING
+from . import audio, config, dialogue, pipeline
+from .record import FILLED, MISSING, english_request, follow_up_questions
 from .schema import load_forms
 
 LANGS = {"mr": "Marathi", "hi": "Hindi"}   # the languages offered for speech
@@ -75,6 +77,8 @@ class VoiceForm:
         self.turn: Optional[pipeline.Turn] = None
         self.source = ""               # where the last utterance came from: microphone, sample <id>, typed
         self.saved: Optional[Dict[str, Path]] = None
+        self.talk: Optional[dialogue.Dialogue] = None   # the ask-back conversation, when one was started
+        self.exchange: List[tuple] = []                 # its lines: ("asked" | "heard", text)
 
     # ------------------------------------------------------------------ setup
     def start(self, form_id: str, lang: str) -> None:
@@ -86,6 +90,7 @@ class VoiceForm:
 
     def new_record(self) -> None:
         self.turn, self.source, self.saved = None, "", None
+        self.stop_asking()
 
     def model_info(self, lang: Optional[str] = None) -> ModelInfo:
         lang = lang or self.lang
@@ -140,7 +145,51 @@ class VoiceForm:
         self.turn = pipeline.run(self.form, self.lang, wav=wav, text=text, asr=asr, route=self.route, llm=llm,
                                  previous=previous, today=self.today or _dt.date.today())
         self.source, self.saved = source, None
+        self.stop_asking()             # a new utterance changes the record, so an old read-back no longer holds
         return self.turn
+
+    # ------------------------------------------------------------------ ask back, one field at a time
+    def can_ask_back(self) -> bool:
+        """The conversation is in Marathi only, and it starts from a first utterance that is not saved yet."""
+        return self.lang == dialogue.LANG and self.turn is not None and not self.saved
+
+    def asking(self) -> bool:
+        """The conversation is waiting for an answer."""
+        return self.talk is not None and self.talk.state not in (dialogue.DONE, dialogue.MANUAL, dialogue.CANCELLED)
+
+    def ask_back(self) -> str:
+        """Start the conversation on the current record. Returns the first thing to say."""
+        if not self.can_ask_back():
+            raise RuntimeError("ask back needs a first utterance in Marathi and a record that is not saved")
+        self.talk = dialogue.Dialogue(self.form, self.turn.record, today=self.today)
+        say = self.talk.start()
+        self.exchange = [("asked", say)]
+        return say
+
+    def reply(self, text: str) -> str:
+        """One answer. Returns the next thing to say. It never saves; cancelling discards the record."""
+        if not self.asking():
+            raise RuntimeError("no question is waiting; call ask_back() first")
+        say = self.talk.answer(text)
+        self.exchange += [("heard", text), ("asked", say)]
+        if self.talk.state == dialogue.CANCELLED:
+            self.new_record()
+            return say
+        rec = self.turn.record
+        self.turn.english = english_request(rec, self.form)
+        self.turn.questions = follow_up_questions(rec, self.form)
+        return say
+
+    def reply_bytes(self, data: bytes) -> str:
+        """One spoken answer: speech to text on this machine, then reply()."""
+        wav, asr = audio.load_bytes(data), self.load_speech()
+        with netguard.offline():
+            text = asr.transcribe(wav, self.lang).text
+        return self.reply(text)
+
+    def stop_asking(self) -> None:
+        """Leave the conversation; what was filled so far is kept."""
+        self.talk, self.exchange = None, []
 
     # ------------------------------------------------------------------ results
     def rows(self) -> List[FieldRow]:

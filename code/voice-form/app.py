@@ -68,34 +68,77 @@ def heard(do, needs_speech=True):
         do()
 
 
-first = vf.turn is None
-st.markdown('<div class="h">%s</div>' % ("Speak" if first else "Answer a follow-up or correct a value"),
-            unsafe_allow_html=True)
-t_mic, t_sample, t_type = st.tabs(["Microphone", "Sample recordings", "Type"])
-key = "%s:%s" % (form_id, lang)
-with t_mic:
-    rec = st.audio_input("Press the microphone and speak", key="mic_" + key + str(bool(first)))
-    if rec is not None and st.button("Fill from my recording", type="primary"):
-        heard(lambda: vf.hear_bytes(rec.getvalue(), source="microphone"))
-with t_sample:
-    found = vf.samples()
-    if not found:
-        st.info("No sample recordings for this form and language on this machine (eval/audio is local only).")
-    for s in found:
-        a, b = st.columns([3, 1])
-        a.audio(str(s.path))
-        if b.button("Use " + s.id, key="use_" + s.id, use_container_width=True):
-            heard(lambda s=s: vf.hear_file(s.path, source="sample " + s.id))
-with t_type:
-    typed = st.text_area("What the worker said", key="typed_" + key, height=90)
-    if st.button("Fill from text") and typed.strip():
-        heard(lambda: vf.read(typed.strip(), source="typed"), needs_speech=False)
+def draw_input():
+    """The first utterance, or a later one that adds to or corrects the record."""
+    first = vf.turn is None
+    st.markdown('<div class="h">%s</div>' % ("Speak" if first else "Answer a follow-up or correct a value"),
+                unsafe_allow_html=True)
+    t_mic, t_sample, t_type = st.tabs(["Microphone", "Sample recordings", "Type"])
+    key = "%s:%s" % (form_id, lang)
+    with t_mic:
+        rec = st.audio_input("Press the microphone and speak", key="mic_" + key + str(bool(first)))
+        if rec is not None and st.button("Fill from my recording", type="primary"):
+            heard(lambda: vf.hear_bytes(rec.getvalue(), source="microphone"))
+    with t_sample:
+        found = vf.samples()
+        if not found:
+            st.info("No sample recordings for this form and language on this machine (eval/audio is local only).")
+        for s in found:
+            a, b = st.columns([3, 1])
+            a.audio(str(s.path))
+            if b.button("Use " + s.id, key="use_" + s.id, use_container_width=True):
+                heard(lambda s=s: vf.hear_file(s.path, source="sample " + s.id))
+    with t_type:
+        typed = st.text_area("What the worker said", key="typed_" + key, height=90)
+        if st.button("Fill from text") and typed.strip():
+            heard(lambda: vf.read(typed.strip(), source="typed"), needs_speech=False)
+
+
+def draw_exchange():
+    for who, text in vf.exchange:
+        st.markdown('<div class="a"><b>%s:</b> %s</div>' % ("Page" if who == "asked" else "You", html.escape(text)),
+                    unsafe_allow_html=True)
+
+
+def draw_answer():
+    """The ask-back conversation: one question, one answer, spoken or typed."""
+    st.markdown('<div class="h">One question at a time</div>', unsafe_allow_html=True)
+    draw_exchange()
+    n = "%d" % len(vf.exchange)            # a new key per question, so an old recording is not used twice
+    say = None
+    with st.form("answer_" + n):
+        typed = st.text_input("Type the answer")
+        if st.form_submit_button("Answer") and typed.strip():
+            say = vf.reply(typed.strip())
+    rec = st.audio_input("Or speak the answer", key="answer_mic_" + n)
+    if rec is not None and st.button("Answer from my recording", type="primary"):
+        with st.spinner("Listening (the speech model takes about 30 s to load, once)..."):
+            say = vf.reply_bytes(rec.getvalue())
+    if st.button("Stop asking, keep the form"):
+        vf.stop_asking()
+        st.rerun()
+    if say is not None:
+        state.notice = say if vf.turn is None else ""     # cancelled: the record is gone, so say so once
+        st.rerun()
+
+
+if state.get("notice"):
+    st.info(state.pop("notice"))
+if vf.asking():
+    draw_answer()
+else:
+    draw_input()
 
 turn = vf.turn
 if turn is None:
     st.stop()
 
-if turn.followup:
+if vf.talk is not None and not vf.asking():
+    with st.expander("The conversation", expanded=True):
+        draw_exchange()
+    if vf.can_save():
+        st.success("Nothing is saved yet. Check the form below, then press Confirm and save.")
+elif turn.followup and vf.talk is None:
     if turn.changed:
         st.success("Added or changed: " + ", ".join(vf.changed_labels()) + ". Everything else is kept as it was.")
     else:
@@ -122,6 +165,10 @@ st.markdown("<table style='width:100%'><tr><th>Field</th><th>Value</th><th>Check
 if turn.questions:
     st.markdown('<div class="h">Still to ask</div>' + "".join('<div class="a">%s</div>' % html.escape(q)
                                                                 for q in turn.questions), unsafe_allow_html=True)
+if vf.can_ask_back() and vf.talk is None:
+    if st.button("Ask me, one question at a time (Marathi)"):
+        vf.ask_back()
+        st.rerun()
 st.markdown('<div class="h">Request for the next system (written by code)</div><div>%s</div>'
             % html.escape(turn.english), unsafe_allow_html=True)
 
