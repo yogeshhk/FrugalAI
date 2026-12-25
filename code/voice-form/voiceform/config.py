@@ -13,6 +13,8 @@ from pathlib import Path
 
 import yaml
 
+from frugalai_common import models
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_FILE = Path(os.environ.get("VOICEFORM_CONFIG", ROOT / "config.yaml"))
 
@@ -51,6 +53,13 @@ ASR_NAME = SETTINGS["asr"]
 ROUTE = SETTINGS["route"]
 
 _LLM = SETTINGS["llm"]
+_ROLE = models.role("answering", ROOT)          # code/models.json
+if _LLM["kind"] == "http" and _ROLE:
+    if _ROLE.get("model", _LLM["model"]) != _LLM["model"]:
+        _LLM["per_lang"] = {}                   # another model was chosen: use it for every language
+    if _ROLE.get("url", _LLM["url"]) != _LLM["url"]:
+        _LLM["servers"] = {**(_LLM["servers"] or {}), _ROLE.get("model", _LLM["model"]): _ROLE["url"]}
+    _LLM = {**_LLM, **{k: v for k, v in _ROLE.items() if k != "url"}}
 LLM_KIND = _LLM["kind"]
 LLM_URL = os.environ.get("VOICEFORM_LLM_URL", _LLM["url"])
 DHIR_MODEL = "dhir-2b"                  # the --alias used in code/dhir-server/README.md

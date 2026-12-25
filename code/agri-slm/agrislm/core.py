@@ -62,7 +62,10 @@ class QueryReader:
 
             self._llm = LoraChat(self.settings["llm"]["model"])
         if self._llm is None:
+            from frugalai_common import models
             from frugalai_common.chat import make_chat
+
+            models.apply(self.settings["llm"], "answering", Path(__file__).resolve().parents[1])   # code/models.json
 
             self._llm = make_chat(self.settings["llm"])
         return self._llm

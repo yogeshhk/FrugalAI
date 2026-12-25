@@ -16,6 +16,7 @@ _COMMON = str(ROOT.parent / "common")
 if _COMMON not in sys.path:
     sys.path.insert(0, _COMMON)
 
+from frugalai_common import models  # noqa: E402
 from frugalai_common.chat import make_chat  # noqa: E402
 
 DEFAULTS = {
@@ -30,7 +31,7 @@ def load_settings(path=None) -> dict:
     path = Path(path or os.environ.get("INGLISH_CONFIG") or ROOT / "config.yaml")
     data = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.is_file() else {}
     settings = {part: {**DEFAULTS[part], **(data.get(part) or {})} for part in DEFAULTS}
-    llm = settings["llm"]
+    llm = models.apply(settings["llm"], "answering", ROOT)          # code/models.json
     llm["url"] = os.environ.get("FRUGALAI_LLM_URL") or llm["url"]
     llm["model"] = os.environ.get("FRUGALAI_CHAT_MODEL") or llm["model"]
     if llm["gguf"] and not Path(llm["gguf"]).is_absolute():

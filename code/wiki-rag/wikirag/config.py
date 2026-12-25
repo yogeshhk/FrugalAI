@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+from frugalai_common import models
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_FILE = Path(os.environ.get("WIKIRAG_CONFIG", ROOT / "config.yaml"))
 
@@ -29,6 +31,8 @@ def load_settings(path=None) -> dict:
     settings = {**DEFAULTS, **data}
     for part in ("llm", "embedder"):
         settings[part] = {**DEFAULTS[part], **(data.get(part) or {})}
+    models.apply(settings["llm"], "answering", ROOT)          # code/models.json
+    models.apply(settings["embedder"], "embedding", ROOT)
     env = os.environ
     if env.get("FRUGALAI_LLM_URL"):
         settings["llm"]["url"] = settings["embedder"]["url"] = env["FRUGALAI_LLM_URL"]

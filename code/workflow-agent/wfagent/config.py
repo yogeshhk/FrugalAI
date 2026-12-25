@@ -13,6 +13,8 @@ from typing import Optional
 
 import yaml
 
+from frugalai_common import models
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = Path(os.environ.get("WORKFLOW_AGENT_CONFIG", ROOT / "config.yaml"))
 
@@ -50,7 +52,7 @@ def _env(*names):
 
 def llm_settings(settings: Optional[dict] = None) -> dict:
     """The llm section for frugalai_common.chat.make_chat, with the environment overrides and a resolved .gguf path."""
-    s = dict((settings or SETTINGS)["llm"])
+    s = models.apply(dict((settings or SETTINGS)["llm"]), "answering", ROOT)          # code/models.json
     s["url"] = _env("FAQINTAKE_LLM_URL", "FRUGALAI_LLM_URL") or s["url"]
     s["model"] = _env("FAQINTAKE_CHAT_MODEL", "FRUGALAI_CHAT_MODEL") or s["model"]
     s["gguf"] = str(resolve(s["gguf"])) if s.get("gguf") else ""
@@ -59,7 +61,7 @@ def llm_settings(settings: Optional[dict] = None) -> dict:
 
 def embed_settings(settings: Optional[dict] = None) -> dict:
     """The embedding section, with the environment overrides and a resolved cache path."""
-    s = dict((settings or SETTINGS)["embedding"])
+    s = models.apply(dict((settings or SETTINGS)["embedding"]), "embedding", ROOT)
     s["url"] = _env("FAQINTAKE_LLM_URL", "FRUGALAI_LLM_URL") or s["url"]
     s["model"] = _env("FAQINTAKE_EMBED_MODEL", "FRUGALAI_EMBED_MODEL") or s["model"]
     s["cache"] = str(resolve(s["cache"]))

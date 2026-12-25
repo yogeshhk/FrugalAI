@@ -9,6 +9,7 @@ from pathlib import Path
 import yaml
 
 from frugalai_common import config as shared
+from frugalai_common import models
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = Path(os.environ.get("QWIKI_CONFIG", ROOT / "config.yaml"))
@@ -30,6 +31,8 @@ def load_settings(path: Path = CONFIG_FILE) -> dict:
     settings = {**defaults, **data}
     for section in ("llm", "embed", "retrieval"):
         settings[section] = {**defaults[section], **(data.get(section) or {})}
+    models.apply(settings["llm"], "answering", ROOT)          # code/models.json
+    models.apply(settings["embed"], "embedding", ROOT)
     return settings
 
 

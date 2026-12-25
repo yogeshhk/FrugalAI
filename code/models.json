@@ -1,0 +1,5 @@
+{
+  "answering": {"model": "qwen/qwen3-1.7b", "url": "http://localhost:1234/v1"},
+  "reasoning": {"model": "qwen/qwen3-1.7b", "url": "http://localhost:1234/v1"},
+  "embedding": {"model": "text-embedding-nomic-embed-text-v1.5", "url": "http://localhost:1234/v1"}
+}
