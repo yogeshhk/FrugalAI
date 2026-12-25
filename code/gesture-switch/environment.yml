@@ -8,6 +8,7 @@
 name: frugalai-gesture-switch
 channels:
   - conda-forge
+  - nodefaults  # one channel only: the solve is much faster
 dependencies:
   - python=3.10
   - pip

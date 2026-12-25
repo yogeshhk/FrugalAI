@@ -1,8 +1,12 @@
 name: frugalai-agri-slm
 channels:
   - conda-forge
+  - nodefaults  # one channel only: the solve is much faster
 dependencies:
   - python=3.10
   - pyyaml
   - requests
   - pytest
+  - pip
+  - pip:
+      - -e ../common  # frugalai_common: the tests and `--engine llm` import it

@@ -12,6 +12,7 @@ from pathlib import Path
 from . import config
 from .answer import ask
 from .index import WikiIndex
+from .router import route, safe_eval
 
 NOMIC_DOC, NOMIC_QUERY = "search_document: ", "search_query: "
 
@@ -28,6 +29,18 @@ def _harness_backend(name: str, url):
     return cls(url) if url else cls()
 
 
+def _is_sum(question: str) -> bool:
+    """True when the calculator can answer, so no model server is needed."""
+    r = route(question)
+    if r.kind != "calc":
+        return False
+    try:
+        safe_eval(r.payload)
+    except (ValueError, ZeroDivisionError, SyntaxError):
+        return False
+    return True
+
+
 def _setup(args):
     wiki = Path(args.wiki)
     if not wiki.is_dir():
@@ -35,7 +48,8 @@ def _setup(args):
         sys.exit(2)
     index_path = Path(args.index) if args.index else wiki / ".wikirag" / "index.json"
     embedder, doc_p, query_p, backend = None, args.doc_prefix, args.query_prefix, None
-    needs_backend = bool(args.embed_model) or getattr(args, "model", None)
+    needs_backend = bool(args.embed_model) or (getattr(args, "model", None)
+                                               and not _is_sum(getattr(args, "question", "")))
     if needs_backend:
         backend = _harness_backend(args.backend, args.url)
         if not backend.is_available():

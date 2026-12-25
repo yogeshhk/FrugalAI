@@ -1,5 +1,5 @@
-# One environment for the whole repo. Create it from the repo root (the editable install below is a path
-# relative to where you run the command):
+# One environment for the whole repo. From the repo root (the editable install below is a path relative to
+# this file's folder):
 #   conda env create -f code/environment.yml
 #   conda activate frugalai
 # Tests run offline and need no model server. Every measurement in the repo was made in another environment
@@ -12,6 +12,7 @@
 name: frugalai
 channels:
   - conda-forge
+  - nodefaults  # one channel only: the solve is much faster
 dependencies:
   - python=3.10
   - pip
@@ -20,12 +21,12 @@ dependencies:
   - psutil=5.9.5
   - pyyaml=6.0.2
   - requests=2.32.5
-  - scipy=1.15.3
   - scikit-learn=1.7.2   # quantum-wiki: English stop-word list
   - ffmpeg               # voice-form: decodes phone recordings
   - pip:
       - --index-url https://pypi.org/simple
       - --extra-index-url https://download.pytorch.org/whl/cpu
+      - scipy==1.15.3                # from PyPI: conda-forge has no 1.15.3 for Windows
       - torch==2.7.1+cpu             # the local version tag means it can only come from the PyTorch CPU index
       - transformers==4.57.3
       - peft==0.18.0                 # finetune-slm: LoRA
@@ -42,4 +43,4 @@ dependencies:
       - onnxruntime==1.22.0          # voice-form: IndicConformer
       - vosk==0.3.45                 # voice-form: small offline speech model runtime
       - streamlit==1.60.0            # the demo pages (app.py)
-      - -e ./code/common             # frugalai_common, importable from every project
+      - -e ./common                  # frugalai_common, importable from every project
