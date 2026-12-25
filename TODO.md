@@ -4,8 +4,6 @@ Open actions only. Direction: narrow, private, Indian-language small models (fin
 laptop, one vertical at a time.
 
 ## Checks
-- [ ] Author verifies the README opening: social applications, smaller models (RAG, fine-tuning, voice and other
-  modalities), social entrepreneurship for startups and students with ideas that matter for India. It is in place.
 
 ## Critical: a fresh clone must run
 - [ ] Fresh build of `code/environment.yml` not verified (it was stopped during the pip step); `code/quantum-wiki`
@@ -29,8 +27,6 @@ laptop, one vertical at a time.
   the `reasoning` role.
 
 ## Voice form
-- [ ] Try the ask-back conversation on the demo page in a browser with spoken answers (tested with fakes only).
-- [ ] A native reader checks the Marathi wording of the ask-back questions (`voiceform/dialogue.py`).
 
 ## New, one at a time
 - [ ] Aeroplane-mode Marathi: ask aloud, hear the answer from your own documents (`voice-form` plus `wiki-rag`).
