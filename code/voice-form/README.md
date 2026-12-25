@@ -232,6 +232,11 @@ It names the required fields that are missing, asks for one at a time, and reads
 names or villages, so they are asked. An answer may be the path of an audio file. The dialogue is command line only;
 the demo page still lists the questions without the conversation.
 
+Tried on 2026-12-25 (main PC, CPU): the three Marathi recordings in `eval/audio`, speech model `indicconformer`.
+With `--route direct` (Dhir 2B) every required field came from the recording, so only the read-back was needed. With
+`--route rules` the dialogue asked for the missing names and villages. The answers were typed; spoken answers, and the
+correct, cancel and retry paths, were tested with text only.
+
 ## Tests
 `python -m pytest code/voice-form -q` from the repo root (offline; ffmpeg is needed for the audio round-trip test).
 

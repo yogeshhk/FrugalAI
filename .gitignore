@@ -60,3 +60,7 @@ scratch/
 
 # Local copy of the author's Google Keep note: personal, never committed
 KEEP_NOTES.md
+
+# unfinished, kept local until it has run on real pictures
+code/photo-form/
+code/common/frugalai_common/ocr.py
