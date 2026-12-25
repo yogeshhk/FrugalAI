@@ -215,6 +215,23 @@ The Dhir rows above are our own runs on the same lines, tune and held-out, one r
 - Known crash, not reproduced: one of two scripted page runs died inside llama.cpp (`GGML_ASSERT(i1 >= 0 && i1 < ne1)`) on the first fill with the in-process GGUF route, and it was not seen again in four runs. `LlamaCppChat.chat` now takes a lock (overlapping calls are one possible cause, not confirmed). If it returns, try `n_ctx` 8192.
 - If the Vosk model is ever re-downloaded, the first `python -m voiceform download --only vosk-small-hi` stops and prints the zip's SHA-256; check it, then paste it over `TO_PIN` in `voiceform/config.py`.
 
+## Ask back (Marathi)
+`voiceform/dialogue.py` turns "still to ask" into a conversation. From `code/voice-form`:
+```
+python -m voiceform.dialogue --form asha_anc_visit                      # type each answer
+python -m voiceform.dialogue --form asha_anc_visit --first my.wav       # first utterance spoken, then answers
+```
+It names the required fields that are missing, asks for one at a time, and reads the record back for a yes or no.
+- Each answer belongs to the field asked, so plain code parses it (no model) and keeps only what was said.
+- An answer that does not fit (out of range, two numbers, not an option) is refused with the reason.
+- `बदला` with a field's name (for example `वय बदला`) corrects it; `रद्द करा` cancels and discards everything.
+- After three unusable answers a field is left empty "to fill by hand"; such a record is never confirmed or saved.
+- Nothing is saved unless the read-back is accepted and `--save` is given.
+
+`--route direct` reads the first utterance with the model; the default, `rules`, needs no model but does not pick up
+names or villages, so they are asked. An answer may be the path of an audio file. The dialogue is command line only;
+the demo page still lists the questions without the conversation.
+
 ## Tests
 `python -m pytest code/voice-form -q` from the repo root (offline; ffmpeg is needed for the audio round-trip test).
 

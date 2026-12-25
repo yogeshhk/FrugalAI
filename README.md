@@ -62,6 +62,17 @@ It prints the answer and the note it came from (`travel.md`). The model runs on 
 that the demos run without internet. One exception: the podcast audio step of Audio in inglish can use an online voice
 service; it is off by default.
 
+## Choosing models
+
+[`code/models.json`](code/models.json) names the model and server for three roles: `answering`, `reasoning` and
+`embedding`. Edit it and rerun to try a project with another model. A `models.json` inside a project folder, or a file
+named by `FRUGALAI_MODELS`, is used instead of the shared one. A role set there wins over the project's `config.yaml`
+(sections that run a fake or a GGUF file in the program are left alone); a project's environment variables win over
+both. Not covered: the base models that finetune-slm and agri-slm fine-tune, and the speech models of voice-form.
+
+A small reasoning check in Marathi and Hindi, on whichever model the `reasoning` role names:
+`python benchmarks/indic_reasoning/run.py --tag <name>` from `code/common`.
+
 ## Projects
 
 | Project | What it does | Status |
