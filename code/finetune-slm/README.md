@@ -47,7 +47,8 @@ not that the approach is ready for real helpline traffic.
 ## Demo page
 `conda run -n genai streamlit run app.py` from `code/finetune-slm/`; no LM Studio needed. Pick or type a message:
 SmolLM2 135M classifies it twice on the CPU, as downloaded (instruction and one example per intent) and with the LoRA
-adapter from `adapters/intent/`, with prompt size and time for each.
+adapter from `adapters/intent/`, with prompt size and time for each. The adapter weights are not published: in a fresh
+clone the page says so and shows the downloaded model only, until you run `python -m ftslm train` (see "Run it").
 
 Other devices: training and this inference need torch, so both stay on the laptop. A phone or Raspberry Pi version of the inference would need the adapter merged into the base model, the merged model converted to GGUF (the Part 2 merge and export steps show how), and the same two prompts scored through `frugalai_common.chat.LlamaCppChat`. Not done; speed pending.
 

@@ -4,9 +4,7 @@ Open actions only. Direction: narrow, private, Indian-language small models (fin
 laptop, one vertical at a time.
 
 ## Critical: a fresh clone must run
-- [ ] Add Streamlit to the environment files, then build the env on a clean setup and fix what fails.
-- [ ] `finetune-slm`: open without the unpublished adapter. `quantum-wiki`: plain message when the PDF is missing.
-- [ ] Rewrite "Try it" in the README: PowerShell lines, English glosses, then a step with a real small model.
+- [ ] Build the environments on a clean setup from a fresh clone and fix what fails.
 - [ ] Author decides, one project at a time: slim the project list (`doc-ai`, `gesture-switch`, `faqintake`, `dhir-server`).
 
 ## New, one at a time

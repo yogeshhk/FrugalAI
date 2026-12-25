@@ -82,7 +82,8 @@ conda run -n genai python -m qwiki ask "Which courses are optional?"
 Without it, `python -m qwiki` stops with `ModuleNotFoundError: No module named 'frugalai_common'`. The tests do not
 need this (`code/conftest.py` adds the path), and the demo adds it itself.
 
-The PDF is referenced, not copied. Set `QWIKI_PDF` to use another copy. On Windows without symlink rights Docling's
+The PDF is referenced, not copied, and neither it nor its parsed text is in this repository. Set `QWIKI_PDF` to your
+copy; without it, the page and the command line say what is missing. On Windows without symlink rights Docling's
 default model download fails (WinError 1314); the project downloads into its own `models/` folder instead.
 
 ## What the parse found

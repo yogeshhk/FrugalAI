@@ -66,6 +66,23 @@ RETRIEVAL_K = int(SETTINGS["retrieval"]["k"])
 DEMO_QUESTIONS = tuple(SETTINGS["demo_questions"])
 
 
+def pdf_problem() -> str:
+    """Empty when the syllabus PDF is there, else what to do about it, in plain words."""
+    if PDF.is_file():
+        return ""
+    return ("The syllabus PDF '%s' was not found. It is not part of this repository. Get the AICTE Minor Degree in "
+            "Quantum Technologies curriculum PDF, then set QWIKI_PDF (or pdf in config.yaml) to its path." % PDF.name)
+
+
+def parsed_problem() -> str:
+    """Empty when parsed/ holds what answering needs, else what to run, in plain words."""
+    if all((PARSED / name).is_file() for name in ("cards.json", "tables.json")):
+        return ""
+    steps = "Run `python -m qwiki parse` and then `python -m qwiki cards` from code/quantum-wiki (README.md, Run it)."
+    missing = pdf_problem()
+    return "%s Then: %s" % (missing, steps) if missing else "The syllabus has not been parsed yet. " + steps
+
+
 def llm_settings(model: str = None) -> dict:
     """The config section for frugalai_common.chat.make_chat."""
     return {"kind": LLM_KIND, "model": model or CHAT_MODEL, "url": LLM_URL,

@@ -83,7 +83,7 @@ def evaluate(systems=SYSTEMS, model_id=DEFAULT_MODEL, adapter=ROOT / "adapters" 
     for system in systems:
         if system == "qwen3_few_shot":
             rows, details = run_qwen(qwen_model, data, shots, log)
-        elif system == "tuned" and not (Path(adapter) / "adapter_config.json").exists():
+        elif system == "tuned" and not (Path(adapter) / "adapter_model.safetensors").exists():
             log("no adapter found: run `python -m ftslm train` first; skipping tuned")
             continue
         else:

@@ -16,7 +16,9 @@ def _settings(tmp_path, **over):
     (tmp_path / "data" / "train.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
     (tmp_path / "log.json").write_text(json.dumps({"train_seconds": 1311, "adapter_mb": 3.72}), encoding="utf-8")
     (tmp_path / "results.csv").write_text(CSV, encoding="utf-8")
-    s = {**config.DEFAULTS, "model": "fake-model", "adapter": str(tmp_path / "adapter"), "data_dir": str(tmp_path / "data"),
+    (tmp_path / "adapter").mkdir()
+    (tmp_path / "adapter" / "adapter_model.safetensors").write_bytes(b"fake")
+    s ={**config.DEFAULTS, "model": "fake-model", "adapter": str(tmp_path / "adapter"), "data_dir": str(tmp_path / "data"),
          "train_log": str(tmp_path / "log.json"), "results_csv": str(tmp_path / "results.csv"), "messages": ["a", "b"]}
     return {**s, **over}
 
@@ -43,6 +45,13 @@ def test_classify_runs_both_systems_and_loads_once(tmp_path):
     assert "6 examples" in base.title and "22 minutes" in tuned.title and "3.7 MB" in tuned.title
     r.classify("again")
     assert [c[1] is None for c in calls] == [True, False] and r.loaded    # one base load, one adapter load, no more
+
+
+def test_without_the_adapter_only_the_base_model_answers(tmp_path):
+    r, calls = _router(tmp_path, adapter=str(tmp_path / "no_adapter"))
+    assert not r.adapter_ready()
+    assert [v.system for v in r.classify("white spots on the onion")] == ["base"]
+    assert [c[1] for c in calls] == [None]
 
 
 def test_settings_reach_the_loader(tmp_path):

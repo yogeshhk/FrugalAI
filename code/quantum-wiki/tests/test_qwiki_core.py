@@ -33,6 +33,14 @@ def test_the_shipped_config_has_the_five_demo_questions_and_resolves_paths():
     assert config.llm_settings()["kind"] in ("http", "llama_cpp", "fake")
 
 
+def test_a_missing_pdf_and_parse_give_plain_messages(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "PDF", tmp_path / "syllabus.pdf")
+    monkeypatch.setattr(config, "PARSED", tmp_path / "parsed")
+    assert "syllabus.pdf" in config.pdf_problem() and "QWIKI_PDF" in config.parsed_problem()
+    (tmp_path / "syllabus.pdf").write_bytes(b"%PDF")
+    assert config.pdf_problem() == "" and "qwiki parse" in config.parsed_problem()
+
+
 def test_make_llm_fake_is_callable_and_counts(monkeypatch):
     monkeypatch.setattr(config, "LLM_KIND", "fake")
     llm = make_llm()

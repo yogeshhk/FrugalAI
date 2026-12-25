@@ -1,6 +1,9 @@
 # CLAUDE.md (FrugalAI)
 
 Evidence-first repo: benchmarks and recipes for small AI models on low-resource hardware. Public, MIT.
+Positioning (author, 2026-12-25): social applications and the engineering of smaller models (RAG, supervised
+fine-tuning, voice and other modalities), mainly for social entrepreneurship: startups and students with ideas that
+matter for India.
 Parent rules in the `GitHub/CLAUDE.md` above this repo and the user's global instructions still apply.
 
 ## Rules

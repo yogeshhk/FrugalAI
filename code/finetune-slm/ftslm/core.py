@@ -88,8 +88,13 @@ class IntentRouter:
                         float(few["prompt_tokens_mean"]), float(tun["prompt_tokens_mean"]))
 
     # ------------------------------------------------------------------ the models
+    def adapter_ready(self) -> bool:
+        """Are the adapter weights on disk? They are not published, so a fresh clone has none until it trains."""
+        folder = resolve(self.settings["adapter"])
+        return any((folder / name).is_file() for name in ("adapter_model.safetensors", "adapter_model.bin"))
+
     def load(self) -> None:
-        """Load the base and the fine-tuned model, once."""
+        """Load the base model and, if its adapter is on disk, the fine-tuned one, once."""
         if self._base is not None:
             return
         loader = self._loader
@@ -98,7 +103,7 @@ class IntentRouter:
         s = self.settings
         threads = s["threads"] or None
         self._base = loader(s["model"], None, threads)
-        self._tuned = loader(s["model"], resolve(s["adapter"]), threads)
+        self._tuned = loader(s["model"], resolve(s["adapter"]), threads) if self.adapter_ready() else None
         from .model import pick_examples
 
         self._shots = pick_examples(D.read(resolve(s["data_dir"]), "train"))
@@ -108,18 +113,20 @@ class IntentRouter:
         return self._base is not None
 
     def classify(self, text: str) -> List[Verdict]:
-        """The same message through the base model (instruction and one example per intent) and the fine-tuned one."""
+        """The same message through the base model (instruction and one example per intent) and the fine-tuned one.
+        Without the adapter only the base model answers."""
         from .model import instruction_prompt, short_prompt
 
         self.load()
         scorer = self._scorer
         if scorer is None:
             from .model import classify as scorer
+        systems = [("base", "Downloaded model, instruction and %d examples" % len(self._shots), self._base,
+                    instruction_prompt(text, self._shots))]
+        if self._tuned is not None:
+            systems.append(("tuned", self.tuned_title(), self._tuned, short_prompt(text)))
         out = []
-        for system, title, (tok, model), prompt in (
-                ("base", "Downloaded model, instruction and %d examples" % len(self._shots), self._base,
-                 instruction_prompt(text, self._shots)),
-                ("tuned", self.tuned_title(), self._tuned, short_prompt(text))):
+        for system, title, (tok, model), prompt in systems:
             t0 = time.perf_counter()
             pred, stats = scorer(tok, model, [prompt])
             out.append(Verdict(system, title, pred[0], stats["prompt_tokens_mean"], (time.perf_counter() - t0) * 1000))

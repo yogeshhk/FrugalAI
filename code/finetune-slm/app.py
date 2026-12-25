@@ -6,7 +6,7 @@ This page only draws. Everything else (which models, loading, classifying, the s
 ftslm.core.IntentRouter; the choices are in config.yaml.
 SmolLM2 135M runs in this Python process on the CPU, twice for each message: as it was downloaded (with an
 instruction and one example per intent), and with the LoRA adapter trained on this laptop's CPU (adapters/intent,
-3.7 MB). No LM Studio needed. The page refuses every connection that is not to this machine.
+3.7 MB; its weights are not published, so without them only the first runs). No LM Studio needed. The page refuses every connection that is not to this machine.
 """
 
 import html
@@ -30,14 +30,23 @@ demo.page(st, "A tiny model, trained on this laptop", "SmolLM2 135M routes helpl
 demo.sidebar(st, {}, note="No LM Studio: the 135M model runs in this page's Python process, on the CPU.")
 
 
-@st.cache_resource(show_spinner="Loading SmolLM2 135M twice (base and fine-tuned)...")
+@st.cache_resource(show_spinner="Loading SmolLM2 135M...")
 def router() -> IntentRouter:
     r = IntentRouter.from_config()
     r.load()
     return r
 
 
-core = router()
+try:
+    core = router()
+except OSError:
+    st.error("SmolLM2 135M could not be loaded from the Hugging Face cache on this machine, and this page does not "
+             "download. Run `python -m ftslm train` once with HF_HUB_OFFLINE=0 and TRANSFORMERS_OFFLINE=0 "
+             "(see README.md, Run it).")
+    st.stop()
+if not core.adapter_ready():
+    st.info("The fine-tuned adapter is not in this copy (its weights are not published), so only the downloaded "
+            "model answers. To make the adapter, run `python -m ftslm train`, then restart this page.")
 cols = st.columns(3)
 for i, m in enumerate(core.messages):
     if cols[i % 3].button(m, key="m%d" % i, use_container_width=True):

@@ -28,6 +28,19 @@ def main(argv=None):
 
     from . import config
 
+    # A missing input ends with one plain sentence, not a traceback.
+    if args.cmd == "parse":
+        problem = config.pdf_problem()
+    elif args.cmd == "cards":
+        parsed = all((config.PARSED / n).is_file() for n in ("curriculum.json", "tables.json"))
+        problem = "" if parsed else config.pdf_problem() or "Run `python -m qwiki parse` first."
+    elif args.cmd == "ask":
+        problem = config.parsed_problem()
+    else:                              # retrieval and eval also read the PDF pages for the naive baseline
+        problem = config.parsed_problem() or config.pdf_problem()
+    if problem:
+        sys.exit(problem)
+
     if args.cmd == "parse":
         from .parse import parse
 

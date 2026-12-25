@@ -23,6 +23,7 @@ from frugalai_common import demo  # noqa: E402
 
 demo.install_guard()
 
+from qwiki.config import parsed_problem  # noqa: E402
 from qwiki.core import QuantumWiki, clean  # noqa: E402
 
 
@@ -36,8 +37,9 @@ wiki = get_wiki()
 QUESTIONS = wiki.questions()
 status = wiki.status()
 demo.sidebar(st, {"chat": status.chat_model, "embedding": status.embed_model})
-if not status.ready:
-    st.error(status.problem)
+problem = parsed_problem() or status.problem
+if problem:
+    st.error(problem)
     st.stop()
 
 auto = st.query_params.get("q", "")

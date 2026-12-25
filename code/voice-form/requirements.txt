@@ -16,5 +16,6 @@ huggingface-hub==0.35.1
 onnxruntime==1.22.0
 vosk==0.3.45
 llama-cpp-python==0.3.34
+streamlit==1.60.0
 -e ../common
 # ffmpeg: install the program itself (conda, apt or the Windows build); it decodes phone recordings.

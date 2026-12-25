@@ -23,4 +23,5 @@ dependencies:
       - langchain-text-splitters==1.1.0
       - pymupdf==1.27.2.3
       - docling==2.53.0
+      - streamlit==1.60.0  # app.py
       - -e ../common

@@ -1,6 +1,7 @@
 # Project ideas
 
-The one list of what could be built next, for a student, an intern or a startup. Nothing here is a measurement. Each idea
+The one list of what could be built next, for a student, an intern or a startup with an idea that matters for India,
+voice included. Nothing here is a measurement. Each idea
 is sized for one person, one laptop and no cloud. Copy [code/_template/](../code/_template/) to start; the rules are in
 [CONTRIBUTING.md](../CONTRIBUTING.md). Open an issue before you begin, so two people do not build the same thing.
 
