@@ -54,6 +54,8 @@ its classical ML, deep learning and vision projects `classic-ml`, `cpu-deep-lear
 (`frugalai_common.leaderboard`); the Ollama client and chat session were dropped as duplicates of
 `frugalai_common.chat`. `code/inglish/` (technical English to Indian-language translation and podcasts; the base for
 the planned Dhir language model work beside `dhir-server`) takes a local model from its `config.yaml` (online audio is opt-in and off by default); its `src/conftest.py` puts `src/` on the path so its tests run from the repo root.
+`code/photo-form/` (a photograph of a printed bill or form to a checked record) is unfinished: only text lines to
+fields is tested, and reading a picture has not been run.
 
 ## Working style
 Plan first, one package at a time, check the destination before writing, list the result afterwards.
