@@ -6,6 +6,9 @@
 ![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Hardware: CPU only](https://img.shields.io/badge/hardware-CPU%20only-lightgrey)
 
+> **Parked (December 2026).** No new work for now. It restarts when a startup or internship idea needs it: if you have
+> one, open an issue. What is here stays usable, and each project's README says what was measured and what was not.
+
 Social applications, and the engineering of smaller models behind them: retrieval (RAG), supervised fine-tuning and
 other modalities, especially voice. Mainly for social entrepreneurship: helping startups and students with ideas that
 matter for India.
@@ -88,6 +91,7 @@ A small reasoning check in Marathi and Hindi, on whichever model the `reasoning`
 | [wiki-rag](code/wiki-rag/) | Answers from a folder of notes, with the passages used | retrieval measured |
 | [quantum-wiki](code/quantum-wiki/) | Answers with page numbers from a syllabus PDF with tables | measured on one machine |
 | [voice-form](code/voice-form/) | Speak a form in Marathi or Hindi, confirm before saving; in Marathi it asks for what is missing, one question at a time | extraction measured on script text only |
+| [photo-form](code/photo-form/) | A photograph of a printed bill or form to a checked record | unfinished: only text lines to fields is tested; reading a picture not run |
 | [workflow-agent](code/workflow-agent/) | A small model inside a fixed workflow with checks and repair | first measurements |
 | [inglish](code/inglish/) | Technical English to Hindi and Marathi, keeping the technical terms, translated by a local model | see its README |
 | [dhir-server](code/dhir-server/) | Run the Indian model Dhir 2B with its own llama-server | recipe, measured |
