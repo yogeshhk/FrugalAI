@@ -539,7 +539,7 @@ after the US, and the largest net outflow of AI talent of any country the report
 <a id="s67"></a>
 ## S67. Hugging Face model card: EmbeddingNandi-150M
 Publisher: FrontiersMind. URL: https://huggingface.co/FrontiersMind/EmbeddingNandi-150M. Read 2026-11-29. Used for:
-the embedding-model trial in `TODO.md`. Apache-2.0; 146M parameters (150M in the intro table); built on NandiBERT-150M;
+a possible embedding-model trial. Apache-2.0; 146M parameters (150M in the intro table); built on NandiBERT-150M;
 768 dimensions (Matryoshka 512, 256, 128); 16,384-token context; English, 13 Indic languages in native script
 (Marathi and Hindi included), romanized Indic, Arabic, Indonesian and Malay. Loads with sentence-transformers and
 `trust_remote_code=True`; `encode_query` and `encode_document` add the query and document prompts; float32 advised on
