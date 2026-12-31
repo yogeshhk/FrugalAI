@@ -8,7 +8,7 @@ drift from the code) and frugal_faq_path.png (the same graph with the boxes of o
 trace). The draft sub-graph (pick an example, model writes, rules check, repair loop) is one box here, as in the top-level
 graph. The run uses the author's QCNP notes (FAQINTAKE_QCNP, default: TeachingQuantumTech/LaTeX/books/QCNP next to this repo) with
 drafting on, so LM Studio must serve nomic-embed-text and Qwen3 1.7B; --reuse redraws from the saved run. The pictures
-show box names and one similarity score, never FAQ titles. Moved here from the talk's earlier demo folder on 2026-11-15.
+show box names and one similarity score, never FAQ titles.
 """
 
 import json

@@ -83,7 +83,7 @@ the GPU.
 | Retrieval, 10 sample questions, BM25 only | hit@1 = 1.00, hit@3 = 1.00 (`results/sample_retrieval.csv`, recomputed 2026-10-25) |
 | Retrieval, same questions, BM25 + nomic embeddings | hit@1 = 1.00, hit@3 = 1.00 (rerun 2026-11-30 on the same PC, `results/sample_retrieval_fused_2026-11-30.txt`) |
 | Retrieval time per question | under 1 ms (BM25, 6 small notes; the slowest of the 10 questions took 0.39 ms, `results/sample_retrieval.csv`) |
-| Grounded answers checked by hand | pending (an earlier hand check; nothing was saved, so no count is given) |
+| Grounded answers checked by hand | pending (no saved record) |
 | Dell and Raspberry Pi | not measured yet |
 
 The sample wiki is small, made up and easy, so these numbers show the pipeline works. They do not show

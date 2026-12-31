@@ -9,7 +9,7 @@
 
 No LangChain here. Projects that use LangChain wrap this with a disk cache: frugalai_common.embed.make_embeddings.
 The object also carries `doc_prefix`, `query_prefix` (nomic models want them), `note` (a line for the page) and
-`available()`. Moved here from code/wiki-rag on 2026-11-22 so every project uses one copy.
+`available()`.
 """
 
 import hashlib

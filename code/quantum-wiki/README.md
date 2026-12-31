@@ -157,7 +157,7 @@ code check does not catch because it only guards course codes and numbers, and M
 - The router and tools were tuned on the 80 tuned questions, so 0.975 is optimistic. The 30 held-out questions were
   written afterwards with different wording. They exposed two real problems. A vocabulary answerability gate that
   refused any question using a word the syllabus never contains falsely refused about half of the answerable
-  held-out questions (first look; accuracy figures pending: earlier run, no file kept), so the gate is off by default
+  held-out questions (first look; accuracy figures pending), so the gate is off by default
   (`route(gate=True)` keeps it for study). Several routing rules were also too narrow. I then fixed the routing
   using those failures, so the held-out set is no longer pristine: 0.93 is the result after one round of repairs,
   not a blind test. A third set, written by someone else, would be the next step.

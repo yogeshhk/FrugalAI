@@ -52,5 +52,5 @@ Known failure cases and what the data cannot show. For anything health-related, 
 How to run the offline tests (no model server, no download). Every failure you find becomes a test.
 
 ## TODO.md
-Keep a terse `TODO.md` of open actions. If the project has a long or interrupted history, add a resume point at the top
-(what is built, what is measured, what is deferred and why); a small project does not need one.
+Keep a terse `TODO.md` of open actions only, and remove it when nothing is open. What is built and measured goes in this
+README.

@@ -186,7 +186,7 @@ the private entries (the scores are in `results/drafts_summary.csv`).
 `python -m wfagent ask "What is the price of onion in Nashik?"` routes a farmer's message through a LangGraph graph
 (classify, extract, tool, compose, check, retry, fallback). The tools read small made-up tables
 (`wfagent/knowledge.py`), and a code check rejects any number the tool did not return. Ten offline tests pass, and
-one live run answered correctly (call counts, tokens and time pending: earlier run, no log of it was kept).
+one live run answered correctly (call counts, tokens and time pending).
 `results/results_scripted_plumbing.csv` holds a scripted-model run that only checks the plumbing and is not a model
 result. Print the graph with `python -m wfagent graph`.
 

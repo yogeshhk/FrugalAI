@@ -23,7 +23,7 @@ The camera is read through OpenCV, so the same capture code runs on the laptop
 for the first proof and on the Pi 3 afterwards, with no ribbon cable or camera-specific driver.
 
 ## Model and runtime
-Chosen by the author on 2026-11-14: the OpenCV Zoo MediaPipe palm detector and hand pose model as ONNX
+Chosen: the OpenCV Zoo MediaPipe palm detector and hand pose model as ONNX
 ([S58](../../docs/sources.md#s58)), 3.9 MB and 4.1 MB, Apache 2.0 per the licence file shipped with each. They are run
 with OpenCV's DNN module on the CPU through the zoo's own small wrapper classes; the files are kept outside the repo
 (on the author's laptop: a folder named `opencv-zoo-hand` under LM Studio's cache, found through `FRUGALAI_HAND_MODELS`). Our own part is `gesture_switch/zoo.py`: plain

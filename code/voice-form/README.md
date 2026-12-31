@@ -126,11 +126,6 @@ LM Studio must be running with the model loaded. RAM per speech model is measure
 - Speech: word and character error rate after the same normalising on both sides, real-time factor, RAM.
 - The scripts were drafted by Claude and are synthetic; the recordings are the author's voice only.
 
-### Pilot on real speech
-
-A 3-recording pilot (one speaker, 2026-11-06) is in `results/pilot_3_recordings_2026-11-06/`; three recordings are too
-few to report as accuracy.
-
 ### Results so far: extraction on script text (round 2)
 
 Every number below is on the **script text** (condition `reference`, a perfect ear). The free-speech cards and every
@@ -140,8 +135,7 @@ language, the lines the prompts and rules were adjusted on, so those numbers are
 language, run once, not looked at while tuning; it is the fairer figure, but nine lines are few, so a difference of a
 few points between two rows is within noise. "Field accuracy" is the share of gold values the pipeline got right,
 "to fix" is what a worker would have to change per utterance (wrong, missed and invented values). The table is built
-from `results/extract_*_reference.summary.json` (`python -m voiceform report` writes `results/RESULTS.md`); the round-1
-files from before the fixes are in `results/v1_before_fixes/`.
+from `results/extract_*_reference.summary.json` (`python -m voiceform report` writes `results/RESULTS.md`).
 
 | Language | Route | Model | Tune accuracy (18) | Held-out accuracy (9) | All 27 | To fix per utterance, held-out | Fully correct, held-out (of 9) | Seconds per line, held-out |
 |----------|-------|-------|--------------------|-----------------------|--------|--------------------------------|--------------------------------|----------------------------|
@@ -167,15 +161,13 @@ What the table says:
 - Caveats: the PC was in use for other jobs (including LaTeX builds) during these runs, so seconds are indicative only
   (the tune timings are noisier: one Hindi `translate` line took 1,613 s, probably a stall); the GPU offload setting was
   not recorded; Gemma was loaded as Q5_K_M and Qwen as Q4_K_M, so the comparison is not like for like.
-- The per-utterance tune files of six runs were overwritten by the held-out run; the tune summaries were restored from
-  `results/round2_tune_log.txt` (the log is kept locally and is not in the repository; the note is in each summary's `meta`) and the recovered lines are in
-  `results/*.tune_from_log.csv` (first three errors per line, ASCII only). A run over a subset of sets now writes to its
-  own file name.
+- For six runs the tune summaries were restored from the run log, which is not in the repository (see each summary's
+  `meta`), and the per-utterance lines are only partial: `results/*.tune_from_log.csv` (first three errors per line, ASCII
+  only). A run over a subset of sets writes to its own file name.
 
-Default model: **Qwen3 1.7B** (`qwen/qwen3-1.7b`), chosen by the author on 2026-10-26. The earlier rule "the faster model
-if within 3 points, else the more accurate" would have picked Gemma 2 2B (3.8 points ahead over all 27 lines in both
-languages); the author chose Qwen for speed, since it was about five times faster per line and level with Gemma on the
-nine held-out lines per language. Gemma 2 2B stays available with `--model gemma-2-2b-it`. Revisit the choice once
+Default model: **Qwen3 1.7B** (`qwen/qwen3-1.7b`), chosen for speed: Gemma 2 2B is 3.8 points ahead over all 27 lines in
+both languages, but Qwen was about five times faster per line and level with Gemma on the nine held-out lines per
+language. Gemma 2 2B stays available with `--model gemma-2-2b-it`. Revisit the choice once
 there are results on real speech.
 
 **Dhir 2B as an alternative (measured 2026-11-19, round 3).** The model id `dhir-2b` is wired in: start `llama-server` as in
@@ -200,10 +192,10 @@ The Dhir rows above are our own runs on the same lines, tune and held-out, one r
   main PC (Windows, 10 cores, 16 GB, CPU only; see the repository README), not measured on real field speech. The second run kept values from the first (the page treats a
   second recording as a follow-up), which is the page's design and not a model error. The browser microphone widget itself
   was not used; it hands the same audio to the same code.
-- The demo page now uses **Dhir 2B for Marathi** (the author's choice of 2026-11-19, for its accuracy) and Qwen3 1.7B for
+- The demo page now uses **Dhir 2B for Marathi** (for its accuracy) and Qwen3 1.7B for
   Hindi. If the Dhir server is not running, the page falls back to Qwen3 and says so in the sidebar, so a clone without the
   custom llama-server still works; `VOICEFORM_MODEL=<id>` forces one model for every language. The command line is
-  unchanged: `--model` decides, default Qwen3 1.7B (the author's speed choice of 2026-10-26). Dhir invents more values than
+  unchanged: `--model` decides, default Qwen3 1.7B (for speed). Dhir invents more values than
   Gemma (see above), so the confirm screen matters most on the Marathi path. Nothing is
   measured on real speech yet.
 

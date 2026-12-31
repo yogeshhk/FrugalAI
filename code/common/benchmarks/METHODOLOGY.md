@@ -21,8 +21,8 @@ Goal: numbers that someone else can reproduce on the same device and compare wit
 3. Run `python -m frugalai_common.bench` with `--device`, `--quantisation`, `--repeats 3` (the default).
 4. One warm-up generation is discarded. Each of 5 fixed prompts is run 3 times, capped at 128 new tokens.
 5. Report the median and the min to max range, never a single run. In the committed CPU-only Qwen3 run the 15
-   values range from 17.7 to 22.4 tokens/s around a median of 20.3. An earlier remark of about 8 percent between two
-   identical runs is not reproduced in-repo: only one run per setup is committed.
+   values range from 17.7 to 22.4 tokens/s around a median of 20.3. Only one run per setup is
+   committed.
 6. Commit the CSV unmodified, with the device, model, date and runtime version in the filename or the
    pull request description. The command refuses to overwrite a CSV with the same device, model and date; use a
    different `--device` label for a second run (or `--force` to replace it on purpose).
@@ -55,7 +55,7 @@ Plan only; nothing here is measured yet. Background in [token_frugality.md](../.
   energy tracks tokens on that device.
 
 ## Known limits
-- The Dhir 2B CSV (2026-11-06) is one repeat of the five prompts through the HTTP API of the former dhir-server wrapper (removed 2026-11-14), not three repeats;
+- The Dhir 2B CSV (2026-11-06) is one repeat of the five prompts through the HTTP API of a wrapper server that is not in this repo, not three repeats;
   its backend column reads `lmstudio` because the same client class was used.
 - The two Dhir 2B GGUF CSVs (2026-11-14, Q4_K_M and Q8_0) are three repeats each, measured against `llama-server`
   from ZenteiQ's `dhir-support` llama.cpp branch directly, not through the wrapper; their backend column also reads

@@ -29,7 +29,7 @@ code/workflow-agent/cache/
 code/finetune-slm/results/gate_*.json
 code/finetune-slm/merged/
 code/finetune-slm/models/
-# finetune-slm: a leftover resume marker
+# finetune-slm: resume marker of a training run
 code/finetune-slm/adapters/*/state.json
 # agri-slm: the adapter is rebuilt with `python -m agrislm train`
 code/agri-slm/adapters/
@@ -39,13 +39,16 @@ code/voice-form/models/*
 code/voice-form/eval/smoke_audio/
 code/voice-form/results/*_log.txt
 
-# The seminar deck and the book (Notes, manuscript, LaTeX): private, local only (author, 2026-12-16)
+# The seminar deck and the book (Notes, manuscript, LaTeX): private, local only
 LaTeX/
 
 # Local scratch
 scratch/
 *.log
 .claude/settings.local.json
+
+# voice-form: saved demo records
+code/voice-form/outbox/
 
 # Local copy of the author's Google Keep note: personal, never committed
 KEEP_NOTES.md

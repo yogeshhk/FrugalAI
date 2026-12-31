@@ -16,7 +16,7 @@ government offices and archives cannot send these pages to a cloud API (privacy,
 model that runs locally fills that gap, and it is a fourth approach next to RAG (wiki-rag, quantum-wiki), fine-tuning
 (finetune-slm), workflow agents (workflow-agent) and speech forms (voice-form).
 
-## Requirement (author, 2026-11-29)
+## Requirement
 Input
 - Scans and phone photos: skewed, blurred, low light, stamps, folds, low resolution.
 - Printed and handwritten text, often mixed on one page (a printed form filled by hand).

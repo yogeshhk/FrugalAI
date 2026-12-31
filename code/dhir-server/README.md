@@ -4,7 +4,7 @@
 
 How to run Dhir 2B (ZenteiQ, Apache 2.0, English plus ten Indian languages) on a CPU from its GGUF file, so the other projects can use it by changing a URL and a model id. ZenteiQ's `llama-server` already speaks the OpenAI chat API, so nothing of ours sits in front of it. This folder holds the recipe, the evidence and the answer-check script.
 
-The Transformers (bf16) figures below come from code that is no longer in this repo, so they cannot be reproduced from it.
+The Transformers (bf16) figures below come from code that is not in this repo, so they cannot be reproduced from it.
 
 LM Studio cannot load Dhir (see "Why LM Studio cannot load it").
 

@@ -3,8 +3,8 @@
 Status: setup notes only. No benchmark has been run on this machine yet.
 
 ## Hardware to record before benchmarking
-Fill in from `lscpu`, `free -h` and `lsblk -d -o NAME,ROTA` (ROTA 0 means SSD). An earlier note described an Intel i3-8130U, 8 GB RAM
-and an SSD; confirm this is the same machine before reusing that description.
+Fill in from `lscpu`, `free -h` and `lsblk -d -o NAME,ROTA` (ROTA 0 means SSD). Not confirmed: an Intel i3-8130U, 8 GB RAM and an
+SSD; check this before reusing that description.
 
 | Item | Value |
 |------|-------|
