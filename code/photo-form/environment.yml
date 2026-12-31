@@ -1,0 +1,17 @@
+# For a fresh machine only; not yet built from this file (the project was run in the author's `genai` env).
+# Create it FROM THIS FOLDER (the editable install path is relative):
+#   conda env create -f environment.yml && conda activate frugalai-photo-form
+name: frugalai-photo-form
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pillow
+  - pyyaml
+  - requests
+  - pytest
+  - pip
+  - pip:
+      - easyocr
+      - -e ../common

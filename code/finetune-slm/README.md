@@ -163,10 +163,9 @@ honesty", while the book's first principle is "do no harm". Those invented answe
 - `data/qa_mr.json`: 80 training question and answer pairs, and 52 test questions in three groups. All were drafted by
   Claude from the book text and **need the author's review**; no number from this study is final before that.
   This file, `data/train_mr.jsonl` (the raw passages) and `results/mr_answers_*.jsonl` (the model answers) contain
-  about 18,000 words of the book or text close to it, so they are git-ignored and **raw passages are not published**.
-  The licence of the source book is unconfirmed. What is published: the 52 test questions alone, without answers or
-  keys (`eval/mr_test_questions.json`), and the metrics (`results/mr_summary.csv`, `results/gate_summary.csv`).
-  Without the book text the Marathi study cannot be rerun end to end.
+  about 18,000 words of the book or text close to it; the author publishes them here. The test questions alone are
+  in `eval/mr_test_questions.json`, and the metrics in `results/mr_summary.csv` and `results/gate_summary.csv`.
+  The raw gate answers and the book's own files are not published.
 - Test groups: **reworded** (20): a fact that is also in a training pair, asked in new words. **raw_only** (20): a fact
   that appears only in the raw training text, never in a training pair. **control** (12): questions about chapters 19,
   20 and 22, which are withheld from all training data; a tuned model should not beat the base model there.
@@ -198,7 +197,7 @@ different adapter.
 
 ### Results (epoch 3 adapter, 2026-10-21)
 
-52 test questions, one seed, one machine; `results/mr_summary.csv` (the raw answers in `results/mr_answers_*.jsonl` stay local, see above).
+52 test questions, one seed, one machine; `results/mr_summary.csv` (the raw answers are in `results/mr_answers_*.jsonl`).
 A question counts as correct only if every key phrase appears in the answer (mechanical match). Questions were
 drafted by Claude from the book and **have not yet been reviewed by the author**, so treat all numbers as provisional.
 

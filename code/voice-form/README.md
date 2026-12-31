@@ -86,7 +86,7 @@ for speaking, not for listening. It is a slot to fill if the weights become avai
 
 ## Demo page
 `streamlit run app.py` from `code/voice-form`, in this project's conda environment, with LM Studio serving Qwen3 1.7B. Speak into the
-browser microphone, play one of your own sample recordings (`eval/audio/`, local only), or type. The page shows the
+browser microphone, play one of your own sample recordings (`eval/audio/`), or type. The page shows the
 transcript, each field with the words it came from, the follow-up questions and the English request, and saves to
 `outbox/` only after "Confirm and save", a button that stays disabled until every required field is filled and valid
 (`sinks.send` checks the same and raises `InvalidRecord` otherwise). The side panel shows the machine (CPU, RAM, GPU), the Wi-Fi state and the

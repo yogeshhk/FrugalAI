@@ -1,0 +1,19 @@
+{
+  "contact": {
+    "name": "सुनीता पवार",
+    "phone": null,
+    "location": "वडगाव"
+  },
+  "activity": {
+    "type": "asha_anc_visit",
+    "summary": "Create one 'ASHA home visit (antenatal), simplified' record. Name of the woman: सुनीता पवार; Age in years: 24 years; Village: वडगाव; Weeks of pregnancy: 28 weeks; Blood pressure (systolic/diastolic): 120/82; Weight in kg: 52.0 kg.",
+    "fields": {
+      "woman_name": "सुनीता पवार",
+      "age": 24,
+      "village": "वडगाव",
+      "weeks_pregnant": 28,
+      "bp": "120/82",
+      "weight_kg": 52.0
+    }
+  }
+}

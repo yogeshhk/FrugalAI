@@ -152,7 +152,7 @@ invented numbers. A fixed example on an unrelated, non-quantum topic (the engine
 
 Same 12 entries, same leave-one-out method, main PC (i7-1255U laptop), Qwen3 1.7B and nomic-embed-text-v1.5 in LM
 Studio (context 16384); one run; `python -m faqintake eval --parts draft --n 12 --exemplar neutral`; scores in
-`results/drafts_summary_neutral.csv` (the drafts themselves stay local, as before):
+`results/drafts_summary_neutral.csv`:
 
 | | Workflow, nearest entry as example (2026-10-20) | Workflow, neutral example (2026-11-30) | One plain prompt (2026-11-30) |
 |---|---|---|---|
@@ -167,8 +167,8 @@ Swapping in the unrelated example fixed the copying: every workflow draft now pa
 from two in three drafts to one in twelve, and term recall now beats the plain prompt. The plain prompt still writes
 drafts closer in wording to the real entries and invents no numbers. The seconds are not comparable with the
 October column: this run took about twice as long per draft for both systems, so read the time column only within
-one date. The first-version results are kept locally in `results/drafts_leave_one_out.jsonl` for comparison; the draft texts imitate
-the private entries, so the file is not published (the scores are in `results/drafts_summary.csv`).
+one date. The first-version drafts are in `results/drafts_leave_one_out.jsonl` for comparison; the draft texts imitate
+the private entries (the scores are in `results/drafts_summary.csv`).
 
 ## Limits
 

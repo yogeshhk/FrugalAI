@@ -1,0 +1,34 @@
+# A shop bill, simplified. SYNTHETIC DATA ONLY. Data entry only.
+id: bill
+title: Shop bill
+title_mr: दुकानाचे बिल
+fields:
+  - name: shop_name
+    type: text
+    required: true
+    label: Shop
+    label_mr: दुकान
+  - name: bill_number
+    type: int
+    required: true
+    min: 1
+    max: 999999
+    label: Bill number
+    label_mr: बिल क्रमांक
+  - name: bill_date
+    type: date
+    required: true
+    label: Date
+    label_mr: तारीख
+  - name: total
+    type: float
+    required: true
+    min: 1
+    max: 1000000
+    unit: rupees
+    label: Total amount
+    label_mr: एकूण रक्कम
+  - name: phone
+    type: phone
+    label: Mobile number
+    label_mr: मोबाईल नंबर
